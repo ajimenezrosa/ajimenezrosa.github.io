@@ -99,6 +99,36 @@ color:#071024;font-weight:700;text-decoration:none;
 margin:32px 0 12px;
 font-size:20px;
 }
+
+/* ICONOS Y RUTA DBA 2027 — conserva la estética original */
+.study-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:rgba(124,92,255,.13);border:1px solid rgba(124,92,255,.28);color:#b5a6ff;vertical-align:middle;margin-right:9px}
+.study-icon svg{width:19px;height:19px}
+.icon-mysql{color:#70d4ed;background:rgba(0,117,143,.18);border-color:rgba(112,212,237,.27)}
+.icon-postgres{color:#9bcaff;background:rgba(51,103,145,.19);border-color:rgba(155,202,255,.25)}
+.icon-sqlserver{color:#ff9797;background:rgba(204,41,39,.15);border-color:rgba(255,151,151,.26)}
+.icon-mongo{color:#72e5a1;background:rgba(22,163,74,.13);border-color:rgba(114,229,161,.23)}
+.icon-devops{color:#ffc888;background:rgba(217,119,6,.14);border-color:rgba(255,200,136,.25)}
+.icon-azure{color:#79bfff;background:rgba(0,120,212,.15);border-color:rgba(121,191,255,.26)}
+.card h3,.section-title{display:flex;align-items:center;gap:0;line-height:1.35}
+.card h3 .study-icon{flex-shrink:0}
+.study-roadmap{margin-top:42px;padding-top:28px;border-top:1px solid var(--line)}
+.roadmap-header{margin-bottom:20px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(124,92,255,.12),rgba(45,212,191,.08));box-shadow:var(--shadow)}
+.roadmap-header h2{margin:0 0 8px;font-size:clamp(22px,3vw,30px)}
+.roadmap-header p{margin:8px 0;color:var(--muted);line-height:1.55}
+.roadmap-kicker{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--brand2);text-transform:uppercase}
+.course-status{display:inline-flex;padding:5px 10px;border-radius:999px;background:rgba(124,92,255,.15);border:1px solid rgba(174,159,255,.32);color:#d3c9ff;font-size:12px;font-weight:650}
+.study-course{display:flex;flex-direction:column;align-items:flex-start}
+.study-course h3{margin:13px 0 6px}
+.study-course p{line-height:1.55}
+.study-course .course-meta{font-size:12px;color:var(--muted);margin:0 0 6px}
+.study-course .course-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;align-items:center}
+.study-course .secondary-link{color:#bfdaff;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.study-course .cert-note{color:#b8d6ff}
+.search{max-width:100%;box-sizing:border-box}
+.btn:focus-visible,.search:focus-visible,.secondary-link:focus-visible{outline:2px solid var(--brand2);outline-offset:4px}
+@media(max-width:768px){.roadmap-header{padding:17px}.study-course h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
 </style>
 </head>
 
@@ -131,12 +161,12 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 <!-- PROYECTO MAESTRO DE ESTUDIOS -->
 
-<h2 class="section-title">Plan Maestro de Especialización (2026–2029)</h2>
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Plan Maestro de Especialización (2026–2029)</h2>
 
 <div class="card">
     <span style="background:#0a8f08;padding:5px 10px;border-radius:20px;font-size:12px;">📚 Plan de Estudio</span>
 
-    <h3>Database, Linux, Cloud, DevOps & IA Roadmap</h3>
+    <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Database, Linux, Cloud, DevOps & IA Roadmap</h3>
 
     <p>
         Proyecto personal de especialización profesional para los próximos años.
@@ -155,12 +185,12 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 <!-- COURSERA -->
-<h2 class="section-title">Coursera — Bases de Datos</h2>
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Coursera — Bases de Datos</h2>
 <div class="cards">
 
 <div class="card">
 <span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>
-<h3>SQL Foundations</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>SQL Foundations</h3>
 <p>Curso completo de fundamentos SQL en Coursera.</p>
 <a class="btn" href="imagenes/Coursera NYHZ14GR1VHL.pdf" target="_blank">
 Ver Certificado
@@ -169,7 +199,7 @@ Ver Certificado
 
 <div class="card">
  <span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>   
-<h3>Database Design PostgreSQL</h3>
+<h3><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Database Design PostgreSQL</h3>
 <p>Diseño de bases de datos y SQL en PostgreSQL.</p>
 <a class="btn" href="https://www.coursera.org/programs/aula-popular-hrova?authProvider=bpd" target="_blank">
 Ver Certificado
@@ -179,12 +209,12 @@ Ver Certificado
 </div>
 
 <!-- GOOGLE -->
-<h2 class="section-title">Google Skills</h2>
+<h2 class="section-title"><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Google Skills</h2>
 <div class="cards">
     
     <div class="card">
     <span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>   
-    <h3>Developing a Google SRE Culture</h3>
+    <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Developing a Google SRE Culture</h3>
     <p>Aprende principios de Site Reliability Engineering.</p>
     <a class="btn" href="Professional Cloud DevOps Engineer Certification" target="_blank">
         Abrir Curso
@@ -193,7 +223,7 @@ Ver Certificado
 
 <div class="card">
 <span style="background:#0426e7;padding:5px 10px;border-radius:20px;font-size:12px;">✔ In Progreso</Progress></Progress></span>   
-<h3>Professional Cloud DevOps Engineer Certification</h3>
+<h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Professional Cloud DevOps Engineer Certification</h3>
 <p>Professional Cloud DevOps Engineer Certification.</p>
 <a class="btn" href="https://www.skills.google/focuses/2794?parent=catalog&path=20" target="_blank">
 Próximamente
@@ -211,11 +241,11 @@ Próximamente
 
 
 <!-- AZURE -->
-<h2 class="section-title">Azure / SQL</h2>
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Azure / SQL</h2>
 <div class="cards">
 
 <div class="card">
-<h3>SQL Azure</h3>
+<h3><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>SQL Azure</h3>
 <p>Curso completo de Azure SQL y servicios en la nube.</p>
 <a class="btn" href="https://www.youtube.com/watch?v=orwWx0_KEcA&list=PLahhVEj9XNTd6H2vpsvm_kBSMsMw9EMUL&index=3" target="_blank">
 Ver Curso
@@ -223,7 +253,7 @@ Ver Curso
 </div>
 
 <div class="card">
-<h3>Azure Fundamentals</h3>
+<h3><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Azure Fundamentals</h3>
 <p>Introducción a servicios cloud de Microsoft Azure.</p>
 <a class="btn" href="#" target="_blank">
 Próximamente
@@ -233,11 +263,11 @@ Próximamente
 </div>
 
 <!-- REACT NATIVE -->
-<h2 class="section-title">React Native and Ionic Angular: Mobile Development for iOS and Android</h2>
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>React Native and Ionic Angular: Mobile Development for iOS and Android</h2>
 <div class="cards">
 
 <div class="card">
-<h3>React Native — Apps iOS & Android</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>React Native — Apps iOS & Android</h3>
 <p>Aprende a crear aplicaciones móviles reales con React Native y React desde cero.</p>
 <a class="btn" href="https://www.udemy.com/course/react-native-crea-aplicaciones-moviles-reales-ios-y-android/learn/lecture/19589728#overview" target="_blank">
 Ver Curso 🚀
@@ -253,7 +283,7 @@ Próximamente
 </div> -->
 
 <div class="card">
-<h3>Ionic Angular — Apps IOs & Android</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Ionic Angular — Apps IOs & Android</h3>
 <p>Aprende a crear aplicaciones móviles multiplataforma (iOS, Android y PWA) utilizando Ionic y Angular.</p>
 
 <a class="btn" href="https://www.udemy.com/course/ionic-ios-android-pwa-appstore-playstore-push/learn/lecture/48374557#overview" target="_blank">
@@ -270,12 +300,12 @@ Ver Curso 🚀
 
 <!-- PLATZI -->
  
-<h2 class="section-title">Platzi — Bases de Datos e Ingeniería de Datos</h2>
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Platzi — Bases de Datos e Ingeniería de Datos</h2>
 <div class="cards">
     <div class="card">
     <span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>   
     
-<h3>Ruta Bases de Datos para Data Engineers</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Ruta Bases de Datos para Data Engineers</h3>
 <p>Especialización en SQL, SQL Server, PostgreSQL, MongoDB, NoSQL y fundamentos de Ingeniería de Datos.</p>
 <a class="btn" href="https://platzi.com/p/ja.jimenezrosa/ruta/13487-ruta/diploma/detalle/" target="_blank">
 Ver Certificado
@@ -283,7 +313,7 @@ Ver Certificado
 </div>
 
 <div class="card">
-<h3>Ruta Bases de Datos para Web</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Ruta Bases de Datos para Web</h3>
 <p>Aprende MySQL, PostgreSQL, SQL Server, MongoDB, Redis y optimización de bases de datos para aplicaciones web.</p>
 <a class="btn" href="https://platzi.com/ruta/bases-de-datos-para-web/" target="_blank">
 Abrir Ruta
@@ -291,7 +321,7 @@ Abrir Ruta
 </div>
 
 <div class="card">
-<h3>Ruta Data Engineer</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Ruta Data Engineer</h3>
 <p>Formación completa en Ingeniería de Datos, ETL, Airflow, Spark, Databricks y procesamiento de datos a gran escala.</p>
 <a class="btn" href="https://platzi.com/ruta/data-engineer/" target="_blank">
 Abrir Ruta
@@ -299,7 +329,7 @@ Abrir Ruta
 </div>
 
 <div class="card">
-<h3>Ruta Ingeniero de Datos</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Ruta Ingeniero de Datos</h3>
 <p>Arquitectura de datos, pipelines, almacenamiento, procesamiento y plataformas modernas de datos.</p>
 <a class="btn" href="https://platzi.com/ruta/ingeniero-datos/" target="_blank">
 Abrir Ruta
@@ -316,11 +346,11 @@ Abrir Ruta
 <!-- Curso de Liderazgo y habilidades blandas. -->
 
 <!-- LIDERAZGO Y HABILIDADES BLANDAS -->
-<h2 class="section-title">Liderazgo y Habilidades Blandas</h2>
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 4 5v2"/></svg></span>Liderazgo y Habilidades Blandas</h2>
 
 <div class="card">
     <span style="background:#0426e7;padding:5px 10px;border-radius:20px;font-size:12px;">✔ In Progreso</Progress></Progress></span>   
-<h3>Escuela de Liderazgo y Management</h3>
+<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 4 5v2"/></svg></span>Escuela de Liderazgo y Management</h3>
 <p>Desarrolla habilidades de liderazgo, gestión de equipos, comunicación, negociación, inteligencia emocional y dirección estratégica.</p>
 <a class="btn" href="https://platzi.com/escuela/liderazgo-management/" target="_blank">
 Abrir Ruta
@@ -336,12 +366,12 @@ Abrir Ruta
 
 <!-- CURSOS DE INGLÉS -->
 
-<h2 class="section-title">Cursos de Inglés</h2>
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Cursos de Inglés</h2>
 
 <div class="cards">
 
     <div class="card">
-        <h3>Curso Gratis de Estrategias para Aprender Inglés en Línea</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Gratis de Estrategias para Aprender Inglés en Línea</h3>
         <p>Aprende técnicas, hábitos y estrategias para acelerar tu aprendizaje del idioma inglés de forma efectiva.</p>
         <a class="btn" href="https://platzi.com/cursos/estrategias-ingles/" target="_blank">
             Abrir Curso
@@ -350,7 +380,7 @@ Abrir Ruta
 
     <div class="card">
         <span style="background:#0426e7;padding:5px 10px;border-radius:20px;font-size:12px;">✔ In Progreso</Progress></Progress></span>   
-        <h3>Inglés Intermedio Alto B2: Suposiciones e Instrucciones</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Suposiciones e Instrucciones</h3>
         <p>Desarrolla habilidades para expresar hipótesis, deducciones e instrucciones complejas en inglés.</p>
         <a class="btn" href="https://platzi.com/cursos/oraciones-relativas/" target="_blank">
             Abrir Curso
@@ -358,7 +388,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Inglés Intermedio Alto B2: Comentarios y Opiniones</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Comentarios y Opiniones</h3>
         <p>Aprende a expresar opiniones, argumentos y comentarios en conversaciones y textos avanzados.</p>
         <a class="btn" href="https://platzi.com/cursos/intenciones-comparaciones/" target="_blank">
             Abrir Curso
@@ -366,7 +396,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Inglés Intermedio Alto B2: Pasado Perfecto y Frases Adverbiales</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Pasado Perfecto y Frases Adverbiales</h3>
         <p>Fortalece tu dominio del pasado perfecto y el uso adecuado de frases adverbiales en inglés.</p>
         <a class="btn" href="https://platzi.com/cursos/pasado-perfecto-frases-adverbiales/" target="_blank">
             Abrir Curso
@@ -374,7 +404,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Inglés Intermedio Alto B2: Discurso Indirecto y Condicionales</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Discurso Indirecto y Condicionales</h3>
         <p>Aprende a utilizar el discurso indirecto y las estructuras condicionales en diferentes contextos.</p>
         <a class="btn" href="https://platzi.com/cursos/condicionales-situaciones-hipoteticas/" target="_blank">
             Abrir Curso
@@ -382,7 +412,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Curso Intermedio de Vocabulario y Expresiones en Inglés</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Intermedio de Vocabulario y Expresiones en Inglés</h3>
         <p>Amplía tu vocabulario y aprende expresiones frecuentes utilizadas por hablantes nativos.</p>
         <a class="btn" href="https://platzi.com/cursos/intermedio-vocabulario-expresiones/" target="_blank">
             Abrir Curso
@@ -390,7 +420,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Curso Intermedio de Pronunciación en Inglés</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Intermedio de Pronunciación en Inglés</h3>
         <p>Mejora tu pronunciación, entonación y comprensión auditiva mediante ejercicios prácticos.</p>
         <a class="btn" href="https://platzi.com/cursos/ingles-intermedio-pronunciacion/" target="_blank">
             Abrir Curso
@@ -398,7 +428,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Curso Intermedio de Escritura en Inglés</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Intermedio de Escritura en Inglés</h3>
         <p>Desarrolla habilidades de redacción para escribir correos, artículos y documentos en inglés.</p>
         <a class="btn" href="https://platzi.com/cursos/intermedio-escritura/" target="_blank">
             Abrir Curso
@@ -406,7 +436,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Curso de Ortografía y Puntuación en Inglés</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso de Ortografía y Puntuación en Inglés</h3>
         <p>Aprende las reglas fundamentales de ortografía y puntuación para escribir correctamente.</p>
         <a class="btn" href="https://platzi.com/cursos/ortografia-puntuacion-ingles/" target="_blank">
             Abrir Curso
@@ -414,7 +444,7 @@ Abrir Ruta
     </div>
 
     <div class="card">
-        <h3>Curso de Phrasal Verbs Comunes en Inglés</h3>
+        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso de Phrasal Verbs Comunes en Inglés</h3>
         <p>Domina los phrasal verbs más utilizados en conversaciones cotidianas y entornos profesionales.</p>
         <a class="btn" href="https://platzi.com/cursos/frases-expresiones-comunes/" target="_blank">
             Abrir Curso
@@ -521,6 +551,220 @@ Abrir Ruta
 
 
 <!-- /***********************- -->
+
+
+<!-- RUTA DBA AVANZADA 2027 — cursos planificados -->
+<section class="study-roadmap" id="ruta-dba-2027" aria-labelledby="ruta-dba-title">
+  <header class="roadmap-header">
+    <div class="roadmap-kicker">Plan de formación profesional · 2027</div>
+    <h2 id="ruta-dba-title">Especialización DBA Multiplataforma &amp; Cloud</h2>
+    <p>Ruta avanzada para fortalecer la administración de bases de datos de producción, alta disponibilidad (HA), recuperación ante desastres (DR), seguridad, rendimiento, migraciones, capacidad y automatización.</p>
+    <div class="badges"><span class="badge">15 cursos Udemy</span><span class="badge">4 motores de bases de datos</span><span class="badge">Certificación DP-300</span><span class="badge">Laboratorios prácticos</span></div>
+  </header>
+  <h2 class="section-title"><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>01 · MySQL — Administración de producción</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 01 · Pendiente</span>
+      <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span>Becoming a Production MySQL DBA</h3>
+      <p class="course-meta">Abid Malik · 20 h 5 min</p>
+      <p>Instalación y configuración en Linux, InnoDB, seguridad, backups físicos y lógicos, GTID, replicación, actualizaciones y diagnóstico de producción.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/becoming-a-production-mysql-dba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 02 · Pendiente</span>
+      <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>MySQL for Database Administrator</h3>
+      <p class="course-meta">Rajeev Raj · 21 h 8 min</p>
+      <p>Arquitectura, seguridad, administración de topologías de replicación y alta disponibilidad con InnoDB Cluster.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/mysqldba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 03 · Pendiente</span>
+      <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>MySQL High Performance Tuning Guide</h3>
+      <p class="course-meta">Lucian Oprea</p>
+      <p>InnoDB, Performance Schema, EXPLAIN ANALYZE, índices, transacciones, bloqueos y optimización del servidor.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/mysql-high-performance-tuning-guide/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>02 · PostgreSQL — Alta disponibilidad y administración avanzada</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 04 · Pendiente</span>
+      <h3><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>PostgreSQL High Availability &amp; Disaster Recovery</h3>
+      <p class="course-meta">Agus Kurniawan · 7 h 38 min</p>
+      <p>Patroni, etcd, HAProxy, streaming replication, failover, pgBackRest, WAL, PITR y recuperación ante desastres.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/postgresql-ha-drc/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 05 · Pendiente</span>
+      <h3><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span>PostgreSQL Database Administration (DBA) Masterclass</h3>
+      <p class="course-meta">Rajamohan Masa · 9 h 49 min</p>
+      <p>Arquitectura, memoria, WAL, tablespaces, seguridad, backups, actualizaciones con pg_upgrade y troubleshooting.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/postgresql-dba-masterclass/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 06 · Pendiente</span>
+      <h3><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>PostgreSQL High Performance Tuning Guide</h3>
+      <p class="course-meta">Lucian Oprea · 2 h 40 min</p>
+      <p>pg_stat_statements, VACUUM, autovacuum, índices, estadísticas y optimización de consultas.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/postgresql-high-performance-tuning-guide/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>03 · SQL Server — Especialización avanzada HA/DR</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 07 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span>SQL Server High Availability and Disaster Recovery (HA/DR)</h3>
+      <p class="course-meta">Edwin M. Sarmiento · 90 h 51 min</p>
+      <p>Diseño de alta disponibilidad y DR para sistemas críticos: WSFC, Always On, FCI, backups, RPO, RTO y continuidad operativa.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/sqlserverhadrdeepdive/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 08 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>SQL Server 2025: Build Always On HA &amp; DR Solutions</h3>
+      <p class="course-meta">Agus Kurniawan · 4 h 48 min</p>
+      <p>Laboratorios de Always On, listeners, múltiples subredes, failover, réplicas de lectura, backups y monitoreo.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/sqlserverag/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 09 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>SQL Server Performance Tuning Part 2</h3>
+      <p class="course-meta">Raphael Asghar · 7 h 35 min</p>
+      <p>Wait Statistics, Extended Events, Query Store, DMVs, TempDB, índices y recompilación de consultas. Complementar con SQL Server 2022/2025.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/sql-server-performance-tuning-part-2/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 10 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>SQL Server DBA Toolkit</h3>
+      
+      <p>dbatools, DBADash, PowerShell, SqlQueryStress y herramientas de diagnóstico y mantenimiento a gran escala.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/sql-server-dba-toolkit/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c-8 0-15 4-15 11a6 6 0 0 0 6 6c7 0 11-7 9-17Z"/><path d="M4 22 15 11"/></svg></span>04 · MongoDB — Administración distribuida</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 11 · Pendiente</span>
+      <h3><span class="study-icon icon-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c-8 0-15 4-15 11a6 6 0 0 0 6 6c7 0 11-7 9-17Z"/><path d="M4 22 15 11"/></svg></span>MongoDB - The Ultimate Administration and Developer's Guide</h3>
+      <p class="course-meta">Firoj Atar · 37 h 40 min</p>
+      <p>Replica Sets, sharding, roles, backups, restauración, profiling, explain y mantenimiento. Reproducir los laboratorios en una versión soportada.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/the-ultimate-guide-for-mongodb/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        <a class="secondary-link" href="https://learn.mongodb.com/learning-paths/mongodb-dba-certification-learning-path" target="_blank" rel="noopener noreferrer">MongoDB University</a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>05 · Observabilidad y automatización — Database Reliability Engineering</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 12 · Pendiente</span>
+      <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>Prometheus | The Complete Hands-On for Monitoring &amp; Alerting</h3>
+      <p class="course-meta">A to Z Mentors</p>
+      <p>Prometheus, Grafana, PromQL, exporters, métricas, dashboards y alertas de infraestructura.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/prometheus-course/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 13 · Pendiente</span>
+      <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>Ansible for the Absolute Beginner - Hands-On - DevOps</h3>
+      <p class="course-meta">Mumshad Mannambeth · KodeKloud</p>
+      <p>Inventarios, playbooks, automatización de despliegues y configuración repetible de servidores.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/learn-ansible/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 14 · Pendiente</span>
+      <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>PowerShell for SQL Server DBA</h3>
+      <p class="course-meta">PowerShell Academy · 9 h 45 min</p>
+      <p>Automatización de backups, restauraciones, migraciones, replicación, seguridad y monitoreo de instancias.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/powershell-for-sql-server-dba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>06 · Microsoft Azure — Certificación profesional DP-300</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 15 · Pendiente</span>
+      <h3><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8 13-2 9 6-3 6 3-2-9"/></svg></span>DP-300 prep: Azure Database Administrator Associate (DBA)</h3>
+      <p class="course-meta">Phillip Burton · 17 h 40 min</p>
+      <p>Preparación para el examen oficial DP-300: Azure SQL Database, SQL Managed Instance, SQL Server en Azure VM, seguridad, rendimiento, automatización y HA/DR.</p>
+      <p class="cert-note"><strong>Objetivo:</strong> Microsoft Certified: Azure Database Administrator Associate. El curso prepara para el examen; la certificación oficial requiere aprobar DP-300.</p>
+      <div class="course-actions">
+        <a class="btn" href="https://www.udemy.com/course/dp-300-administering-relational-databases-azure-dba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy ↗</a>
+        <a class="secondary-link" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/" target="_blank" rel="noopener noreferrer">Certificación oficial</a><a class="secondary-link" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300" target="_blank" rel="noopener noreferrer">Guía del examen</a>
+        
+      </div>
+    </article>
+  </div>
+</section>
 
 
 </div>
