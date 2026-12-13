@@ -155,11 +155,32 @@
       cursor: pointer;
     }
 
-    #sidebar { flex-shrink: 0; }
+    /* Perfil fijo; únicamente la lista de lecciones se desplaza. */
+    #sidebar {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #sidebar > :not(#menu) { flex-shrink: 0; }
+    #sidebar #menu {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
     #content { min-width: 0; }
     @media (max-width: 700px) {
       #app { flex-direction: column; }
-      #sidebar { width: 100%; max-height: 40vh; }
+      #sidebar { width: 100%; max-height: 55vh; }
+      #sidebar .profile img { width: 60px; margin: 0 12px 0 0; }
+      #sidebar .profile { display: flex; align-items: center; }
+      #sidebar .profile p { margin: 0; font-size: 12px; }
+      #sidebar > h3, #sidebar > p { display: none; }
+      #sidebar > h2 { margin-bottom: 8px; }
+      #sidebar #logout-button { align-self: flex-start; padding: 6px 12px; margin-top: 8px; }
+      #sidebar { padding: 12px; }
       #content { padding: 18px; }
       .login-box { margin: 15px; padding: 20px; }
     }
@@ -167,6 +188,32 @@
       color: red;
       font-weight: bold;
     }
+
+    /* Menú compacto inspirado en SQL Server Troubleshooting. */
+    #sidebar { width:260px; padding:0; background:#1e1e1e; color:#ddd; font-family:Arial,sans-serif; }
+    #sidebar .portal-title { padding:11px 10px; background:#252525; border-bottom:1px solid #333; font-size:12px; font-weight:bold; color:#fff; }
+    .sidebar-profile { display:flex; flex-direction:column; align-items:center; text-align:center; padding:12px 10px 13px; gap:4px; border-bottom:1px solid #333; }
+    .sidebar-profile img { width:56px; height:56px; object-fit:cover; border-radius:50%; border:2px solid #008de0; margin:0 0 5px; }
+    .sidebar-profile strong { font-size:10px; color:#fff; }
+    .sidebar-profile span { font-size:9px; line-height:1.4; }
+    .sidebar-profile p { font-size:8px; line-height:1.5; color:#a8adb5; margin:4px 5px 0; }
+    .folder-title { padding:8px 10px; font-size:10px; font-weight:bold; color:#39c6b2; background:#252525; border-bottom:1px solid #333; }
+    #sidebar #menu { margin:0; padding:0; scrollbar-width:thin; scrollbar-color:#606060 #1e1e1e; }
+    #sidebar #menu li { padding:0; margin:0; border-radius:0; background:transparent; cursor:default; }
+    #sidebar summary { display:flex; align-items:center; gap:6px; padding:7px 8px; min-height:26px; box-sizing:border-box; background:#252525; border-bottom:1px solid #333; font-size:10px; font-weight:bold; color:#eee; cursor:pointer; list-style:none; }
+    #sidebar summary::-webkit-details-marker { display:none; }
+    #sidebar summary:hover { background:#303030; }
+    .module-label { flex:1; min-width:0; }
+    .module-count { font-size:8px; font-weight:normal; color:#a8adb5; }
+    .module-arrow { font-size:11px; color:#aaa; width:12px; text-align:center; }
+    details[open] > summary .module-arrow { transform:rotate(180deg); }
+    #sidebar .lesson-button { display:block; width:100%; text-align:left; padding:6px 8px 6px 24px; margin:0; border:0; border-radius:0; background:transparent; color:#ccc; font:normal 10px/1.4 Arial,sans-serif; overflow-wrap:anywhere; }
+    #sidebar .lesson-button:hover { background:#303030; color:white; }
+    #sidebar .lesson-button.active { background:#093b55; color:#fff; box-shadow:inset 3px 0 #0098e9; }
+    #sidebar button:focus-visible, #sidebar summary:focus-visible { outline:2px solid #39c6b2; outline-offset:-2px; }
+    #sidebar #logout-button { border-radius:0; margin:0; padding:7px; background:#007acc; font-size:10px; width:100%; }
+    #sidebar #logout-button:hover { background:#0064a8; }
+    @media(max-width:700px) { #sidebar { width:100%; max-height:55vh; padding:0; } .sidebar-profile { padding:6px; } .sidebar-profile img { width:42px; height:42px; } .sidebar-profile p { display:none; } #sidebar #logout-button { margin:0; align-self:stretch; } }
   </style>
 </head>
 
@@ -200,30 +247,17 @@
 
 <div id="app">
   <aside id="sidebar">
-    <h2>MySQL DBA</h2>
-<!-- ****************** -->
-
-    <h3>MySQL DBA — Administración de Bases de Datos</h3>
-    <!-- <h2>by Alejandro Jiménez</h2> -->
-
-    <div class="profile">
-      <img src="https://avatars.githubusercontent.com/u/7384546?v=4" width="200" alt="Jose Alejandro Jimenez Rosa">
-      <p>
-        <strong>Jose Alejandro Jimenez Rosa</strong><br>
-                 Database Administrator<br>
-        SQL Server · PostgreSQL · MySQL · MongoDB · Oracle
-      </p>
+    <header class="portal-title">🗄️ MySQL DBA</header>
+    <div class="sidebar-profile">
+      <img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa">
+      <strong>José Alejandro Jiménez Rosa</strong>
+      <span>Database Administrator</span>
+      <span>SQL Server · PostgreSQL · MySQL · MongoDB · Oracle</span>
+      <p>Administración, alta disponibilidad, rendimiento, respaldos, seguridad y monitoreo.</p>
     </div>
-
-    <p>
-      Guía práctica de administración MySQL: instalación, configuración,
-      seguridad, almacenamiento, rendimiento, backups, actualizaciones y alta disponibilidad.
-    </p>
-
-<!-- *************************** -->
-
-    <button id="logout-button">Bloquear portal</button>
-    <ul id="menu" style="margin-top:15px"></ul>
+    <div class="folder-title">📂 MySQL DBA — Administración</div>
+    <ul id="menu"></ul>
+    <button id="logout-button">🔒 Bloquear portal</button>
   </aside>
 
   <main id="content">
@@ -490,33 +524,50 @@
   });
 
   function buildMenu() {
-    menu.innerHTML = "";
-
-    let currentModule = "";
+    menu.replaceChildren();
+    const groups = new Map();
     files.forEach((item, index) => {
-      if (item.module !== currentModule) {
-        currentModule = item.module;
-        const heading = document.createElement("li");
-        heading.className = "module-heading";
-        heading.textContent = currentModule;
-        menu.appendChild(heading);
-      }
-      const li = document.createElement("li");
-      li.tabIndex = 0;
-      li.setAttribute("role", "button");
-      li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); } });
-      li.textContent = item.title;
-
-      li.addEventListener("click", () => {
-        document.querySelectorAll("#sidebar li").forEach(el => el.classList.remove("active"));
-        li.classList.add("active");
-        loadFile(item.file, item.title);
-      });
-
-      if (index === 0) li.classList.add("active");
-
-      menu.appendChild(li);
+      if (!groups.has(item.module)) groups.set(item.module, []);
+      groups.get(item.module).push({item, index});
     });
+    const icons = ['🛠️','🔐','⚙️','🗄️','⚡','💾','🔄','☁️'];
+    let groupIndex = 0;
+    for (const [name, lessons] of groups) {
+      const group = document.createElement('li');
+      group.className = 'module-group';
+      const details = document.createElement('details');
+      details.open = groupIndex === 0;
+      const summary = document.createElement('summary');
+      const label = document.createElement('span');
+      label.className = 'module-label';
+      label.textContent = icons[groupIndex++] + ' ' + name.replace(/^Módulo \d+ · /, '');
+      const count = document.createElement('span');
+      count.className = 'module-count';
+      count.textContent = lessons.length + '/' + lessons.length;
+      const arrow = document.createElement('span');
+      arrow.className = 'module-arrow';
+      arrow.textContent = '⌄';
+      summary.append(label, count, arrow);
+      details.appendChild(summary);
+      const list = document.createElement('ul');
+      list.className = 'lesson-list';
+      for (const {item, index} of lessons) {
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.className = 'lesson-button';
+        button.textContent = '📄 ' + item.title;
+        button.title = item.title;
+        if (index === 0) { button.classList.add('active'); button.setAttribute('aria-current','page'); }
+        button.addEventListener('click', () => {
+          menu.querySelectorAll('.lesson-button.active').forEach(el => { el.classList.remove('active'); el.removeAttribute('aria-current'); });
+          button.classList.add('active');
+          button.setAttribute('aria-current','page');
+          loadFile(item.file, item.title);
+        });
+        li.appendChild(button); list.appendChild(li);
+      }
+      details.appendChild(list); group.appendChild(details); menu.appendChild(group);
+    }
   }
 
   function renderMarkdown(markdown) {
