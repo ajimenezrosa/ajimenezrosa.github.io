@@ -96,17 +96,6 @@
       font-size: 14px;
     }
 
-    #sidebar li.module-heading, #sidebar li.module-heading:hover {
-      background: transparent;
-      cursor: default;
-      padding: 0;
-      margin: 20px 0 9px;
-      color: #22c55e;
-      font-size: 13px;
-      font-weight: bold;
-      line-height: 1.5;
-    }
-
     #sidebar li:hover {
       background: #334155;
     }
@@ -188,6 +177,39 @@
       color: red;
       font-weight: bold;
     }
+
+    /* Módulos desplegables: el perfil permanece fijo. */
+    #sidebar #menu > li.module-group,
+    #sidebar #menu > li.module-group:hover {
+      padding: 0; margin: 0 0 8px; background: transparent;
+      cursor: default;
+    }
+    .module-group details { border: 1px solid #334155; border-radius: 9px; }
+    .module-group summary {
+      display: flex; align-items: center; gap: 9px;
+      padding: 12px 10px; cursor: pointer; list-style: none;
+      font-size: 13px; font-weight: bold; line-height: 1.4;
+      color: #86efac; background: #1e293b; border-radius: 8px;
+    }
+    .module-group summary::-webkit-details-marker { display: none; }
+    .module-group summary::before {
+      content: ""; width: 7px; height: 7px; flex-shrink: 0;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg); transition: transform .15s ease;
+    }
+    .module-group details[open] > summary::before { transform: rotate(45deg); }
+    .module-group summary:hover { background: #334155; }
+    .module-group details[open] > summary { border-radius: 8px 8px 0 0; }
+    .module-label { flex: 1; }
+    .module-count { color: #cbd5e1; background: #0f172a; border-radius: 12px; padding: 2px 7px; font-size: 11px; }
+    #sidebar .module-lessons { padding: 7px; }
+    #sidebar .module-lessons li { margin-bottom: 4px; font-size: 13px; line-height: 1.4; }
+    #sidebar .module-lessons li:last-child { margin-bottom: 0; }
+    #sidebar summary:focus-visible, #sidebar li[role="button"]:focus-visible { outline: 2px solid #86efac; outline-offset: -2px; }
+    #sidebar .module-tools { display: flex; gap: 6px; margin-top: 10px; }
+    #sidebar .module-tools button { flex: 1; margin: 0; padding: 7px 4px; font-size: 11px; background: #334155; }
+    #sidebar .module-tools button:hover { background: #475569; }
+    #sidebar .module-info { font-size: 11px; color: #94a3b8; margin: 8px 0 0; }
   </style>
 </head>
 
@@ -244,7 +266,12 @@
 <!-- *************************** -->
 
     <button id="logout-button">Bloquear portal</button>
-    <ul id="menu" style="margin-top:15px"></ul>
+    <div class="module-tools">
+      <button type="button" id="expand-modules">Expandir todos</button>
+      <button type="button" id="collapse-modules">Contraer todos</button>
+    </div>
+    <div class="module-info" id="module-info"></div>
+    <ul id="menu" style="margin-top:10px" aria-label="Módulos del curso"></ul>
   </aside>
 
   <main id="content">
@@ -518,35 +545,71 @@
     passwordInput.focus();
   });
 
+  // Agrupa automáticamente las lecciones según la propiedad module.
+  // Para añadir contenido, basta con agregar entradas al arreglo files.
   function buildMenu() {
-    menu.innerHTML = "";
-
-    let currentModule = "";
+    menu.replaceChildren();
+    const modules = new Map();
     files.forEach((item, index) => {
-      if (item.module !== currentModule) {
-        currentModule = item.module;
-        const heading = document.createElement("li");
-        heading.className = "module-heading";
-        heading.textContent = currentModule;
-        menu.appendChild(heading);
-      }
-      const li = document.createElement("li");
-      li.tabIndex = 0;
-      li.setAttribute("role", "button");
-      li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); } });
-      li.textContent = item.title;
+      if (!modules.has(item.module)) modules.set(item.module, []);
+      modules.get(item.module).push({ item, index });
+    });
+    document.getElementById("module-info").textContent =
+      `${modules.size} módulos · ${files.length} lecciones`;
 
-      li.addEventListener("click", () => {
-        document.querySelectorAll("#sidebar li").forEach(el => el.classList.remove("active"));
-        li.classList.add("active");
-        loadFile(item.file, item.title);
+    modules.forEach((lessons, moduleName) => {
+      const group = document.createElement("li");
+      group.className = "module-group";
+      const details = document.createElement("details");
+      details.open = lessons.some(({ index }) => index === 0);
+      const summary = document.createElement("summary");
+      const label = document.createElement("span");
+      label.className = "module-label";
+      label.textContent = moduleName;
+      const count = document.createElement("span");
+      count.className = "module-count";
+      count.textContent = lessons.length;
+      count.setAttribute("aria-label", `${lessons.length} lecciones`);
+      summary.append(label, count);
+      const list = document.createElement("ul");
+      list.className = "module-lessons";
+      lessons.forEach(({ item, index }) => {
+        const li = document.createElement("li");
+        li.tabIndex = 0;
+        li.setAttribute("role", "button");
+        li.textContent = item.title;
+        li.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault(); li.click();
+          }
+        });
+        li.addEventListener("click", () => {
+          menu.querySelectorAll(".module-lessons li.active").forEach(el => {
+            el.classList.remove("active");
+            el.removeAttribute("aria-current");
+          });
+          li.classList.add("active");
+          li.setAttribute("aria-current", "page");
+          loadFile(item.file, item.title);
+        });
+        if (index === 0) {
+          li.classList.add("active");
+          li.setAttribute("aria-current", "page");
+        }
+        list.appendChild(li);
       });
-
-      if (index === 0) li.classList.add("active");
-
-      menu.appendChild(li);
+      details.append(summary, list);
+      group.appendChild(details);
+      menu.appendChild(group);
     });
   }
+
+  document.getElementById("expand-modules").addEventListener("click", () => {
+    menu.querySelectorAll("details").forEach(el => { el.open = true; });
+  });
+  document.getElementById("collapse-modules").addEventListener("click", () => {
+    menu.querySelectorAll("details").forEach(el => { el.open = false; });
+  });
 
   function renderMarkdown(markdown) {
     content.innerHTML = DOMPurify.sanitize(converter.makeHtml(markdown));
