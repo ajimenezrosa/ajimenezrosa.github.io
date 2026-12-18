@@ -129,6 +129,25 @@ font-size:20px;
 @media(max-width:768px){.roadmap-header{padding:17px}.study-course h3{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 
+
+#idiomas-2027{margin:0 0 28px;color:var(--text,#e8eefc);color-scheme:dark}
+#idiomas-2027 [hidden]{display:none!important}
+#idiomas-2027 .i27-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#idiomas-2027 .i27-tabs button{font:inherit;font-weight:650;cursor:pointer;padding:9px 15px;border-radius:999px;border:1px solid var(--line);color:inherit;background:#151d2c}
+#idiomas-2027 .i27-tabs button[aria-selected="true"]{color:#071024;background:linear-gradient(135deg,#a58dff,#2dd4bf)}
+#idiomas-2027 :is(button,input,select,[role="tabpanel"]):focus-visible{outline:2px solid var(--brand2,#2dd4bf);outline-offset:3px}
+#idiomas-2027 .i27-meter{width:100%;margin:0 0 8px}
+#idiomas-2027 progress{display:block;width:100%;height:10px;accent-color:var(--brand2,#2dd4bf);margin:0 0 6px}
+#idiomas-2027 .i27-note,#idiomas-2027 small{color:var(--muted,#aab7d6);font-size:13px}
+#idiomas-2027 .i27-row{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#141c2b;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#idiomas-2027 legend{font-weight:700;padding:0 5px}
+#idiomas-2027 label{display:grid;gap:5px;font-size:13px;align-content:start}
+#idiomas-2027 :is(input,select){box-sizing:border-box;width:100%;min-width:0;font:inherit;color:inherit;background:#0e1625;border:1px solid #4d5977;border-radius:8px;padding:8px}
+
+/* Avance de cursos: editar data-completado="0" (de 0 a 100). */
+.ruta-avance{display:block;width:100%;margin:8px 0 10px;color:var(--muted,#aab7d6);font-size:13px}
+.ruta-avance progress{display:block;width:100%;height:10px;margin:0 0 6px;accent-color:var(--brand2,#2dd4bf)}
+.ruta-avance small{font-size:inherit}
 </style>
 </head>
 
@@ -159,6 +178,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 <input class="search" id="search" placeholder="Buscar cursos...">
 
 
+<!-- Cada curso usa data-completado="0": cambia solo el número (0–100). Los grupos calculan el promedio de sus partes. -->
 <!-- RUTA DBA AVANZADA 2027 — cursos planificados -->
 <section class="study-roadmap" id="ruta-dba-2027" aria-labelledby="ruta-dba-title">
   <header class="roadmap-header">
@@ -170,7 +190,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
   </header>
   <h2 class="section-title"><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>01 · MySQL — Administración de producción</h2>
   <div class="cards">
-    <article class="card study-course">
+    <article class="card study-course" data-completado="11">
       <span class="course-status">Curso 01 · Pendiente</span>
       <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span>Becoming a Production MySQL DBA</h3>
       <p class="course-meta">Abid Malik · 20 h 5 min</p>
@@ -178,11 +198,19 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       
       <div class="course-actions">
         <a class="btn" href="https://bancopopulardo.udemy.com/course/becoming-a-production-mysql-dba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
-        
+    
         
       </div>
+      <!-- inicio ruta de idiomas -->
+
+
+
+      <!-- fin de idiomas nuevo session -->
+
+
+
     </article>
-    <article class="card study-course">
+    <article class="card study-course" data-completado="0">
       <span class="course-status">Curso 02 · Pendiente</span>
       <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>MySQL for Database Administrator</h3>
       <p class="course-meta">Rajeev Raj · 21 h 8 min</p>
@@ -194,7 +222,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         
       </div>
     </article>
-    <article class="card study-course">
+    <article class="card study-course" data-completado="0">
       <span class="course-status">Curso 03 · Pendiente</span>
       <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>[DBA MySQL] MySQL High Performance Tuning Guide</h3>
       <p class="course-meta">Lucian Oprea</p>
@@ -218,7 +246,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 <!-- CURSO 04.1 - REPMGR Y STREAMING REPLICATION -->
 
-<article class="card study-course">
+<article class="card study-course" data-completado="0">
 
     <span class="course-status">
         Curso 04.1 · Pendiente
@@ -364,7 +392,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 <!-- CURSO 04.3 - PGPOOL-II Y REPMGR -->
 
-<article class="card study-course">
+<article class="card study-course" data-completado="0">
 
     <span class="course-status">
         Curso 04.3 · Pendiente
@@ -445,7 +473,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <!-- POSTGRESQL DBA - ESPECIALIZACIÓN COMPLETA -->
 
-<article class="card study-course">
+<article class="card study-course" data-avance-por-partes>
 
     <span class="course-status">
         Curso 05 · Pendiente
@@ -494,7 +522,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <div style="width:100%;
                 padding:16px 0;
-                border-bottom:1px solid var(--line);">
+                border-bottom:1px solid var(--line);" data-curso-parte data-completado="0">
 
         <h4 style="color:#93c5fd;margin:0 0 8px;">
             🗄️ Parte 1 — Database Administration
@@ -524,7 +552,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <div style="width:100%;
                 padding:16px 0;
-                border-bottom:1px solid var(--line);">
+                border-bottom:1px solid var(--line);" data-curso-parte data-completado="0">
 
         <h4 style="color:#2dd4bf;margin:0 0 8px;">
             🔄 Parte 2 — Replication &amp; High Availability
@@ -553,7 +581,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <!-- PARTE 3 -->
 
-    <div style="width:100%;padding:16px 0;">
+    <div style="width:100%;padding:16px 0;" data-curso-parte data-completado="0">
 
         <h4 style="color:#fbbf24;margin:0 0 8px;">
             ⚡ Parte 3 — Performance Tuning
@@ -604,7 +632,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <h2 class="section-title"><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>03 · SQL Server — Especialización avanzada HA/DR</h2>
   <div class="cards">
-    <article class="card study-course">
+    <article class="card study-course" data-completado="0">
       <span class="course-status">Curso 07 · Pendiente</span>
       <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span>SQL Server High Availability and Disaster Recovery (HA/DR)</h3>
       <p class="course-meta">Edwin M. Sarmiento · 90 h 51 min</p>
@@ -650,7 +678,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 
-<article class="card study-course">
+<article class="card study-course" data-completado="0">
   <span class="course-status">Curso 09 · Pendiente</span>
 
   <h3>
@@ -713,7 +741,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
     </article> -->
 
 
-<article class="card study-course">
+<article class="card study-course" data-completado="0">
   <span class="course-status">Curso 10 · Pendiente</span>
 
   <h3>
@@ -781,7 +809,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 <!-- CURSO 11 -->
-<article class="card study-course">
+<article class="card study-course" data-completado="0">
   <span class="course-status">Curso 11 · Pendiente</span>
 
   <h3>
@@ -817,7 +845,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 <!-- CURSO 12 -->
-<article class="card study-course">
+<article class="card study-course" data-completado="0">
   <span class="course-status">Curso 12 · Pendiente</span>
 
   <h3>
@@ -854,7 +882,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 <!-- CURSO 13 -->
-<article class="card study-course">
+<article class="card study-course" data-completado="0">
   <span class="course-status">Curso 13 · Pendiente</span>
 
   <h3>
@@ -910,7 +938,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <h2 class="section-title"><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>05 · Observabilidad y automatización — Database Reliability Engineering</h2>
   <div class="cards">
-    <article class="card study-course">
+    <article class="card study-course" data-completado="0">
       <span class="course-status">Curso 12 · Pendiente</span>
       <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>Prometheus | The Complete Hands-On for Monitoring &amp; Alerting</h3>
       <p class="course-meta">A to Z Mentors</p>
@@ -922,7 +950,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         
       </div>
     </article>
-    <article class="card study-course">
+    <article class="card study-course" data-completado="0">
       <span class="course-status">Curso 13 · Pendiente</span>
       <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>Ansible for the Absolute Beginner - Hands-On - DevOps</h3>
       <p class="course-meta">Mumshad Mannambeth · KodeKloud</p>
@@ -934,7 +962,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         
       </div>
     </article>
-    <article class="card study-course">
+    <article class="card study-course" data-completado="0">
       <span class="course-status">Curso 14 · Pendiente</span>
       <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>PowerShell for SQL Server DBA</h3>
       <p class="course-meta">PowerShell Academy · 9 h 45 min</p>
@@ -982,7 +1010,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 14 - AZ-900 -->
 
-  <article class="card study-course">
+  <article class="card study-course" data-completado="0">
     <span class="course-status">Curso 14 · Pendiente</span>
 
     <h3>
@@ -1035,7 +1063,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 15 - DP-900 -->
 
-  <article class="card study-course">
+  <article class="card study-course" data-completado="0">
     <span class="course-status">Curso 15 · Pendiente</span>
 
     <h3>
@@ -1088,7 +1116,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 16 - DP-300 -->
 
-  <article class="card study-course">
+  <article class="card study-course" data-completado="0">
     <span class="course-status">
       Curso 16 · Pendiente · Prioridad alta
     </span>
@@ -1151,7 +1179,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 17 - AZ-104 -->
 
-  <article class="card study-course">
+  <article class="card study-course" data-completado="0">
     <span class="course-status">Curso 17 · Pendiente</span>
 
     <h3>
@@ -1205,7 +1233,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 18 - AZ-305 -->
 
-  <article class="card study-course">
+  <article class="card study-course" data-completado="0">
     <span class="course-status">Curso 18 · Pendiente</span>
 
     <h3>
@@ -1288,377 +1316,214 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 </div>
 
 
-<!-- COURSERA -->
-<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Coursera — Bases de Datos</h2>
-<div class="cards">
-
-<div class="card">
-<span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>SQL Foundations</h3>
-<p>Curso completo de fundamentos SQL en Coursera.</p>
-<a class="btn" href="imagenes/Coursera NYHZ14GR1VHL.pdf" target="_blank">
-Ver Certificado
-</a>
-</div>
-
-<div class="card">
- <span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>   
-<h3><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Database Design PostgreSQL</h3>
-<p>Diseño de bases de datos y SQL en PostgreSQL.</p>
-<a class="btn" href="https://www.coursera.org/programs/aula-popular-hrova?authProvider=bpd" target="_blank">
-Ver Certificado
-</a>
-</div>
-
-</div>
-
-<!-- GOOGLE -->
-<h2 class="section-title"><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Google Skills</h2>
-<div class="cards">
-    
-    <div class="card">
-    <span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>   
-    <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Developing a Google SRE Culture</h3>
-    <p>Aprende principios de Site Reliability Engineering.</p>
-    <a class="btn" href="Professional Cloud DevOps Engineer Certification" target="_blank">
-        Abrir Curso
-    </a>
-</div>
-
-<div class="card">
-<span style="background:#0426e7;padding:5px 10px;border-radius:20px;font-size:12px;">✔ In Progreso</Progress></Progress></span>   
-<h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Professional Cloud DevOps Engineer Certification</h3>
-<p>Professional Cloud DevOps Engineer Certification.</p>
-<a class="btn" href="https://www.skills.google/focuses/2794?parent=catalog&path=20" target="_blank">
-Próximamente
-</a>
-</div>
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- AZURE -->
-<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Azure / SQL</h2>
-<div class="cards">
-
-<div class="card">
-<h3><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>SQL Azure</h3>
-<p>Curso completo de Azure SQL y servicios en la nube.</p>
-<a class="btn" href="https://www.youtube.com/watch?v=orwWx0_KEcA&list=PLahhVEj9XNTd6H2vpsvm_kBSMsMw9EMUL&index=3" target="_blank">
-Ver Curso
-</a>
-</div>
-
-<div class="card">
-<h3><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>Azure Fundamentals</h3>
-<p>Introducción a servicios cloud de Microsoft Azure.</p>
-<a class="btn" href="#" target="_blank">
-Próximamente
-</a>
-</div>
-
-</div>
-
-<!-- REACT NATIVE -->
-<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>React Native and Ionic Angular: Mobile Development for iOS and Android</h2>
-<div class="cards">
-
-<div class="card">
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>React Native — Apps iOS & Android</h3>
-<p>Aprende a crear aplicaciones móviles reales con React Native y React desde cero.</p>
-<a class="btn" href="https://bancopopulardo.udemy.com/course/react-native-crea-aplicaciones-moviles-reales-ios-y-android/learn/lecture/19589728#overview" target="_blank">
-Ver Curso 🚀
-</a>
-</div>
-
-<!-- <div class="card">
-<h3>React Native Básico</h3>
-<p>Conceptos fundamentales para empezar en desarrollo móvil.</p>
-<a class="btn" href="#" target="_blank">
-Próximamente
-</a>
-</div> -->
-
-<div class="card">
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Ionic Angular — Apps IOs & Android</h3>
-<p>Aprende a crear aplicaciones móviles multiplataforma (iOS, Android y PWA) utilizando Ionic y Angular.</p>
-
-<a class="btn" href="https://bancopopulardo.udemy.com/course/ionic-ios-android-pwa-appstore-playstore-push/learn/lecture/48374557#overview" target="_blank">
-Ver Curso 🚀
-</a>
-</div>
-
-
-
-</div>
-
-
-<!-- ENTRENAMIENTO EN BASE DE DATOS -->
-
-<!-- PLATZI -->
- 
-<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Platzi — Bases de Datos e Ingeniería de Datos</h2>
-<div class="cards">
-    <div class="card">
-    <span style="background:#28a745;padding:5px 10px;border-radius:20px;font-size:12px;">✔ Finalizado</span>   
-    
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Ruta Bases de Datos para Data Engineers</h3>
-<p>Especialización en SQL, SQL Server, PostgreSQL, MongoDB, NoSQL y fundamentos de Ingeniería de Datos.</p>
-<a class="btn" href="https://platzi.com/p/ja.jimenezrosa/ruta/13487-ruta/diploma/detalle/" target="_blank">
-Ver Certificado
-</a>
-</div>
-
-<div class="card">
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Ruta Bases de Datos para Web</h3>
-<p>Aprende MySQL, PostgreSQL, SQL Server, MongoDB, Redis y optimización de bases de datos para aplicaciones web.</p>
-<a class="btn" href="https://platzi.com/ruta/bases-de-datos-para-web/" target="_blank">
-Abrir Ruta
-</a>
-</div>
-
-<div class="card">
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Ruta Data Engineer</h3>
-<p>Formación completa en Ingeniería de Datos, ETL, Airflow, Spark, Databricks y procesamiento de datos a gran escala.</p>
-<a class="btn" href="https://platzi.com/ruta/data-engineer/" target="_blank">
-Abrir Ruta
-</a>
-</div>
-
-<div class="card">
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Ruta Ingeniero de Datos</h3>
-<p>Arquitectura de datos, pipelines, almacenamiento, procesamiento y plataformas modernas de datos.</p>
-<a class="btn" href="https://platzi.com/ruta/ingeniero-datos/" target="_blank">
-Abrir Ruta
-</a>
-</div>
-
-</div>
-
-
-<!-- /***************************************-- -->
-
-
-
-<!-- Curso de Liderazgo y habilidades blandas. -->
-
-<!-- LIDERAZGO Y HABILIDADES BLANDAS -->
-<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 4 5v2"/></svg></span>Liderazgo y Habilidades Blandas</h2>
-
-<div class="card">
-    <span style="background:#0426e7;padding:5px 10px;border-radius:20px;font-size:12px;">✔ In Progreso</Progress></Progress></span>   
-<h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 4 5v2"/></svg></span>Escuela de Liderazgo y Management</h3>
-<p>Desarrolla habilidades de liderazgo, gestión de equipos, comunicación, negociación, inteligencia emocional y dirección estratégica.</p>
-<a class="btn" href="https://platzi.com/escuela/liderazgo-management/" target="_blank">
-Abrir Ruta
-</a>
-</div>
-
-
-
-<!-- /***************************************-- -->
-
-
-
-
-<!-- CURSOS DE INGLÉS -->
-
-<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Cursos de Inglés</h2>
-
-<div class="cards">
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Gratis de Estrategias para Aprender Inglés en Línea</h3>
-        <p>Aprende técnicas, hábitos y estrategias para acelerar tu aprendizaje del idioma inglés de forma efectiva.</p>
-        <a class="btn" href="https://platzi.com/cursos/estrategias-ingles/" target="_blank">
-            Abrir Curso
-        </a>
+<!-- IDIOMAS 2027 -->
+<section id="idiomas-2027" aria-labelledby="idiomas-2027-title">
+  <h2 id="idiomas-2027-title" class="section-title">🌐 Idiomas · Plan 2027</h2>
+  <div class="i27-tabs" role="tablist" aria-label="Idiomas 2027">
+    <button type="button" id="i27-tab-cursos" role="tab" aria-selected="true" aria-controls="i27-cursos">Cursos</button>
+    <button type="button" id="i27-tab-progreso" role="tab" aria-selected="false" aria-controls="i27-progreso" tabindex="-1">Mi progreso</button>
+  </div>
+  <div id="i27-cursos" role="tabpanel" aria-labelledby="i27-tab-cursos" tabindex="0">
+    <div class="cards">
+      <article class="card study-course" data-i27-card="ru" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-01 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">RU</span>Ruso</h3>
+        <p class="course-meta">Instituto Pushkin · A1 · Gratis</p>
+        <p>Alfabeto cirílico, pronunciación y frases cotidianas.<br>Meta: leer palabras sencillas y presentarte en ruso.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Ruso"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://www.pushkininstitute.ru/beginner" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="secondary-link" href="https://rusoconnina.com/courses/ruso-desde-cero/ruso-desde-cero/" target="_blank" rel="noopener noreferrer">Empezar en español ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="de" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-02 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">DE</span>Alemán</h3>
+        <p class="course-meta">Deutsche Welle · Nicos Weg · A1–B1 · Gratis</p>
+        <p>Videos, vocabulario y ejercicios. Empieza por A1.<br>Meta inicial: saludar, presentarte y pedir indicaciones.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Alemán"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="it" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-03 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">IT</span>Italiano</h3>
+        <p class="course-meta">Rai Scuola · Italiano para extranjeros · Gratis</p>
+        <p>Videolecciones y vocabulario de situaciones cotidianas.<br>Meta: presentarte y pedir algo en un café.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Italiano"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://www.raiscuola.rai.it/percorsi/corsoditalianoperstranieri" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="en" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-04 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">EN</span>Inglés</h3>
+        <p class="course-meta">British Council · Comprensión oral B1 · Gratis</p>
+        <p>Audios y ejercicios de llamadas, reuniones y entrevistas.<br>Meta: resumir una reunión y explicar una tarea de DBA.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Inglés"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
     </div>
-
-    <div class="card">
-        <span style="background:#0426e7;padding:5px 10px;border-radius:20px;font-size:12px;">✔ In Progreso</Progress></Progress></span>   
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Suposiciones e Instrucciones</h3>
-        <p>Desarrolla habilidades para expresar hipótesis, deducciones e instrucciones complejas en inglés.</p>
-        <a class="btn" href="https://platzi.com/cursos/oraciones-relativas/" target="_blank">
-            Abrir Curso
-        </a>
+  </div>
+  <div id="i27-progreso" role="tabpanel" aria-labelledby="i27-tab-progreso" tabindex="0" hidden>
+    <p class="i27-note">El porcentaje se cambia en el HTML (data-completado). El nivel A1–C2 es tu autoevaluación, no una certificación.</p>
+    <div class="cards">
+      <fieldset class="i27-row" data-i27-row="ru">
+        <legend>Ruso</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="de">
+        <legend>Alemán</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="it">
+        <legend>Italiano</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="en">
+        <legend>Inglés</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
     </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Comentarios y Opiniones</h3>
-        <p>Aprende a expresar opiniones, argumentos y comentarios en conversaciones y textos avanzados.</p>
-        <a class="btn" href="https://platzi.com/cursos/intenciones-comparaciones/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Pasado Perfecto y Frases Adverbiales</h3>
-        <p>Fortalece tu dominio del pasado perfecto y el uso adecuado de frases adverbiales en inglés.</p>
-        <a class="btn" href="https://platzi.com/cursos/pasado-perfecto-frases-adverbiales/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Inglés Intermedio Alto B2: Discurso Indirecto y Condicionales</h3>
-        <p>Aprende a utilizar el discurso indirecto y las estructuras condicionales en diferentes contextos.</p>
-        <a class="btn" href="https://platzi.com/cursos/condicionales-situaciones-hipoteticas/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Intermedio de Vocabulario y Expresiones en Inglés</h3>
-        <p>Amplía tu vocabulario y aprende expresiones frecuentes utilizadas por hablantes nativos.</p>
-        <a class="btn" href="https://platzi.com/cursos/intermedio-vocabulario-expresiones/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Intermedio de Pronunciación en Inglés</h3>
-        <p>Mejora tu pronunciación, entonación y comprensión auditiva mediante ejercicios prácticos.</p>
-        <a class="btn" href="https://platzi.com/cursos/ingles-intermedio-pronunciacion/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso Intermedio de Escritura en Inglés</h3>
-        <p>Desarrolla habilidades de redacción para escribir correos, artículos y documentos en inglés.</p>
-        <a class="btn" href="https://platzi.com/cursos/intermedio-escritura/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso de Ortografía y Puntuación en Inglés</h3>
-        <p>Aprende las reglas fundamentales de ortografía y puntuación para escribir correctamente.</p>
-        <a class="btn" href="https://platzi.com/cursos/ortografia-puntuacion-ingles/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-    <div class="card">
-        <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a18 18 0 0 1 0 20 18 18 0 0 1 0-20"/></svg></span>Curso de Phrasal Verbs Comunes en Inglés</h3>
-        <p>Domina los phrasal verbs más utilizados en conversaciones cotidianas y entornos profesionales.</p>
-        <a class="btn" href="https://platzi.com/cursos/frases-expresiones-comunes/" target="_blank">
-            Abrir Curso
-        </a>
-    </div>
-
-</div>
+    <p class="i27-note" id="i27-save-status" role="status">El nivel se guarda solo en este navegador.</p>
+  </div>
+</section>
 
 
+<script>
+(() => {
+  "use strict";
+  const root = document.getElementById("idiomas-2027");
+  const key = "ruta-dba:idiomas:2027:v1";
+  const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const notice = root.querySelector("#i27-save-status");
+  const localNote = "El nivel se guarda solo en este navegador.";
+  let saved = {};
+  let storageAvailable = true;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
+  } catch {
+    try { localStorage.getItem(key); } catch { storageAvailable = false; }
+  }
 
-<!-- /******************************************- -->
+  const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+  const cards = new Map(Array.from(root.querySelectorAll("[data-i27-card]"), card => [card.dataset.i27Card, card]));
+  const state = {};
+  for (const row of root.querySelectorAll("[data-i27-row]")) {
+    const id = row.dataset.i27Row;
+    const card = cards.get(id);
+    const percent = row.querySelector("[data-i27-percent]");
+    const level = row.querySelector("[data-i27-level]");
+    const marker = card.querySelector("[data-i27-status]");
+    const courseId = marker.textContent.split(" · ")[0];
+    const bar = card.querySelector("progress");
+    const summary = card.querySelector("[data-i27-summary]");
+    const update = () => {
+      const { done, cefr } = state[id];
+      const status = done === 100 ? "Completado" : done > 0 ? "En progreso" : "Pendiente";
+      marker.textContent = courseId + " · " + status;
+      bar.value = done;
+      summary.textContent = done + " % completado · Nivel " + (cefr || "sin evaluar");
+    };
+    percent.value = clamp(card.dataset.completado);
+    level.value = levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
+    const readFields = () => { state[id] = { done: clamp(percent.value), cefr: level.value }; };
+    readFields();
+    update();
 
+    const save = () => {
+      readFields();
+      percent.value = state[id].done;
+      update();
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+        notice.textContent = "Progreso guardado. " + localNote;
+      } catch {
+        notice.textContent = "No se pudo guardar en este navegador. Los cambios se perderán al recargar.";
+      }
+    };
+    level.addEventListener("change", save);
+  }
+  if (!storageAvailable) notice.textContent = "El almacenamiento local no está disponible en este navegador.";
 
-
-<!-- Curso de Liderazgo y habilidades blandas. -->
-
-<!-- LIDERAZGO Y HABILIDADES BLANDAS -->
-
-
-<!-- 
-<div class="cards">
-
-    <div class="card">
-        <h3>Fundamentos de Habilidades Profesionales</h3>
-        <p>Desarrolla las competencias esenciales para destacar en entornos académicos y profesionales modernos.</p>
-        <a class="btn" href="https://platzi.com/ruta/fundamentos-habilidades-profesionales/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Liderazgo y Gestión de Equipos</h3>
-        <p>Aprende a dirigir equipos de trabajo, motivar colaboradores y alcanzar objetivos organizacionales.</p>
-        <a class="btn" href="https://platzi.com/ruta/liderazgo-gestion-equipos/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Comunicación Avanzada y Oratoria</h3>
-        <p>Fortalece tus habilidades de comunicación verbal, presentaciones y expresión en público.</p>
-        <a class="btn" href="https://platzi.com/ruta/comunicacion-avanzada-oratoria/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Negociación y Resolución de Conflictos</h3>
-        <p>Aprende técnicas para negociar eficazmente y resolver conflictos en ambientes laborales y personales.</p>
-        <a class="btn" href="https://platzi.com/ruta/negociacion-resolucion-conflictos/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Inteligencia Emocional y Autogestión</h3>
-        <p>Desarrolla el autocontrol, la empatía y la capacidad de gestionar emociones en situaciones complejas.</p>
-        <a class="btn" href="https://platzi.com/ruta/negociacion-resolucion-conflictos/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Productividad y Herramientas Digitales</h3>
-        <p>Optimiza tu tiempo y aprovecha herramientas tecnológicas para mejorar tu desempeño profesional.</p>
-        <a class="btn" href="https://platzi.com/ruta/productividad-herramientas-digitales/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Gestión de Proyectos y Metodologías Ágiles</h3>
-        <p>Conoce los fundamentos de Scrum, Kanban y otras metodologías para gestionar proyectos exitosamente.</p>
-        <a class="btn" href="https://platzi.com/ruta/gestion-proyectos-metodologias-agiles/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Desarrollo de Carrera y Marca Personal</h3>
-        <p>Construye una identidad profesional sólida y planifica tu crecimiento laboral a largo plazo.</p>
-        <a class="btn" href="https://platzi.com/ruta/desarrollo-carrera-marca-personal/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Diversidad, Inclusión y Entorno Laboral Saludable</h3>
-        <p>Comprende la importancia de la inclusión, el respeto y el bienestar dentro de los equipos de trabajo.</p>
-        <a class="btn" href="https://platzi.com/ruta/diversidad-inclusion-entorno-laboral-saludable/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Filosofía y Estrategia para Líderes</h3>
-        <p>Explora principios filosóficos y estratégicos que fortalecen la toma de decisiones y el liderazgo.</p>
-        <a class="btn" href="https://platzi.com/ruta/filosofia-estrategia-lideres/" target="_blank">
-            Abrir Ruta de Aprendizaje
-        </a>
-    </div>
-
-</div> -->
-
-
-<!-- /***********************- -->
-
-
-
-
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const activate = (active, focus = false) => {
+    tabs.forEach(tab => {
+      const selected = tab === active;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    });
+    if (focus) active.focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", event => {
+      const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      const target = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
+        : direction ? (index + direction + tabs.length) % tabs.length : null;
+      if (target === null) return;
+      event.preventDefault();
+      activate(tabs[target], true);
+    });
+  });
+  // Si se usa el buscador general, volver a la pestaña de cursos.
+  document.getElementById("search")?.addEventListener("input", () => activate(tabs[0]));
+})();
+</script>
+<!-- FIN IDIOMAS 2027 -->
 
 </div>
 
@@ -1672,6 +1537,50 @@ cards.forEach(c=>{
 c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
 });
 };
+</script>
+
+<script>
+(() => {
+  "use strict";
+  const read = node => {
+    const amount = Number(node.dataset.completado);
+    return Number.isFinite(amount) ? Math.max(0, Math.min(100, Math.round(amount))) : 0;
+  };
+  const status = value => value === 100 ? "Completado" : value === 0 ? "Pendiente" : "En progreso";
+  const show = (node, title, mark, value, combined = false) => {
+    if (mark) mark.textContent = mark.textContent.replace(/Pendiente|En progreso|Completado/i, status(value)).trim();
+    const meter = document.createElement("div");
+    meter.className = "ruta-avance";
+    const progress = document.createElement("progress");
+    progress.max = 100;
+    progress.value = value;
+    progress.setAttribute("aria-label", "Avance de " + title.textContent.trim().replace(/\s+/g, " "));
+    const text = document.createElement("small");
+    text.textContent = value + " % completado" + (combined ? " · Promedio de las partes" : mark ? "" : " · " + status(value));
+    meter.append(progress, text);
+    return meter;
+  };
+  for (const card of document.querySelectorAll("article.study-course:not([data-i27-card])")) {
+    const badge = card.querySelector(".course-status");
+    const title = card.querySelector("h3");
+    const parts = [...card.querySelectorAll("[data-curso-parte]")];
+    if (card.hasAttribute("data-avance-por-partes") && parts.length) {
+      const values = parts.map(read);
+      const avg = values.reduce((a, b) => a + b, 0) / values.length;
+      // No mostrar 100 % hasta que todas las partes estén completas.
+      const total = avg < 100 ? Math.min(99, Math.round(avg)) : 100;
+      parts[0].before(show(card, title, badge, total, true));
+      parts.forEach((part, index) => {
+        part.querySelector("a.btn").before(show(part, part.querySelector("h4"), null, values[index]));
+      });
+    } else if (card.hasAttribute("data-completado")) {
+      const meter = show(card, title, badge, read(card));
+      const actions = card.querySelector(".course-actions, a.btn");
+      if (actions) actions.before(meter);
+      else card.append(meter);
+    }
+  }
+})();
 </script>
 
 </body>

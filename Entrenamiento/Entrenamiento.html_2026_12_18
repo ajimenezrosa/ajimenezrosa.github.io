@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruta DBA — Alejandro Jiménez</title>
+
+<style>
+:root{
+--bg:#0b1220;--text:#e8eefc;--muted:#aab7d6;
+--line:rgba(255,255,255,.10);
+--brand:#7c5cff;--brand2:#2dd4bf;
+--shadow:0 14px 40px rgba(0,0,0,.35);
+}
+
+body{
+margin:0;
+font-family:system-ui;
+background:
+radial-gradient(900px 500px at 10% 10%, rgba(124,92,255,.20), transparent 60%),
+radial-gradient(800px 500px at 90% 20%, rgba(45,212,191,.18), transparent 55%),
+linear-gradient(180deg,var(--bg),#070b14);
+color:var(--text);
+}
+
+.container{max-width:1100px;margin:auto;padding:28px}
+
+/* PERFIL */
+.profile{
+display:flex;gap:22px;align-items:center;
+background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+border:1px solid var(--line);
+border-radius:22px;padding:22px;
+box-shadow:var(--shadow);margin-bottom:28px;flex-wrap:wrap;
+}
+
+.profile img{
+width:120px;height:120px;border-radius:50%;object-fit:cover;
+border:3px solid transparent;
+background:linear-gradient(135deg,var(--brand),var(--brand2)) border-box;
+}
+
+.profile p{color:var(--muted);max-width:700px}
+
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+.badge{
+padding:6px 12px;border-radius:999px;
+border:1px solid rgba(255,255,255,.12);
+font-size:12px;background:rgba(255,255,255,.04);
+}
+
+/* BUSCADOR */
+.search{
+padding:12px;border-radius:999px;border:1px solid var(--line);
+background:rgba(255,255,255,.06);color:white;margin-bottom:20px;width:260px;
+}
+
+/* GRID (2 POR FILA) */
+.cards{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+}
+
+@media (max-width:768px){
+.cards{
+grid-template-columns:1fr;
+}
+}
+
+/* TARJETAS */
+.card{
+background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+border:1px solid var(--line);
+border-radius:18px;
+padding:16px;
+box-shadow:var(--shadow);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+
+.card p{color:var(--muted);font-size:13px}
+
+/* BOTÓN */
+.btn{
+display:inline-block;margin-top:10px;padding:10px 14px;
+border-radius:12px;
+background:linear-gradient(135deg,var(--brand),var(--brand2));
+color:#071024;font-weight:700;text-decoration:none;
+}
+
+/* TÍTULOS */
+.section-title{
+margin:32px 0 12px;
+font-size:20px;
+}
+
+/* ICONOS Y RUTA DBA 2027 — conserva la estética original */
+.study-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:rgba(124,92,255,.13);border:1px solid rgba(124,92,255,.28);color:#b5a6ff;vertical-align:middle;margin-right:9px}
+.study-icon svg{width:19px;height:19px}
+.icon-mysql{color:#70d4ed;background:rgba(0,117,143,.18);border-color:rgba(112,212,237,.27)}
+.icon-postgres{color:#9bcaff;background:rgba(51,103,145,.19);border-color:rgba(155,202,255,.25)}
+.icon-sqlserver{color:#ff9797;background:rgba(204,41,39,.15);border-color:rgba(255,151,151,.26)}
+.icon-mongo{color:#72e5a1;background:rgba(22,163,74,.13);border-color:rgba(114,229,161,.23)}
+.icon-devops{color:#ffc888;background:rgba(217,119,6,.14);border-color:rgba(255,200,136,.25)}
+.icon-azure{color:#79bfff;background:rgba(0,120,212,.15);border-color:rgba(121,191,255,.26)}
+.card h3,.section-title{display:flex;align-items:center;gap:0;line-height:1.35}
+.card h3 .study-icon{flex-shrink:0}
+.study-roadmap{margin-top:8px;padding-top:0}
+.roadmap-header{margin-bottom:20px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(124,92,255,.12),rgba(45,212,191,.08));box-shadow:var(--shadow)}
+.roadmap-header h2{margin:0 0 8px;font-size:clamp(22px,3vw,30px)}
+.roadmap-header p{margin:8px 0;color:var(--muted);line-height:1.55}
+.roadmap-kicker{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--brand2);text-transform:uppercase}
+.course-status{display:inline-flex;padding:5px 10px;border-radius:999px;background:rgba(124,92,255,.15);border:1px solid rgba(174,159,255,.32);color:#d3c9ff;font-size:12px;font-weight:650}
+.study-course{display:flex;flex-direction:column;align-items:flex-start}
+.study-course h3{margin:13px 0 6px}
+.study-course p{line-height:1.55}
+.study-course .course-meta{font-size:12px;color:var(--muted);margin:0 0 6px}
+.study-course .course-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;align-items:center}
+.study-course .secondary-link{color:#bfdaff;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.study-course .cert-note{color:#b8d6ff}
+.search{max-width:100%;box-sizing:border-box}
+.btn:focus-visible,.search:focus-visible,.secondary-link:focus-visible{outline:2px solid var(--brand2);outline-offset:4px}
+@media(max-width:768px){.roadmap-header{padding:17px}.study-course h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+
+#idiomas-2027{margin:0 0 28px;color:var(--text,#e8eefc);color-scheme:dark}
+#idiomas-2027 [hidden]{display:none!important}
+#idiomas-2027 .i27-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#idiomas-2027 .i27-tabs button{font:inherit;font-weight:650;cursor:pointer;padding:9px 15px;border-radius:999px;border:1px solid var(--line);color:inherit;background:#151d2c}
+#idiomas-2027 .i27-tabs button[aria-selected="true"]{color:#071024;background:linear-gradient(135deg,#a58dff,#2dd4bf)}
+#idiomas-2027 :is(button,input,select,[role="tabpanel"]):focus-visible{outline:2px solid var(--brand2,#2dd4bf);outline-offset:3px}
+#idiomas-2027 .i27-meter{width:100%;margin:0 0 8px}
+#idiomas-2027 progress{display:block;width:100%;height:10px;accent-color:var(--brand2,#2dd4bf);margin:0 0 6px}
+#idiomas-2027 .i27-note,#idiomas-2027 small{color:var(--muted,#aab7d6);font-size:13px}
+#idiomas-2027 .i27-row{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#141c2b;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#idiomas-2027 legend{font-weight:700;padding:0 5px}
+#idiomas-2027 label{display:grid;gap:5px;font-size:13px;align-content:start}
+#idiomas-2027 :is(input,select){box-sizing:border-box;width:100%;min-width:0;font:inherit;color:inherit;background:#0e1625;border:1px solid #4d5977;border-radius:8px;padding:8px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- PERFIL -->
+<section class="profile">
+<img src="https://avatars.githubusercontent.com/u/7384546?v=4">
+<div>
+<h1>José Alejandro Jiménez — Database Administrator</h1>
+<p>
+DBA especializado en SQL Server, optimización de rendimiento, automatización y alta disponibilidad.
+En crecimiento hacia PostgreSQL, Cloud y Linux.
+</p>
+
+<div class="badges">
+<span class="badge">SQL Server</span>
+<span class="badge">PostgreSQL</span>
+<span class="badge">MySQL</span>
+<span class="badge">Linux</span>
+<span class="badge">Azure</span>
+</div>
+
+</div>
+</section>
+
+<input class="search" id="search" placeholder="Buscar cursos...">
+
+
+<!-- RUTA DBA AVANZADA 2027 — cursos planificados -->
+<section class="study-roadmap" id="ruta-dba-2027" aria-labelledby="ruta-dba-title">
+  <header class="roadmap-header">
+    <div class="roadmap-kicker">Plan de formación profesional · 2027</div>
+    <h2 id="ruta-dba-title">Especialización DBA Multiplataforma &amp; Cloud</h2>
+    <p>Ruta avanzada para fortalecer la administración de bases de datos de producción, alta disponibilidad (HA), recuperación ante desastres (DR), seguridad, rendimiento, migraciones, capacidad y automatización.</p>
+    <div class="badges"><span class="badge">15 cursos Udemy</span><span class="badge">4 motores de bases de datos</span><span class="badge">Certificación DP-300</span><span class="badge">Laboratorios prácticos</span></div>
+    <a class="btn" href="https://bancopopulardo.udemy.com/home/my-courses/learning/" target="_blank" rel="noopener noreferrer">Abrir Udemy Business · Banco Popular ↗</a>
+  </header>
+  <h2 class="section-title"><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>01 · MySQL — Administración de producción</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 01 · Pendiente</span>
+      <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span>Becoming a Production MySQL DBA</h3>
+      <p class="course-meta">Abid Malik · 20 h 5 min</p>
+      <p>Instalación y configuración en Linux, InnoDB, seguridad, backups físicos y lógicos, GTID, replicación, actualizaciones y diagnóstico de producción.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/becoming-a-production-mysql-dba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+    
+        
+      </div>
+      <!-- inicio ruta de idiomas -->
+
+
+
+      <!-- fin de idiomas nuevo session -->
+
+
+
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 02 · Pendiente</span>
+      <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>MySQL for Database Administrator</h3>
+      <p class="course-meta">Rajeev Raj · 21 h 8 min</p>
+      <p>Arquitectura, seguridad, administración de topologías de replicación y alta disponibilidad con InnoDB Cluster.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/complete-mysql-training-for-data-analysis-on-linux/learn/lecture/28724630#overview/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 03 · Pendiente</span>
+      <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>[DBA MySQL] MySQL High Performance Tuning Guide</h3>
+      <p class="course-meta">Lucian Oprea</p>
+      <p>InnoDB, Performance Schema, EXPLAIN ANALYZE, índices, transacciones, bloqueos y optimización del servidor.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/dba-mysql/learn/lecture/28353930#overview/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>02 · PostgreSQL — Alta disponibilidad y administración avanzada</h2>
+  <div class="cards">
+
+<!-- ============================================
+     POSTGRESQL - ALTA DISPONIBILIDAD Y REPLICACIÓN
+     ============================================ -->
+
+
+<!-- CURSO 04.1 - REPMGR Y STREAMING REPLICATION -->
+
+<article class="card study-course">
+
+    <span class="course-status">
+        Curso 04.1 · Pendiente
+    </span>
+
+    <h3>
+        <span class="study-icon icon-postgres"
+              aria-hidden="true">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="9" y="2" width="6" height="6" rx="1"/>
+                <rect x="2" y="16" width="6" height="6" rx="1"/>
+                <rect x="16" y="16" width="6" height="6" rx="1"/>
+                <path d="M12 8v4M5 16v-4h14v4"/>
+
+            </svg>
+        </span>
+
+        Configura un sistema de Alta Disponibilidad
+        en PostgreSQL
+    </h3>
+
+    <p class="course-meta">
+        Loles Ferrándiz · 2 h 12 min · Español
+    </p>
+
+    <div class="badges">
+        <span class="badge">Streaming Replication</span>
+        <span class="badge">Repmgr</span>
+        <span class="badge">Failover</span>
+        <span class="badge">Virtual IP</span>
+    </div>
+
+    <p>
+        Implementación y administración de sistemas de
+        alta disponibilidad mediante Streaming Replication,
+        Hot Standby, Repmgr, failover automático,
+        switchover, recuperación de nodos e IP virtual.
+    </p>
+
+    <div class="course-actions">
+
+        <a class="btn"
+           href="https://bancopopulardo.udemy.com/course/configura-un-sistema-de-alta-disponibilidad-en-postgresql/learn/lecture/24020426?learning_path_id=12200277#overview"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Ver curso en Udemy Business ↗
+
+        </a>
+
+    </div>
+
+</article>
+
+
+<!-- CURSO 04.2 - PATRONI Y DISASTER RECOVERY -->
+
+<!-- <article class="card study-course">
+
+    <span class="course-status">
+        Curso 04.2 · Pendiente
+    </span>
+
+    <h3>
+        <span class="study-icon icon-postgres"
+              aria-hidden="true">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M12 2 21 6v6c0 5-4 8-9 10
+                         -5-2-9-5-9-10V6z"/>
+                <path d="m8 12 3 3 5-6"/>
+
+            </svg>
+        </span>
+
+        PostgreSQL High Availability &amp; Disaster Recovery
+    </h3>
+
+    <p class="course-meta">
+        Agus Kurniawan · 7 h 38 min · Inglés
+    </p>
+
+    <div class="badges">
+        <span class="badge">Patroni</span>
+        <span class="badge">etcd</span>
+        <span class="badge">HAProxy</span>
+        <span class="badge">pgBackRest</span>
+        <span class="badge">PITR</span>
+        <span class="badge">Disaster Recovery</span>
+    </div>
+
+    <p>
+        Diseño e implementación de clústeres PostgreSQL
+        para ambientes empresariales utilizando Patroni,
+        etcd y HAProxy. Replicación física, quorum,
+        failover automático, prevención de Split-Brain,
+        recuperación de nodos, backups con pgBackRest,
+        WAL Archiving y recuperación ante desastres.
+    </p>
+
+    <div class="course-actions">
+
+        <a class="btn"
+           href="https://bancopopulardo.udemy.com/course/postgresql-ha-drc/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Consultar en Udemy Business ↗
+
+        </a>
+
+        <a class="secondary-link"
+           href="https://www.udemy.com/course/postgresql-ha-drc/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Ficha alternativa del curso
+
+        </a>
+
+    </div>
+
+    <p class="course-meta">
+        Disponibilidad en el catálogo corporativo
+        pendiente de confirmar.
+    </p>
+
+</article> -->
+
+
+<!-- CURSO 04.3 - PGPOOL-II Y REPMGR -->
+
+<article class="card study-course">
+
+    <span class="course-status">
+        Curso 04.3 · Pendiente
+    </span>
+
+    <h3>
+        <span class="study-icon icon-postgres"
+              aria-hidden="true">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="9" y="2" width="6" height="6" rx="1"/>
+                <rect x="2" y="16" width="6" height="6" rx="1"/>
+                <rect x="16" y="16" width="6" height="6" rx="1"/>
+                <path d="M12 8v4M5 16v-4h14v4"/>
+
+            </svg>
+        </span>
+
+        PostgreSQL for Oracle DBAs
+    </h3>
+
+    <p class="course-meta">
+        Ritesh Das · 7 h 9 min · Inglés
+    </p>
+
+    <div class="badges">
+        <span class="badge">Pgpool-II</span>
+        <span class="badge">Repmgr</span>
+        <span class="badge">Load Balancing</span>
+        <span class="badge">Switchover</span>
+        <span class="badge">Failover</span>
+    </div>
+
+    <p>
+        Administración empresarial de PostgreSQL con
+        conceptos equivalentes a Oracle Database.
+        Implementación de alta disponibilidad mediante
+        Pgpool-II y Repmgr, balanceo de consultas de
+        lectura, failover automático, switchover,
+        monitoreo y diagnóstico de rendimiento.
+    </p>
+
+    <div class="course-actions">
+
+        <a class="btn"
+           href="https://bancopopulardo.udemy.com/course/postgresql-for-oracle-dbas/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Ver curso en Udemy Business ↗
+
+        </a>
+
+    </div>
+
+</article>
+
+    <!-- <article class="card study-course">
+      <span class="course-status">Curso 05 · Pendiente</span>
+      <h3><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span>PostgreSQL Database Administration (DBA) Masterclass</h3>
+      <p class="course-meta">Rajamohan Masa · 9 h 49 min</p>
+      <p>Arquitectura, memoria, WAL, tablespaces, seguridad, backups, actualizaciones con pg_upgrade y troubleshooting.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/postgresql-dba-masterclass/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article> -->
+
+
+
+    <!-- POSTGRESQL DBA - ESPECIALIZACIÓN COMPLETA -->
+
+<article class="card study-course">
+
+    <span class="course-status">
+        Curso 05 · Pendiente
+    </span>
+
+    <h3>
+        <span class="study-icon icon-postgres"
+              aria-hidden="true">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14c0 4 16 4 16 0V5"/>
+                <path d="M4 12c0 4 16 4 16 0"/>
+
+            </svg>
+        </span>
+
+        PostgreSQL DBA — Complete Professional Training
+    </h3>
+
+    <p class="course-meta">
+        Sadiq Basha · 3 cursos · 31 h 11 min
+    </p>
+
+    <div class="badges">
+        <span class="badge">PostgreSQL</span>
+        <span class="badge">Administration</span>
+        <span class="badge">HA/DR</span>
+        <span class="badge">Performance</span>
+    </div>
+
+    <p>
+        Especialización integral en administración de
+        PostgreSQL, orientada a ambientes empresariales,
+        alta disponibilidad, recuperación ante desastres
+        y optimización de rendimiento.
+    </p>
+
+    <!-- PARTE 1 -->
+
+    <div style="width:100%;
+                padding:16px 0;
+                border-bottom:1px solid var(--line);">
+
+        <h4 style="color:#93c5fd;margin:0 0 8px;">
+            🗄️ Parte 1 — Database Administration
+        </h4>
+
+        <p class="course-meta">
+            14 h 16 min · Administración y arquitectura
+        </p>
+
+        <p>
+            Arquitectura interna, memoria, WAL,
+            tablespaces, seguridad, backup y restore,
+            PITR, VACUUM, REINDEX, actualizaciones
+            y automatización de tareas DBA.
+        </p>
+
+        <a class="btn"
+           href="https://bancopopulardo.udemy.com/course/postgresql-v12-database-administration-on-windows-and-linux/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Abrir Parte 1 ↗
+        </a>
+
+    </div>
+
+    <!-- PARTE 2 -->
+
+    <div style="width:100%;
+                padding:16px 0;
+                border-bottom:1px solid var(--line);">
+
+        <h4 style="color:#2dd4bf;margin:0 0 8px;">
+            🔄 Parte 2 — Replication &amp; High Availability
+        </h4>
+
+        <p class="course-meta">
+            8 h 16 min · Alta disponibilidad y replicación
+        </p>
+
+        <p>
+            Streaming Replication, replicación síncrona
+            y asíncrona, Repmgr, failover automático,
+            switchover, replication slots, replicación
+            lógica, cascading replication y
+            recuperación de nodos.
+        </p>
+
+        <a class="btn"
+           href="https://bancopopulardo.udemy.com/course/postgresql-v12-database-administration-on-winlinux-part-2/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Abrir Parte 2 ↗
+        </a>
+
+    </div>
+
+    <!-- PARTE 3 -->
+
+    <div style="width:100%;padding:16px 0;">
+
+        <h4 style="color:#fbbf24;margin:0 0 8px;">
+            ⚡ Parte 3 — Performance Tuning
+        </h4>
+
+        <p class="course-meta">
+            8 h 39 min · Rendimiento y optimización
+        </p>
+
+        <p>
+            Performance Tuning, optimización de consultas,
+            configuración de memoria, estadísticas,
+            monitoreo de eventos, PgBadger,
+            pg_buffercache, pg_prewarm y arquitectura
+            interna de Shared Buffers.
+        </p>
+
+        <a class="btn"
+           href="https://bancopopulardo.udemy.com/course/postgresql-database-administration-on-winlinux-part-3/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Abrir Parte 3 ↗
+        </a>
+
+    </div>
+
+</article>
+
+
+
+
+<!-- fin de los cursos asociados de postgres -->
+
+
+    <!-- <article class="card study-course">
+      <span class="course-status">Curso 06 · Pendiente</span>
+      <h3><span class="study-icon icon-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>PostgreSQL High Performance Tuning Guide</h3>
+      <p class="course-meta">Lucian Oprea · 2 h 40 min</p>
+      <p>pg_stat_statements, VACUUM, autovacuum, índices, estadísticas y optimización de consultas.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/postgresql-high-performance-tuning-guide/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article> -->
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>03 · SQL Server — Especialización avanzada HA/DR</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 07 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span>SQL Server High Availability and Disaster Recovery (HA/DR)</h3>
+      <p class="course-meta">Edwin M. Sarmiento · 90 h 51 min</p>
+      <p>Diseño de alta disponibilidad y DR para sistemas críticos: WSFC, Always On, FCI, backups, RPO, RTO y continuidad operativa.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/sqlserverhadrdeepdive/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article>
+
+
+
+    <!-- <article class="card study-course">
+      <span class="course-status">Curso 08 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>SQL Server 2025: Build Always On HA &amp; DR Solutions</h3>
+      <p class="course-meta">Agus Kurniawan · 4 h 48 min</p>
+      <p>Laboratorios de Always On, listeners, múltiples subredes, failover, réplicas de lectura, backups y monitoreo.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/sqlserverag/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article> -->
+
+
+
+
+    <!-- <article class="card study-course">
+      <span class="course-status">Curso 09 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>SQL Server Performance Tuning Part 2</h3>
+      <p class="course-meta">Raphael Asghar · 7 h 35 min</p>
+      <p>Wait Statistics, Extended Events, Query Store, DMVs, TempDB, índices y recompilación de consultas. Complementar con SQL Server 2022/2025.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/sql-server-performance-tuning-part-2/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article> -->
+
+
+
+<article class="card study-course">
+  <span class="course-status">Curso 09 · Pendiente</span>
+
+  <h3>
+    <span class="study-icon icon-sqlserver" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" 
+           stroke="currentColor" stroke-width="1.8" 
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12h4l3-8 4 16 3-8h4"/>
+      </svg>
+    </span>
+    T-SQL Execution Plans Index Transactions &amp; 2025 New Features
+  </h3>
+
+  <p class="course-meta">
+    Vikas Munjal · 12 h 57 min · Inglés
+  </p>
+
+  <p>
+    Optimización avanzada de SQL Server, planes de ejecución, 
+    índices, estadísticas, paralelismo, Parameter Sniffing, 
+    PSPO, OPPO, TempDB Spills, bloqueos, Deadlocks, 
+    concurrencia e In-Memory OLTP. Incluye características 
+    de SQL Server 2022 y 2025.
+  </p>
+
+  <div class="course-actions">
+
+    <a class="btn" 
+       href="https://bancopopulardo.udemy.com/course/understanding-execution-plans-indexes-sql-server/" 
+       target="_blank" rel="noopener noreferrer">
+      Ver curso en Udemy Business ↗
+    </a>
+
+    <a class="btn" 
+       href="https://www.udemy.com/course/understanding-execution-plans-indexes-sql-server/" 
+       target="_blank" rel="noopener noreferrer">
+      Ver curso en Udemy ↗
+    </a>
+
+  </div>
+</article>
+
+
+
+
+
+
+
+    <!-- <article class="card study-course">
+      <span class="course-status">Curso 10 · Pendiente</span>
+      <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>SQL Server DBA Toolkit</h3>
+      
+      <p>dbatools, DBADash, PowerShell, SqlQueryStress y herramientas de diagnóstico y mantenimiento a gran escala.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/sql-server-dba-toolkit/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article> -->
+
+
+<article class="card study-course">
+  <span class="course-status">Curso 10 · Pendiente</span>
+
+  <h3>
+    <span class="study-icon icon-sqlserver" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <path d="m6 8 4 4-4 4m7 0h5"/>
+      </svg>
+    </span>
+    PowerShell for SQL Server DBA
+  </h3>
+
+  <p class="course-meta">
+    PowerShell Academy · 9 h 45 min · Inglés
+  </p>
+
+  <p>
+    Automatización empresarial de SQL Server mediante PowerShell,
+    dbatools y DSC. Administración centralizada de instancias,
+    instalación automatizada, aplicación de parches y Cumulative
+    Updates, Backup, Restore, migraciones, seguridad, replicación
+    y monitoreo con Grafana.
+  </p>
+
+  <div class="course-actions">
+
+    <a class="btn"
+       href="https://bancopopulardo.udemy.com/course/powershell-for-sql-server-dba/"
+       target="_blank" rel="noopener noreferrer">
+      Ver curso en Udemy Business ↗
+    </a>
+
+    <a class="btn"
+       href="https://www.udemy.com/course/powershell-for-sql-server-dba/"
+       target="_blank" rel="noopener noreferrer">
+      Ver curso en Udemy ↗
+    </a>
+
+  </div>
+</article>
+
+
+
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c-8 0-15 4-15 11a6 6 0 0 0 6 6c7 0 11-7 9-17Z"/><path d="M4 22 15 11"/></svg></span>04 · MongoDB — Administración distribuida</h2>
+  <div class="cards">
+ 
+ 
+<!--  
+    <article class="card study-course">
+      <span class="course-status">Curso 11 · Pendiente</span>
+      <h3><span class="study-icon icon-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c-8 0-15 4-15 11a6 6 0 0 0 6 6c7 0 11-7 9-17Z"/><path d="M4 22 15 11"/></svg></span>MongoDB - The Ultimate Administration and Developer's Guide</h3>
+      <p class="course-meta">Firoj Atar · 37 h 40 min</p>
+      <p>Replica Sets, sharding, roles, backups, restauración, profiling, explain y mantenimiento. Reproducir los laboratorios en una versión soportada.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/the-ultimate-guide-for-mongodb/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        <a class="secondary-link" href="https://learn.mongodb.com/learning-paths/mongodb-dba-certification-learning-path" target="_blank" rel="noopener noreferrer">MongoDB University</a>
+      </div>
+    </article> -->
+
+
+<!-- CURSO 11 -->
+<article class="card study-course">
+  <span class="course-status">Curso 11 · Pendiente</span>
+
+  <h3>
+    <span class="study-icon icon-mongo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 3c-8 0-15 4-15 11a6 6 0 0 0 6 6c7 0 11-7 9-17Z"/>
+        <path d="M4 22 15 11"/>
+      </svg>
+    </span>
+    Complete MongoDB Administration Guide
+  </h3>
+
+  <p class="course-meta">
+    Bogdan Stashchuk · 10 h 17 min · Inglés
+  </p>
+
+  <p>
+    Arquitectura MongoDB, instalación y configuración,
+    BSON, CRUD, Aggregation Pipeline, índices, MongoDB Atlas,
+    administración de bases de datos, Backup y Restore.
+  </p>
+
+  <div class="course-actions">
+    <a class="btn"
+       href="https://www.udemy.com/course/mongodb-essentials-m/"
+       target="_blank" rel="noopener noreferrer">
+      Ver curso en Udemy ↗
+    </a>
+  </div>
+</article>
+
+
+<!-- CURSO 12 -->
+<article class="card study-course">
+  <span class="course-status">Curso 12 · Pendiente</span>
+
+  <h3>
+    <span class="study-icon icon-mongo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 3c-8 0-15 4-15 11a6 6 0 0 0 6 6c7 0 11-7 9-17Z"/>
+        <path d="M4 22 15 11"/>
+      </svg>
+    </span>
+    Administración de bases de datos MongoDB
+  </h3>
+
+  <p class="course-meta">
+    Loles Ferrándiz · 6 h 2 min · Español
+  </p>
+
+  <p>
+    Administración avanzada, Replica Sets, alta disponibilidad,
+    Sharding, Balanceador, índices, Database Profiler,
+    Explain Plans, seguridad, roles, auditoría, cifrado,
+    mongostat, mongotop y recuperación de bases de datos.
+  </p>
+
+  <div class="course-actions">
+    <a class="btn"
+       href="https://www.udemy.com/course/administracion-de-bases-de-datos-mongodb/"
+       target="_blank" rel="noopener noreferrer">
+      Ver curso en Udemy ↗
+    </a>
+  </div>
+</article>
+
+
+<!-- CURSO 13 -->
+<article class="card study-course">
+  <span class="course-status">Curso 13 · Pendiente</span>
+
+  <h3>
+    <span class="study-icon icon-mongo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 3c-8 0-15 4-15 11a6 6 0 0 0 6 6c7 0 11-7 9-17Z"/>
+        <path d="M4 22 15 11"/>
+      </svg>
+    </span>
+    MongoDB Database Admin Path (Self-Managed)
+  </h3>
+
+  <p class="course-meta">
+    MongoDB University · 13 horas · Gratuito
+  </p>
+
+  <p>
+    Formación oficial para administradores MongoDB.
+    Arquitectura distribuida, Sharding, Cluster Reliability,
+    Performance Tuning, monitoreo, tolerancia a fallos,
+    seguridad, autenticación, autorización, TLS, cifrado
+    y preparación para la certificación oficial MongoDB DBA.
+  </p>
+
+  <div class="course-actions">
+    <a class="btn"
+       href="https://learn.mongodb.com/learning-paths/mongodb-dba-certification-learning-path"
+       target="_blank" rel="noopener noreferrer">
+      Ver curso en MongoDB University ↗
+    </a>
+
+    <a class="secondary-link"
+       href="https://learn.mongodb.com/courses/database-administrator-certification-exam"
+       target="_blank" rel="noopener noreferrer">
+      Certificación MongoDB DBA ↗
+    </a>
+
+    <a class="secondary-link"
+       href="https://www.mongodb.com/docs/manual/"
+       target="_blank" rel="noopener noreferrer">
+      Documentación oficial ↗
+    </a>
+  </div>
+</article>
+
+
+
+
+<!-- ------------------------------------------ -->
+  </div>
+
+  <h2 class="section-title"><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>05 · Observabilidad y automatización — Database Reliability Engineering</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 12 · Pendiente</span>
+      <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>Prometheus | The Complete Hands-On for Monitoring &amp; Alerting</h3>
+      <p class="course-meta">A to Z Mentors</p>
+      <p>Prometheus, Grafana, PromQL, exporters, métricas, dashboards y alertas de infraestructura.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/prometheus-course/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 13 · Pendiente</span>
+      <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>Ansible for the Absolute Beginner - Hands-On - DevOps</h3>
+      <p class="course-meta">Mumshad Mannambeth · KodeKloud</p>
+      <p>Inventarios, playbooks, automatización de despliegues y configuración repetible de servidores.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/learn-ansible/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article>
+    <article class="card study-course">
+      <span class="course-status">Curso 14 · Pendiente</span>
+      <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>PowerShell for SQL Server DBA</h3>
+      <p class="course-meta">PowerShell Academy · 9 h 45 min</p>
+      <p>Automatización de backups, restauraciones, migraciones, replicación, seguridad y monitoreo de instancias.</p>
+      
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/powershell-for-sql-server-dba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <!-- <h2 class="section-title"><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7H7Z"/></svg></span>06 · Microsoft Azure — Certificación profesional DP-300</h2>
+  <div class="cards">
+    <article class="card study-course">
+      <span class="course-status">Curso 15 · Pendiente</span>
+      <h3><span class="study-icon icon-azure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8 13-2 9 6-3 6 3-2-9"/></svg></span>DP-300 prep: Azure Database Administrator Associate (DBA)</h3>
+      <p class="course-meta">Phillip Burton · 17 h 40 min</p>
+      <p>Preparación para el examen oficial DP-300: Azure SQL Database, SQL Managed Instance, SQL Server en Azure VM, seguridad, rendimiento, automatización y HA/DR.</p>
+      <p class="cert-note"><strong>Objetivo:</strong> Microsoft Certified: Azure Database Administrator Associate. El curso prepara para el examen; la certificación oficial requiere aprobar DP-300.</p>
+      <div class="course-actions">
+        <a class="btn" href="https://bancopopulardo.udemy.com/course/dp-300-administering-relational-databases-azure-dba/" target="_blank" rel="noopener noreferrer">Ver curso en Udemy Business ↗</a>
+        <a class="secondary-link" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/" target="_blank" rel="noopener noreferrer">Certificación oficial</a><a class="secondary-link" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300" target="_blank" rel="noopener noreferrer">Guía del examen</a>
+        
+      </div>
+    </article>
+  </div> -->
+</section>
+
+
+<h2 class="section-title">
+  <span class="study-icon icon-sqlserver" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 18a4 4 0 0 1-1-8 7 7 0 0 1 13-1
+               5 5 0 0 1 0 9Z"/>
+    </svg>
+  </span>
+  Microsoft Azure — Administración y certificaciones Cloud
+</h2>
+
+<div class="cards">
+
+  <!-- CURSO 14 - AZ-900 -->
+
+  <article class="card study-course">
+    <span class="course-status">Curso 14 · Pendiente</span>
+
+    <h3>
+      <span class="study-icon icon-sqlserver" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 18a4 4 0 0 1-1-8 7 7 0 0 1 13-1
+                   5 5 0 0 1 0 9Z"/>
+        </svg>
+      </span>
+      AZ-900 — Microsoft Azure Fundamentals
+    </h3>
+
+    <p class="course-meta">
+      Scott Duffy · 9 h 44 min · Inglés
+    </p>
+
+    <p>
+      Fundamentos de Microsoft Azure, Cloud Computing, IaaS,
+      PaaS, SaaS, máquinas virtuales, redes, almacenamiento,
+      seguridad, gobernanza y administración de costos.
+      Preparación para el examen AZ-900.
+      Certificación opcional para DP-300.
+    </p>
+
+    <div class="course-actions">
+
+      <a class="btn"
+         href="https://www.udemy.com/course/az900-azure/"
+         target="_blank" rel="noopener noreferrer">
+        Ver curso en Udemy ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/"
+         target="_blank" rel="noopener noreferrer">
+        Microsoft Learn y examen ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900"
+         target="_blank" rel="noopener noreferrer">
+        Guía oficial AZ-900 ↗
+      </a>
+
+    </div>
+  </article>
+
+
+  <!-- CURSO 15 - DP-900 -->
+
+  <article class="card study-course">
+    <span class="course-status">Curso 15 · Pendiente</span>
+
+    <h3>
+      <span class="study-icon icon-sqlserver" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="8" ry="3"/>
+          <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>
+        </svg>
+      </span>
+      DP-900 — Microsoft Azure Data Fundamentals
+    </h3>
+
+    <p class="course-meta">
+      Scott Duffy · 4 h 34 min · Inglés
+    </p>
+
+    <p>
+      Fundamentos de datos en Azure, Azure SQL Database,
+      bases de datos relacionales y NoSQL, Cosmos DB,
+      almacenamiento, OLTP, OLAP y analítica de datos.
+      Preparación para el examen DP-900.
+      Certificación opcional para DP-300.
+    </p>
+
+    <div class="course-actions">
+
+      <a class="btn"
+         href="https://www.udemy.com/course/dp900-azure/"
+         target="_blank" rel="noopener noreferrer">
+        Ver curso en Udemy ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/certifications/exams/dp-900"
+         target="_blank" rel="noopener noreferrer">
+        Microsoft Learn y examen ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+         target="_blank" rel="noopener noreferrer">
+        Guía oficial DP-900 ↗
+      </a>
+
+    </div>
+  </article>
+
+
+  <!-- CURSO 16 - DP-300 -->
+
+  <article class="card study-course">
+    <span class="course-status">
+      Curso 16 · Pendiente · Prioridad alta
+    </span>
+
+    <h3>
+      <span class="study-icon icon-sqlserver" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="8" ry="3"/>
+          <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>
+        </svg>
+      </span>
+      DP-300 — Azure Database Administrator Associate
+    </h3>
+
+    <p class="course-meta">
+      Phillip Burton · 17 h 23 min · Inglés
+    </p>
+
+    <p>
+      Administración avanzada de Azure SQL Database,
+      Azure SQL Managed Instance y SQL Server en Azure VM.
+      Seguridad, Microsoft Entra ID, migraciones, Query Store,
+      DMVs, Performance Tuning, automatización, Backup,
+      Restore, Always On, alta disponibilidad y recuperación
+      ante desastres. Preparación oficial para el examen DP-300.
+      No requiere certificaciones previas.
+    </p>
+
+    <div class="course-actions">
+
+      <a class="btn"
+         href="https://www.udemy.com/course/dp-300-administering-relational-databases-azure-dba/"
+         target="_blank" rel="noopener noreferrer">
+        Ver curso en Udemy ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/"
+         target="_blank" rel="noopener noreferrer">
+        Microsoft Learn y examen ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300"
+         target="_blank" rel="noopener noreferrer">
+        Guía oficial DP-300 ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://aka.ms/DP300-LearnPA"
+         target="_blank" rel="noopener noreferrer">
+        Simulador gratuito DP-300 ↗
+      </a>
+
+    </div>
+  </article>
+
+
+  <!-- CURSO 17 - AZ-104 -->
+
+  <article class="card study-course">
+    <span class="course-status">Curso 17 · Pendiente</span>
+
+    <h3>
+      <span class="study-icon icon-sqlserver" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="8" rx="2"/>
+          <rect x="3" y="13" width="18" height="8" rx="2"/>
+          <path d="M7 7h.01M7 17h.01"/>
+        </svg>
+      </span>
+      AZ-104 — Microsoft Azure Administrator Associate
+    </h3>
+
+    <p class="course-meta">
+      Scott Duffy · 18 h 21 min · Inglés
+    </p>
+
+    <p>
+      Administración de infraestructura Azure, Virtual Machines,
+      Microsoft Entra ID, RBAC, Virtual Networks, Storage Accounts,
+      seguridad, Azure Monitor, Backup, Azure CLI, PowerShell,
+      ARM Templates y automatización de recursos.
+      Preparación para el examen AZ-104.
+    </p>
+
+    <div class="course-actions">
+
+      <a class="btn"
+         href="https://www.udemy.com/course/70533-azure/"
+         target="_blank" rel="noopener noreferrer">
+        Ver curso en Udemy ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/exams/az-104/"
+         target="_blank" rel="noopener noreferrer">
+        Microsoft Learn y examen ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+         target="_blank" rel="noopener noreferrer">
+        Guía oficial AZ-104 ↗
+      </a>
+
+    </div>
+  </article>
+
+
+  <!-- CURSO 18 - AZ-305 -->
+
+  <article class="card study-course">
+    <span class="course-status">Curso 18 · Pendiente</span>
+
+    <h3>
+      <span class="study-icon icon-sqlserver" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="6" rx="1"/>
+          <rect x="2" y="16" width="6" height="6" rx="1"/>
+          <rect x="16" y="16" width="6" height="6" rx="1"/>
+          <path d="M12 8v4M5 16v-4h14v4"/>
+        </svg>
+      </span>
+      AZ-305 — Microsoft Azure Solutions Architect Expert
+    </h3>
+
+    <p class="course-meta">
+      Scott Duffy · 7 h 58 min · Inglés
+    </p>
+
+    <p>
+      Diseño de arquitecturas empresariales en Azure,
+      soluciones híbridas, infraestructura distribuida,
+      almacenamiento, identidad, seguridad, gobernanza,
+      escalabilidad, alta disponibilidad y Disaster Recovery.
+      Preparación para el examen AZ-305.
+      Requiere Azure Administrator Associate (AZ-104)
+      para obtener la certificación Expert.
+    </p>
+
+    <div class="course-actions">
+
+      <a class="btn"
+         href="https://www.udemy.com/course/az301-azure/"
+         target="_blank" rel="noopener noreferrer">
+        Ver curso en Udemy ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/"
+         target="_blank" rel="noopener noreferrer">
+        Microsoft Learn y certificación ↗
+      </a>
+
+      <a class="secondary-link"
+         href="https://learn.microsoft.com/certifications/resources/study-guides/az-305"
+         target="_blank" rel="noopener noreferrer">
+        Guía oficial AZ-305 ↗
+      </a>
+
+    </div>
+  </article>
+
+</div>
+
+
+
+<!-- PROYECTO MAESTRO DE ESTUDIOS -->
+
+<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Plan Maestro de Especialización (2026–2029)</h2>
+
+<div class="card">
+    <span style="background:#0a8f08;padding:5px 10px;border-radius:20px;font-size:12px;">📚 Plan de Estudio</span>
+
+    <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Database, Linux, Cloud, DevOps & IA Roadmap</h3>
+
+    <p>
+        Proyecto personal de especialización profesional para los próximos años.
+        Incluye rutas de aprendizaje, certificaciones, laboratorios, documentación,
+        proyectos prácticos y objetivos de carrera orientados a Database Administration,
+        Linux, Cloud Computing, DevOps, Kubernetes, Ciberseguridad, Inteligencia Artificial
+        y Arquitectura de Soluciones.
+    </p>
+
+    <a class="btn"
+       href="../Database-Linux-Master-Roadmap/index.html"
+       target="_blank">
+        Abrir Proyecto-
+    </a>
+</div>
+
+
+<!-- IDIOMAS 2027 -->
+<section id="idiomas-2027" aria-labelledby="idiomas-2027-title">
+  <h2 id="idiomas-2027-title" class="section-title">🌐 Idiomas · Plan 2027</h2>
+  <div class="i27-tabs" role="tablist" aria-label="Idiomas 2027">
+    <button type="button" id="i27-tab-cursos" role="tab" aria-selected="true" aria-controls="i27-cursos">Cursos</button>
+    <button type="button" id="i27-tab-progreso" role="tab" aria-selected="false" aria-controls="i27-progreso" tabindex="-1">Mi progreso</button>
+  </div>
+  <div id="i27-cursos" role="tabpanel" aria-labelledby="i27-tab-cursos" tabindex="0">
+    <div class="cards">
+      <article class="card study-course" data-i27-card="ru">
+        <span class="course-status" data-i27-status>IDI-01 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">RU</span>Ruso</h3>
+        <p class="course-meta">Instituto Pushkin · A1 · Gratis</p>
+        <p>Alfabeto cirílico, pronunciación y frases cotidianas.<br>Meta: leer palabras sencillas y presentarte en ruso.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Ruso"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://www.pushkininstitute.ru/beginner" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="secondary-link" href="https://rusoconnina.com/courses/ruso-desde-cero/ruso-desde-cero/" target="_blank" rel="noopener noreferrer">Empezar en español ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="de">
+        <span class="course-status" data-i27-status>IDI-02 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">DE</span>Alemán</h3>
+        <p class="course-meta">Deutsche Welle · Nicos Weg · A1–B1 · Gratis</p>
+        <p>Videos, vocabulario y ejercicios. Empieza por A1.<br>Meta inicial: saludar, presentarte y pedir indicaciones.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Alemán"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="it">
+        <span class="course-status" data-i27-status>IDI-03 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">IT</span>Italiano</h3>
+        <p class="course-meta">Rai Scuola · Italiano para extranjeros · Gratis</p>
+        <p>Videolecciones y vocabulario de situaciones cotidianas.<br>Meta: presentarte y pedir algo en un café.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Italiano"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://www.raiscuola.rai.it/percorsi/corsoditalianoperstranieri" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="en">
+        <span class="course-status" data-i27-status>IDI-04 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">EN</span>Inglés</h3>
+        <p class="course-meta">British Council · Comprensión oral B1 · Gratis</p>
+        <p>Audios y ejercicios de llamadas, reuniones y entrevistas.<br>Meta: resumir una reunión y explicar una tarea de DBA.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Inglés"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div id="i27-progreso" role="tabpanel" aria-labelledby="i27-tab-progreso" tabindex="0" hidden>
+    <p class="i27-note">El porcentaje mide cuánto completaste del curso. El nivel A1–C2 es tu autoevaluación, no una certificación.</p>
+    <div class="cards">
+      <fieldset class="i27-row" data-i27-row="ru">
+        <legend>Ruso</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" inputmode="numeric">
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="de">
+        <legend>Alemán</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" inputmode="numeric">
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="it">
+        <legend>Italiano</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" inputmode="numeric">
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="en">
+        <legend>Inglés</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" inputmode="numeric">
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+    </div>
+    <p class="i27-note" id="i27-save-status" role="status">Los cambios se guardan en este navegador, no en GitHub ni en otros dispositivos.</p>
+  </div>
+</section>
+
+
+<script>
+(() => {
+  "use strict";
+  const root = document.getElementById("idiomas-2027");
+  const key = "ruta-dba:idiomas:2027:v1";
+  const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const notice = root.querySelector("#i27-save-status");
+  const localNote = "Los cambios se guardan en este navegador, no en GitHub ni en otros dispositivos.";
+  let saved = {};
+  let storageAvailable = true;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
+  } catch {
+    try { localStorage.getItem(key); } catch { storageAvailable = false; }
+  }
+
+  const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+  const cards = new Map(Array.from(root.querySelectorAll("[data-i27-card]"), card => [card.dataset.i27Card, card]));
+  const state = {};
+  for (const row of root.querySelectorAll("[data-i27-row]")) {
+    const id = row.dataset.i27Row;
+    const card = cards.get(id);
+    const percent = row.querySelector("[data-i27-percent]");
+    const level = row.querySelector("[data-i27-level]");
+    const marker = card.querySelector("[data-i27-status]");
+    const courseId = marker.textContent.split(" · ")[0];
+    const bar = card.querySelector("progress");
+    const summary = card.querySelector("[data-i27-summary]");
+    const update = () => {
+      const { done, cefr } = state[id];
+      const status = done === 100 ? "Completado" : done > 0 ? "En progreso" : "Pendiente";
+      marker.textContent = courseId + " · " + status;
+      bar.value = done;
+      summary.textContent = done + " % completado · Nivel " + (cefr || "sin evaluar");
+    };
+    percent.value = clamp(saved[id]?.done);
+    level.value = levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
+    const readFields = () => { state[id] = { done: clamp(percent.value), cefr: level.value }; };
+    readFields();
+    update();
+
+    const save = () => {
+      readFields();
+      percent.value = state[id].done;
+      update();
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+        notice.textContent = "Progreso guardado. " + localNote;
+      } catch {
+        notice.textContent = "No se pudo guardar en este navegador. Los cambios se perderán al recargar.";
+      }
+    };
+    percent.addEventListener("change", save);
+    level.addEventListener("change", save);
+  }
+  if (!storageAvailable) notice.textContent = "El almacenamiento local no está disponible en este navegador.";
+
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const activate = (active, focus = false) => {
+    tabs.forEach(tab => {
+      const selected = tab === active;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    });
+    if (focus) active.focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", event => {
+      const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      const target = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
+        : direction ? (index + direction + tabs.length) % tabs.length : null;
+      if (target === null) return;
+      event.preventDefault();
+      activate(tabs[target], true);
+    });
+  });
+  // Si se usa el buscador general, volver a la pestaña de cursos.
+  document.getElementById("search")?.addEventListener("input", () => activate(tabs[0]));
+})();
+</script>
+<!-- FIN IDIOMAS 2027 -->
+
+</div>
+
+<script>
+const input=document.getElementById("search");
+const cards=[...document.querySelectorAll(".card")];
+
+input.oninput=()=>{
+const q=input.value.toLowerCase();
+cards.forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
+});
+};
+</script>
+
+</body>
+</html>
