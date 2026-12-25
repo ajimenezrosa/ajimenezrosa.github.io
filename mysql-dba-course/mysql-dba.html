@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MySQL DBA — Administración de Bases de Datos</title>
+  <title>MySQL DBA 2027 — Manual operativo</title>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
@@ -210,6 +210,29 @@
     #sidebar .module-tools button { flex: 1; margin: 0; padding: 7px 4px; font-size: 11px; background: #334155; }
     #sidebar .module-tools button:hover { background: #475569; }
     #sidebar .module-info { font-size: 11px; color: #94a3b8; margin: 8px 0 0; }
+  
+    /* Índice, búsqueda y contenido del manual 2027. */
+    #sidebar #index-button { padding: 9px 10px; margin-top: 8px; background: #1e293b; text-align: left; color: #86efac; border: 1px solid #334155; }
+    #sidebar #index-button.active { background: #16a34a; color: white; }
+    #sidebar #menu-search { margin-top: 8px; box-sizing: border-box; width: 100%; padding: 9px 10px; border: 1px solid #334155; border-radius: 8px; background: #1e293b; color: white; outline-color: #86efac; }
+    #sidebar #menu-search::placeholder { color: #94a3b8; }
+    #sidebar li[hidden], #sidebar .module-group[hidden] { display: none !important; }
+    #content-container img { max-width: 100%; height: auto; }
+    #content-container table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; margin: 1rem 0; }
+    #content-container th, #content-container td { padding: 9px 12px; border: 1px solid #dbe2ea; text-align: left; }
+    #content-container th { background: #eaf2ee; }
+    #content-container a { color: #087a3b; }
+    #content-container .notice { padding: 12px; border-radius: 8px; background: #fff7df; border-left: 4px solid #d97706; }
+    #content-container .error-box { color: #991b1b; background: #fef2f2; border-left: 4px solid #dc2626; padding: 12px; border-radius: 8px; overflow-wrap: anywhere; }
+    #sidebar .profile img { width: 96px; height: 96px; object-fit: cover; margin: 6px 0; }
+    #sidebar .profile p { font-size: 13px; line-height: 1.4; margin: 0 0 6px; }
+    @media (max-width: 800px) {
+      #sidebar .profile img { width: 48px; height: 48px; margin: 0 10px 0 0; }
+      #sidebar .profile p { font-size: 11px; }
+      #sidebar #index-button { padding: 7px 10px; margin-top: 5px; }
+      #sidebar #menu-search { padding: 6px 8px; margin-top: 5px; }
+      #sidebar { max-height: 56vh; }
+    }
   </style>
 </head>
 
@@ -217,7 +240,7 @@
 
 <div id="login">
   <div class="login-box">
-    <h1>MySQL DBA — Administración de Bases de Datos</h1>
+    <h1>MySQL DBA 2027 — Manual operativo</h1>
     <h2>by Alejandro Jiménez</h2>
 
     <div class="profile">
@@ -230,8 +253,8 @@
     </div>
 
     <p>
-      Guía práctica de administración MySQL: instalación, configuración,
-      seguridad, almacenamiento, rendimiento, backups, actualizaciones y alta disponibilidad.
+      Manual operativo de administración MySQL y Percona: instalación, seguridad,
+      mantenimiento, recuperación, replicación, rendimiento y alta disponibilidad.
     </p>
 
     <input type="password" id="password-input" placeholder="Ingrese la clave de desencriptación">
@@ -243,10 +266,10 @@
 
 <div id="app">
   <aside id="sidebar">
-    <h2>MySQL DBA</h2>
+    <h2>MySQL DBA · 2027</h2>
 <!-- ****************** -->
 
-    <h3>MySQL DBA — Administración de Bases de Datos</h3>
+    <h3>MySQL DBA 2027 — Manual operativo</h3>
     <!-- <h2>by Alejandro Jiménez</h2> -->
 
     <div class="profile">
@@ -266,224 +289,279 @@
 <!-- *************************** -->
 
     <button id="logout-button">Bloquear portal</button>
+    <button type="button" id="index-button">📚 Índice maestro</button>
+    <input type="search" id="menu-search" placeholder="Buscar procedimientos..." aria-label="Buscar procedimientos">
     <div class="module-tools">
       <button type="button" id="expand-modules">Expandir todos</button>
       <button type="button" id="collapse-modules">Contraer todos</button>
     </div>
     <div class="module-info" id="module-info"></div>
-    <ul id="menu" style="margin-top:10px" aria-label="Módulos del curso"></ul>
+    <ul id="menu" style="margin-top:10px" aria-label="Módulos del manual"></ul>
   </aside>
 
   <main id="content">
     <div id="content-container">
-      <h1>Bienvenido al curso de MySQL DBA</h1>
-      <p>Seleccione una clase del menú lateral.</p>
+      <h1>Manual operativo MySQL DBA · 2027</h1>
+      <p>Seleccione un procedimiento del menú lateral.</p>
     </div>
   </main>
 </div>
 
 <script>
+
+  // Archivos Markdown convertidos a .enc.txt con el cifrado existente.
+  // README.enc.txt es el índice maestro; no cuenta como una lección.
   const files = [
-    {
-        "title": "01. Utilidades de Linux",
-        "file": "linux-utilities-1.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "02. Instalación de MySQL Community Edition",
-        "file": "install-mysql-community-ed.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "03. Instalación de MySQL en Amazon Linux",
-        "file": "install-mysql-amazon-linux.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "04. Instalación de MySQL en Red Hat 9",
-        "file": "install-mysql-redhat-9.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "05. Instalación de MySQL en Ubuntu",
-        "file": "install-mysql-on-ubuntu.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "06. Instalación de una versión específica",
-        "file": "specific-version.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "07. Instalación local mediante RPM",
-        "file": "local-install-rpm.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "08. Instalación de MySQL 5.7",
-        "file": "install-mysql57.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "09. Instalación de Docker",
-        "file": "install-docker.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "10. Instalación de Percona Server for MySQL",
-        "file": "install-percona-mysql.enc.txt",
-        "module": "Módulo 01 · Fundamentos e instalación"
-    },
-    {
-        "title": "11. Configuración de MySQL",
-        "file": "mysql-configuration.enc.txt",
-        "module": "Módulo 02 · Configuración y seguridad"
-    },
-    {
-        "title": "12. Seguridad con mysql_secure_installation",
-        "file": "mysql_secure_installation.enc.txt",
-        "module": "Módulo 02 · Configuración y seguridad"
-    },
-    {
-        "title": "13. Configuración de zona horaria",
-        "file": "timezone.enc.txt",
-        "module": "Módulo 02 · Configuración y seguridad"
-    },
-    {
-        "title": "14. Crear usuario DBA",
-        "file": "create-dba-user.enc.txt",
-        "module": "Módulo 02 · Configuración y seguridad"
-    },
-    {
-        "title": "15. Roles y permisos de MySQL",
-        "file": "mysql-roles.enc.txt",
-        "module": "Módulo 02 · Configuración y seguridad"
-    },
-    {
-        "title": "16. Configuración con mysql_config_editor",
-        "file": "mysql_config_editor.enc.txt",
-        "module": "Módulo 02 · Configuración y seguridad"
-    },
-    {
-        "title": "17. MySQL Shell",
-        "file": "mysql-shell.enc.txt",
-        "module": "Módulo 03 · Operación y herramientas DBA"
-    },
-    {
-        "title": "18. Administración con mysqladmin",
-        "file": "mysqladmin.enc.txt",
-        "module": "Módulo 03 · Operación y herramientas DBA"
-    },
-    {
-        "title": "19. Inspección con mysqlshow",
-        "file": "mysqlshow.enc.txt",
-        "module": "Módulo 03 · Operación y herramientas DBA"
-    },
-    {
-        "title": "20. Ejecutar archivos SQL",
-        "file": "execute-sql-files.enc.txt",
-        "module": "Módulo 03 · Operación y herramientas DBA"
-    },
-    {
-        "title": "21. Base de datos de ejemplo World",
-        "file": "world-db.enc.txt",
-        "module": "Módulo 03 · Operación y herramientas DBA"
-    },
-    {
-        "title": "22. Importación con mysqlimport",
-        "file": "mysqlimport.enc.txt",
-        "module": "Módulo 03 · Operación y herramientas DBA"
-    },
-    {
-        "title": "23. Verificación con mysqlcheck",
-        "file": "mysqlcheck.enc.txt",
-        "module": "Módulo 03 · Operación y herramientas DBA"
-    },
-    {
-        "title": "24. InnoDB System Tablespace",
-        "file": "system-tablespace.enc.txt",
-        "module": "Módulo 04 · Arquitectura y almacenamiento"
-    },
-    {
-        "title": "25. InnoDB Redo Logs",
-        "file": "innodb-redo-logs.enc.txt",
-        "module": "Módulo 04 · Arquitectura y almacenamiento"
-    },
-    {
-        "title": "26. InnoDB Undo Tablespace",
-        "file": "undo-tablespace.enc.txt",
-        "module": "Módulo 04 · Arquitectura y almacenamiento"
-    },
-    {
-        "title": "27. Motor de almacenamiento MEMORY",
-        "file": "memory-engine.enc.txt",
-        "module": "Módulo 04 · Arquitectura y almacenamiento"
-    },
-    {
-        "title": "28. Slow Query Log",
-        "file": "slow-query-log.enc.txt",
-        "module": "Módulo 05 · Rendimiento y diagnóstico"
-    },
-    {
-        "title": "29. Instalación de Percona Toolkit",
-        "file": "install-percona-toolkit.enc.txt",
-        "module": "Módulo 05 · Rendimiento y diagnóstico"
-    },
-    {
-        "title": "30. Backups con mysqldump",
-        "file": "mysqldump.enc.txt",
-        "module": "Módulo 06 · Backups y recuperación"
-    },
-    {
-        "title": "31. Backups físicos",
-        "file": "physical-backup.enc.txt",
-        "module": "Módulo 06 · Backups y recuperación"
-    },
-    {
-        "title": "32. Backups con Percona XtraBackup",
-        "file": "xtrabackup.enc.txt",
-        "module": "Módulo 06 · Backups y recuperación"
-    },
-    {
-        "title": "33. Actualización menor de MySQL",
-        "file": "mysql-minor-upgrade.enc.txt",
-        "module": "Módulo 07 · Actualizaciones y mantenimiento"
-    },
-    {
-        "title": "34. Actualización mayor de MySQL",
-        "file": "mysql-major-upgrade.enc.txt",
-        "module": "Módulo 07 · Actualizaciones y mantenimiento"
-    },
-    {
-        "title": "35. Desinstalación de MySQL",
-        "file": "remove-mysql.enc.txt",
-        "module": "Módulo 07 · Actualizaciones y mantenimiento"
-    },
-    {
-        "title": "36. Administración de bases de datos en la nube",
-        "file": "cloud-database-admin.enc.txt",
-        "module": "Módulo 08 · Nube y alta disponibilidad"
-    },
-    {
-        "title": "37. MySQL en Amazon RDS",
-        "file": "rds-mysql-install-mysql.enc.txt",
-        "module": "Módulo 08 · Nube y alta disponibilidad"
-    },
-    {
-        "title": "38. Failover y alta disponibilidad",
-        "file": "failover.enc.txt",
-        "module": "Módulo 08 · Nube y alta disponibilidad"
-    },
-    {
-        "title": "Fundamentos de administración de MySQL sobre Linux",
-        "file": "01_MySQL_DBA_Preguntas_Entrevista.enc.txt",
-        "module": "Módulo 09 · MySQL_DBA_Preguntas_Entrevista"
-    }
-
-
-
+  {
+    "title": "01. MySQL DBA | Preguntas de entrevistas técnicas",
+    "file": "01_MySQL_DBA_Preguntas_Entrevista.enc.txt",
+    "module": "Módulo 01 · Fundamentos y laboratorio"
+  },
+  {
+    "title": "02. Utilidades de Linux para DBA",
+    "file": "linux-utilities-1.enc.txt",
+    "module": "Módulo 01 · Fundamentos y laboratorio"
+  },
+  {
+    "title": "03. Base de datos World: laboratorio de práctica",
+    "file": "world-db.enc.txt",
+    "module": "Módulo 01 · Fundamentos y laboratorio"
+  },
+  {
+    "title": "04. MySQL en contenedores: laboratorio reproducible",
+    "file": "install-docker.enc.txt",
+    "module": "Módulo 01 · Fundamentos y laboratorio"
+  },
+  {
+    "title": "05. MySQL Shell (mysqlsh): administración avanzada",
+    "file": "mysql-shell.enc.txt",
+    "module": "Módulo 01 · Fundamentos y laboratorio"
+  },
+  {
+    "title": "06. Motor MEMORY: comportamiento y límites",
+    "file": "memory-engine.enc.txt",
+    "module": "Módulo 01 · Fundamentos y laboratorio"
+  },
+  {
+    "title": "07. Instalación de Oracle MySQL Community en Linux",
+    "file": "install-mysql-community-ed.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "08. Instalación de MySQL en Ubuntu",
+    "file": "install-mysql-on-ubuntu.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "09. Instalación de MySQL en Red Hat Enterprise Linux 9",
+    "file": "install-mysql-redhat-9.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "10. MySQL en Amazon Linux / EC2",
+    "file": "install-mysql-amazon-linux.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "11. Instalación de Percona Server for MySQL",
+    "file": "install-percona-mysql.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "12. Compatibilidad MySQL, Percona y MariaDB",
+    "file": "mysql-percona-mariadb.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "13. MySQL 5.7: legado y transición",
+    "file": "install-mysql57.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "14. Instalación offline con paquetes RPM",
+    "file": "local-install-rpm.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "15. Instalar y fijar una versión específica",
+    "file": "specific-version.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "16. Parches y upgrade menor de MySQL / Percona",
+    "file": "mysql-minor-upgrade.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "17. Upgrade mayor y migración MySQL (5.7 → 8.0 → 8.4 LTS)",
+    "file": "mysql-major-upgrade.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "18. Retiro controlado de una instancia MySQL",
+    "file": "remove-mysql.enc.txt",
+    "module": "Módulo 02 · Instalación y ciclo de vida"
+  },
+  {
+    "title": "19. Configuración, persistencia y administración de archivos MySQL",
+    "file": "mysql-configuration.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "20. Zonas horarias en MySQL",
+    "file": "timezone.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "21. InnoDB redo log: durabilidad y capacidad",
+    "file": "innodb-redo-logs.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "22. InnoDB system tablespace: ibdata y crecimiento",
+    "file": "system-tablespace.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "23. InnoDB undo tablespaces y transacciones largas",
+    "file": "undo-tablespace.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "24. mysqladmin: operación y diagnóstico desde la terminal",
+    "file": "mysqladmin.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "25. mysqlshow: inventario rápido de objetos",
+    "file": "mysqlshow.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "26. Comprobación y mantenimiento de tablas",
+    "file": "mysqlcheck.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "27. Percona Toolkit: diagnóstico y mantenimiento",
+    "file": "install-percona-toolkit.enc.txt",
+    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+  },
+  {
+    "title": "28. Endurecimiento inicial de MySQL",
+    "file": "mysql_secure_installation.enc.txt",
+    "module": "Módulo 04 · Seguridad y gestión de acceso"
+  },
+  {
+    "title": "29. Gestión de usuarios y cuentas DBA",
+    "file": "create-dba-user.enc.txt",
+    "module": "Módulo 04 · Seguridad y gestión de acceso"
+  },
+  {
+    "title": "30. Roles y permisos por función (MySQL 8.x)",
+    "file": "mysql-roles.enc.txt",
+    "module": "Módulo 04 · Seguridad y gestión de acceso"
+  },
+  {
+    "title": "31. mysql_config_editor: conexiones sin contraseña en argumentos",
+    "file": "mysql_config_editor.enc.txt",
+    "module": "Módulo 04 · Seguridad y gestión de acceso"
+  },
+  {
+    "title": "32. Seguridad, auditoría y revisión de acceso MySQL DBA",
+    "file": "security-audit.enc.txt",
+    "module": "Módulo 04 · Seguridad y gestión de acceso"
+  },
+  {
+    "title": "33. Administración de esquemas, tablas, migración y mantenimiento",
+    "file": "schema-maintenance.enc.txt",
+    "module": "Módulo 05 · Mantenimiento y movimientos de datos"
+  },
+  {
+    "title": "34. Ejecutar scripts SQL de forma controlada",
+    "file": "execute-sql-files.enc.txt",
+    "module": "Módulo 05 · Mantenimiento y movimientos de datos"
+  },
+  {
+    "title": "35. Importación de archivos delimitados",
+    "file": "mysqlimport.enc.txt",
+    "module": "Módulo 05 · Mantenimiento y movimientos de datos"
+  },
+  {
+    "title": "36. Backup lógico y restauración con mysqldump",
+    "file": "mysqldump.enc.txt",
+    "module": "Módulo 06 · Backup y recuperación ante desastres"
+  },
+  {
+    "title": "37. Backup físico en frío (cold backup)",
+    "file": "physical-backup.enc.txt",
+    "module": "Módulo 06 · Backup y recuperación ante desastres"
+  },
+  {
+    "title": "38. Automatización de backups y retención",
+    "file": "backup-automation.enc.txt",
+    "module": "Módulo 06 · Backup y recuperación ante desastres"
+  },
+  {
+    "title": "39. Percona XtraBackup: respaldo físico online",
+    "file": "xtrabackup.enc.txt",
+    "module": "Módulo 06 · Backup y recuperación ante desastres"
+  },
+  {
+    "title": "40. Recuperación a un punto en el tiempo (PITR)",
+    "file": "pitr.enc.txt",
+    "module": "Módulo 06 · Backup y recuperación ante desastres"
+  },
+  {
+    "title": "41. Replicación asíncrona MySQL 8.4 con GTID",
+    "file": "replication-gtid.enc.txt",
+    "module": "Módulo 07 · Replicación y alta disponibilidad"
+  },
+  {
+    "title": "42. Switchover planificado y failover de réplica GTID",
+    "file": "failover.enc.txt",
+    "module": "Módulo 07 · Replicación y alta disponibilidad"
+  },
+  {
+    "title": "43. Alta disponibilidad: InnoDB Cluster, Group Replication y Router",
+    "file": "innodb-cluster.enc.txt",
+    "module": "Módulo 07 · Replicación y alta disponibilidad"
+  },
+  {
+    "title": "44. Monitoreo y checklist operativo MySQL DBA",
+    "file": "monitoring.enc.txt",
+    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+  },
+  {
+    "title": "45. Performance tuning: consultas, índices y bloqueos MySQL 8.x",
+    "file": "performance-tuning.enc.txt",
+    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+  },
+  {
+    "title": "46. Slow query log: captura temporal y análisis",
+    "file": "slow-query-log.enc.txt",
+    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+  },
+  {
+    "title": "47. RUNBOOK 00 · Respuesta inicial a incidentes MySQL",
+    "file": "runbook-incidentes.enc.txt",
+    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+  },
+  {
+    "title": "48. Administración MySQL autogestionada en la nube",
+    "file": "cloud-database-admin.enc.txt",
+    "module": "Módulo 09 · Infraestructura cloud"
+  },
+  {
+    "title": "49. AWS RDS for MySQL: administración del servicio administrado",
+    "file": "rds-mysql-install-mysql.enc.txt",
+    "module": "Módulo 09 · Infraestructura cloud"
+  }
 ];
-
+  const indexFile = "README.enc.txt";
+  const keyCheckFile = "linux-utilities-1.enc.txt";
+  const BASE = "./";
+  const fileMap = new Map(files.map(item => [item.file, item]));
   const login = document.getElementById("login");
   const app = document.getElementById("app");
   const menu = document.getElementById("menu");
@@ -491,20 +569,32 @@
   const passwordInput = document.getElementById("password-input");
   const submitButton = document.getElementById("submit-button");
   const errorMessage = document.getElementById("error-message");
-
+  const search = document.getElementById("menu-search");
+  const indexButton = document.getElementById("index-button");
   let password = "";
+  let requestId = 0;
+  let currentFile = "";
   const converter = new showdown.Converter({
-    tables: true,
-    strikethrough: true,
-    tasklists: true
+    tables: true, strikethrough: true, tasklists: true,
+    ghCompatibleHeaderId: true, simplifiedAutoLink: true
   });
 
-  const BASE = "./";
-  let requestId = 0;
+  function groupFiles() {
+    const modules = new Map();
+    files.forEach(item => {
+      if (!modules.has(item.module)) modules.set(item.module, []);
+      modules.get(item.module).push(item);
+    });
+    return modules;
+  }
 
   async function readMarkdown(fileName, key) {
     const response = await fetch(BASE + encodeURIComponent(fileName));
-    if (!response.ok) throw new Error("No se pudo cargar: " + fileName + " (HTTP " + response.status + ")");
+    if (!response.ok) {
+      const error = new Error("No se pudo cargar: " + fileName + " (HTTP " + response.status + ")");
+      error.status = response.status;
+      throw error;
+    }
     const encrypted = (await response.text()).trim();
     let markdown;
     try {
@@ -522,22 +612,30 @@
     submitButton.disabled = true;
     errorMessage.textContent = "";
     try {
-      const markdown = await readMarkdown(files[0].file, key);
+      // Se verifica la clave con un archivo del portal original.
+      // El nuevo índice no es requisito para desbloquear documentos previos.
+      await readMarkdown(keyCheckFile, key);
       password = key;
       passwordInput.value = "";
       buildMenu();
-      renderMarkdown(markdown);
       login.style.display = "none";
       app.style.display = "flex";
+      await showIndex();
     } catch (error) {
       errorMessage.textContent = error.message;
     } finally { submitButton.disabled = false; }
   }
   submitButton.addEventListener("click", unlock);
-  passwordInput.addEventListener("keydown", e => { if (e.key === "Enter" && !submitButton.disabled) unlock(); });
+  passwordInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !submitButton.disabled) unlock();
+  });
   document.getElementById("logout-button").addEventListener("click", () => {
     requestId++;
     password = "";
+    currentFile = "";
+    search.value = "";
+    indexButton.classList.remove("active");
+    indexButton.removeAttribute("aria-current");
     content.replaceChildren();
     menu.replaceChildren();
     app.style.display = "none";
@@ -545,23 +643,13 @@
     passwordInput.focus();
   });
 
-  // Agrupa automáticamente las lecciones según la propiedad module.
-  // Para añadir contenido, basta con agregar entradas al arreglo files.
   function buildMenu() {
     menu.replaceChildren();
-    const modules = new Map();
-    files.forEach((item, index) => {
-      if (!modules.has(item.module)) modules.set(item.module, []);
-      modules.get(item.module).push({ item, index });
-    });
-    document.getElementById("module-info").textContent =
-      `${modules.size} módulos · ${files.length} lecciones`;
-
-    modules.forEach((lessons, moduleName) => {
+    groupFiles().forEach((lessons, moduleName) => {
       const group = document.createElement("li");
       group.className = "module-group";
+      group.dataset.module = moduleName;
       const details = document.createElement("details");
-      details.open = lessons.some(({ index }) => index === 0);
       const summary = document.createElement("summary");
       const label = document.createElement("span");
       label.className = "module-label";
@@ -569,13 +657,14 @@
       const count = document.createElement("span");
       count.className = "module-count";
       count.textContent = lessons.length;
-      count.setAttribute("aria-label", `${lessons.length} lecciones`);
+      count.setAttribute("aria-label", lessons.length + " procedimientos");
       summary.append(label, count);
       const list = document.createElement("ul");
       list.className = "module-lessons";
-      lessons.forEach(({ item, index }) => {
+      lessons.forEach(item => {
         const li = document.createElement("li");
         li.tabIndex = 0;
+        li.dataset.file = item.file;
         li.setAttribute("role", "button");
         li.textContent = item.title;
         li.addEventListener("keydown", e => {
@@ -583,67 +672,204 @@
             e.preventDefault(); li.click();
           }
         });
-        li.addEventListener("click", () => {
-          menu.querySelectorAll(".module-lessons li.active").forEach(el => {
-            el.classList.remove("active");
-            el.removeAttribute("aria-current");
-          });
-          li.classList.add("active");
-          li.setAttribute("aria-current", "page");
-          loadFile(item.file, item.title);
-        });
-        if (index === 0) {
-          li.classList.add("active");
-          li.setAttribute("aria-current", "page");
-        }
+        li.addEventListener("click", () => openDocument(item.file));
         list.appendChild(li);
       });
       details.append(summary, list);
       group.appendChild(details);
       menu.appendChild(group);
     });
+    filterMenu();
   }
 
+  function normalize(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function filterMenu() {
+    const query = normalize(search.value.trim());
+    let count = 0;
+    menu.querySelectorAll(".module-group").forEach(group => {
+      let visible = 0;
+      const moduleMatch = normalize(group.dataset.module).includes(query);
+      group.querySelectorAll(".module-lessons li").forEach(li => {
+        const match = !query || moduleMatch || normalize(li.textContent + " " + li.dataset.file).includes(query);
+        li.hidden = !match;
+        if (match) visible++;
+      });
+      group.hidden = visible === 0;
+      group.querySelector(".module-count").textContent = visible;
+      if (query && visible) group.querySelector("details").open = true;
+      count += visible;
+    });
+    const total = groupFiles().size + " módulos · " + files.length + " procedimientos";
+    document.getElementById("module-info").textContent = query ? count + " resultados · " + total : total;
+  }
+  search.addEventListener("input", filterMenu);
   document.getElementById("expand-modules").addEventListener("click", () => {
-    menu.querySelectorAll("details").forEach(el => { el.open = true; });
+    menu.querySelectorAll(".module-group:not([hidden]) details").forEach(el => { el.open = true; });
   });
   document.getElementById("collapse-modules").addEventListener("click", () => {
     menu.querySelectorAll("details").forEach(el => { el.open = false; });
   });
 
-  function renderMarkdown(markdown) {
-    content.innerHTML = DOMPurify.sanitize(converter.makeHtml(markdown));
-    addCopyButtons();
-    document.getElementById("content").scrollTop = 0;
+  function markActive(file) {
+    currentFile = file;
+    indexButton.classList.toggle("active", file === indexFile);
+    if (file === indexFile) indexButton.setAttribute("aria-current", "page");
+    else indexButton.removeAttribute("aria-current");
+    menu.querySelectorAll(".module-lessons li").forEach(li => {
+      const active = li.dataset.file === file;
+      li.classList.toggle("active", active);
+      if (active) {
+        li.setAttribute("aria-current", "page");
+        li.closest("details").open = true;
+      } else li.removeAttribute("aria-current");
+    });
   }
 
-  async function loadFile(fileName, title) {
+  // Un respaldo del índice se genera con el propio menú (solo nombres/rutas).
+  // Si README.enc.txt está disponible, se muestra el índice completo cifrado.
+  function localIndex() {
+    const quick = [
+      ["Incidentes y errores", "runbook-incidentes.enc.txt"],
+      ["Instalación / hardening", "install-mysql-community-ed.enc.txt"],
+      ["Recuperación PITR", "pitr.enc.txt"],
+      ["Replicación GTID", "replication-gtid.enc.txt"],
+      ["Failover", "failover.enc.txt"],
+      ["Alta disponibilidad / Router", "innodb-cluster.enc.txt"],
+      ["Rendimiento", "performance-tuning.enc.txt"],
+      ["Monitoreo diario", "monitoring.enc.txt"],
+      ["Upgrade mayor", "mysql-major-upgrade.enc.txt"]
+    ];
+    let md = "# Manual operativo MySQL DBA · 2027\n\n**9 módulos · 49 procedimientos**\n\n## Acceso directo por necesidad\n\n";
+    quick.forEach(([title, file]) => { md += "- [" + title + "](" + file.replace(/\.enc\.txt$/, ".md") + ")\n"; });
+    md += "\n## Índice por módulos\n\n";
+    groupFiles().forEach((lessons, module) => {
+      md += "### " + module + "\n\n";
+      lessons.forEach(item => { md += "- [" + item.title + "](" + item.file.replace(/\.enc\.txt$/, ".md") + ")\n"; });
+      md += "\n";
+    });
+    return md;
+  }
+
+  function scrollToSection(fragment) {
+    if (!fragment) return;
+    let id = fragment;
+    try { id = decodeURIComponent(fragment); } catch (_) {}
+    const target = document.getElementById(id);
+    if (target && content.contains(target)) target.scrollIntoView({ block: "start" });
+  }
+
+  function renderMarkdown(markdown, fragment = "") {
+    content.innerHTML = DOMPurify.sanitize(converter.makeHtml(markdown));
+    // Los enlaces a sitios externos abren otra pestaña; no se pierde el portal.
+    content.querySelectorAll("a[href]").forEach(a => {
+      if (/^https?:\/\//i.test(a.getAttribute("href"))) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+    });
+    addCopyButtons();
+    document.getElementById("content").scrollTop = 0;
+    scrollToSection(fragment);
+  }
+
+  async function showIndex(fragment = "") {
+    if (!password) return;
     const id = ++requestId;
-    content.textContent = "Cargando: " + title;
+    markActive(indexFile);
+    renderMarkdown(localIndex(), fragment);
     try {
-      const markdown = await readMarkdown(fileName, password);
-      if (id === requestId && password) renderMarkdown(markdown);
+      const md = await readMarkdown(indexFile, password);
+      if (id === requestId && password) renderMarkdown(md, fragment);
     } catch (error) {
-      if (id === requestId) content.textContent = "Error: " + error.message;
+      if (id !== requestId || !password) return;
+      const note = document.createElement("p");
+      note.className = "notice";
+      note.textContent = "Índice integrado del menú. Para ver el índice maestro completo, coloca README.enc.txt junto al HTML, cifrado con la misma clave.";
+      content.insertBefore(note, content.children[1] || null);
+    }
+  }
+  indexButton.addEventListener("click", () => showIndex());
+
+  async function openDocument(fileName, fragment = "") {
+    if (!password) return;
+    if (fileName === indexFile) return showIndex(fragment);
+    const item = fileMap.get(fileName);
+    if (!item) return;
+    if (search.value) { search.value = ""; filterMenu(); }
+    const id = ++requestId;
+    markActive(item.file);
+    content.textContent = "Cargando: " + item.title;
+    try {
+      const markdown = await readMarkdown(item.file, password);
+      if (id === requestId && password) renderMarkdown(markdown, fragment);
+    } catch (error) {
+      if (id !== requestId || !password) return;
+      content.replaceChildren();
+      const title = document.createElement("h2");
+      title.textContent = item.title;
+      const message = document.createElement("p");
+      message.className = "error-box";
+      message.textContent = error.message;
+      const hint = document.createElement("p");
+      hint.textContent = error.status === 404
+        ? "Convierte y cifra el Markdown correspondiente. Debe existir " + item.file + " en la misma carpeta del portal."
+        : "Comprueba que el archivo esté en el servidor y cifrado con la misma clave del portal.";
+      content.append(title, message, hint);
     }
   }
 
+  // Enlaces internos del Markdown: se abren dentro del portal cifrado.
+  // Nunca se solicita un .md en claro.
+  content.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || !content.contains(a)) return;
+    const href = a.getAttribute("href");
+    if (!href) return;
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      scrollToSection(href.slice(1));
+      return;
+    }
+    if (/^(?:https?:|mailto:|tel:|\/\/)/i.test(href)) return;
+    const hashIndex = href.indexOf("#");
+    const pathPart = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
+    const fragment = hashIndex >= 0 ? href.slice(hashIndex + 1) : "";
+    let path;
+    try { path = decodeURIComponent(pathPart).replace(/^\.\//, ""); } catch (_) { return; }
+    if (!/^[\w.-]+\.(?:md|html|enc\.txt)$/i.test(path)) return;
+    const encrypted = path.replace(/\.(md|html)$/i, ".enc.txt");
+    if (!fileMap.has(encrypted) && encrypted !== indexFile) return;
+    e.preventDefault();
+    if (encrypted === currentFile && fragment) {
+      scrollToSection(fragment);
+    } else {
+      openDocument(encrypted, fragment);
+    }
+  });
+
   function addCopyButtons() {
-    document.querySelectorAll("#content-container pre").forEach(pre => {
+    content.querySelectorAll("pre").forEach(pre => {
       const original = pre.textContent;
       const button = document.createElement("button");
+      button.type = "button";
       button.textContent = "Copiar";
       button.className = "copy-button";
-
-      button.addEventListener("click", () => {
-        navigator.clipboard.writeText(original).catch(() => { button.textContent = "Error al copiar"; });
-        button.textContent = "Copiado";
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(original);
+          button.textContent = "Copiado";
+        } catch (_) {
+          button.textContent = "Error al copiar";
+        }
         setTimeout(() => button.textContent = "Copiar", 1500);
       });
-
       pre.appendChild(button);
     });
   }
+
 </script>
 
 </body>
