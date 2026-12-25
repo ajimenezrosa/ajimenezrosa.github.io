@@ -1,1280 +1,162 @@
-```html
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<title>SQL Server Always On - Laboratorios AOAG y FCI</title>
-
-<!-- Librería para desencriptar los archivos -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Always On y WSFC · Manual operativo 2027</title>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
 <style>
-/* =========================================================
-   CONFIGURACIÓN GENERAL
-========================================================= */
-
-*{
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#1e1e1e;
-  color:#d4d4d4;
-}
-
-/* =========================================================
-   PANTALLA DE ACCESO
-========================================================= */
-
-#login{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:30px 20px;
-  text-align:center;
-  background:
-    radial-gradient(
-      circle at top,
-      #1e3a5f 0%,
-      #132b43 36%,
-      #111827 72%,
-      #080b12 100%
-    );
-}
-
-.login-box{
-  width:100%;
-  max-width:760px;
-  padding:40px;
-  background:#1f2937;
-  border:1px solid #29465b;
-  border-radius:16px;
-  box-shadow:
-    0 22px 55px rgba(0,0,0,.6),
-    0 0 0 1px rgba(255,255,255,.03);
-}
-
-.login-box h1{
-  margin:0 0 8px;
-  color:#ffffff;
-  font-size:34px;
-}
-
-.login-box h2{
-  margin:0 0 22px;
-  color:#60a5fa;
-  font-size:20px;
-  font-weight:normal;
-}
-
-.login-description{
-  max-width:650px;
-  margin:20px auto;
-  color:#cbd5e1;
-  line-height:1.7;
-  font-size:15px;
-}
-
-.profile img{
-  width:180px;
-  height:180px;
-  object-fit:cover;
-  border-radius:50%;
-  margin:12px 0 16px;
-  border:4px solid #2563eb;
-  box-shadow:0 8px 25px rgba(0,0,0,.45);
-}
-
-.profile p{
-  margin:0;
-  color:#dbeafe;
-  line-height:1.6;
-}
-
-.profile strong{
-  color:#ffffff;
-  font-size:18px;
-}
-
-.login-form{
-  max-width:520px;
-  margin:28px auto 0;
-}
-
-.password-container{
-  position:relative;
-}
-
-input[type="password"],
-input[type="text"]{
-  width:100%;
-  padding:14px 48px 14px 15px;
-  border:1px solid #4b5563;
-  border-radius:9px;
-  outline:none;
-  background:#111827;
-  color:#ffffff;
-  font-size:15px;
-  transition:.2s;
-}
-
-input[type="password"]:focus,
-input[type="text"]:focus{
-  border-color:#60a5fa;
-  box-shadow:0 0 0 3px rgba(96,165,250,.2);
-}
-
-.toggle-password{
-  position:absolute;
-  top:50%;
-  right:13px;
-  transform:translateY(-50%);
-  margin:0;
-  padding:4px;
-  border:none;
-  background:transparent;
-  color:#94a3b8;
-  font-size:19px;
-  cursor:pointer;
-}
-
-.toggle-password:hover{
-  color:#ffffff;
-}
-
-#submit-button{
-  width:100%;
-  margin-top:14px;
-  padding:13px 24px;
-  border:none;
-  border-radius:9px;
-  background:#2563eb;
-  color:#ffffff;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
-}
-
-#submit-button:hover{
-  background:#1d4ed8;
-  transform:translateY(-1px);
-}
-
-#submit-button:active{
-  transform:translateY(0);
-}
-
-#submit-button:disabled{
-  opacity:.7;
-  cursor:not-allowed;
-}
-
-#error-message{
-  min-height:22px;
-  margin:13px 0 0;
-  color:#fca5a5;
-  font-weight:bold;
-  font-size:14px;
-}
-
-/* =========================================================
-   APLICACIÓN PRINCIPAL
-========================================================= */
-
-#app{
-  display:none;
-  width:100%;
-  height:100vh;
-  overflow:hidden;
-}
-
-/* =========================================================
-   MENÚ LATERAL
-========================================================= */
-
-#sidebar{
-  width:410px;
-  min-width:410px;
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-  background:#1e1e1e;
-  color:#d4d4d4;
-  border-right:1px solid #333333;
-  font-family:"Segoe UI",Arial,sans-serif;
-}
-
-.sidebar-header{
-  padding:15px 16px;
-  background:#252526;
-  border-bottom:1px solid #333333;
-}
-
-.sidebar-header h2{
-  margin:0;
-  color:#ffffff;
-  font-size:17px;
-}
-
-.sidebar-profile{
-  padding:18px 15px;
-  text-align:center;
-  background:#1e1e1e;
-  border-bottom:1px solid #333333;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.sidebar-profile img{
-  display:block;
-  width:90px;
-  height:90px;
-  object-fit:cover;
-  margin:0 auto 10px;
-  border-radius:50%;
-  border:3px solid #2563eb;
-}
-
-.sidebar-profile strong{
-  color:#ffffff;
-  font-size:14px;
-}
-
-.sidebar-profile-description{
-  margin-top:8px;
-  color:#9ca3af;
-  font-size:12px;
-}
-
-.folder{
-  padding:11px 15px;
-  background:#252526;
-  color:#60a5fa;
-  font-weight:bold;
-  font-size:14px;
-  border-bottom:1px solid #333333;
-}
-
-.menu-container{
-  flex:1;
-  overflow-y:auto;
-  scrollbar-width:thin;
-  scrollbar-color:#555555 #1e1e1e;
-}
-
-.menu-container::-webkit-scrollbar{
-  width:10px;
-}
-
-.menu-container::-webkit-scrollbar-track{
-  background:#1e1e1e;
-}
-
-.menu-container::-webkit-scrollbar-thumb{
-  background:#4b4b4b;
-  border-radius:5px;
-}
-
-.menu-container::-webkit-scrollbar-thumb:hover{
-  background:#606060;
-}
-
-#menu{
-  list-style:none;
-  margin:0;
-  padding:4px 0 18px;
-}
-
-#menu li{
-  display:flex;
-  align-items:flex-start;
-  gap:9px;
-  padding:10px 12px 10px 20px;
-  cursor:pointer;
-  font-size:14px;
-  line-height:1.4;
-  border-left:3px solid transparent;
-  transition:
-    background-color .15s,
-    color .15s,
-    border-color .15s;
-}
-
-#menu li:hover{
-  background:#2a2d2e;
-}
-
-#menu li.active{
-  color:#ffffff;
-  background:#37373d;
-  border-left-color:#2563eb;
-}
-
-.file-icon{
-  width:20px;
-  flex-shrink:0;
-  text-align:center;
-}
-
-.file-name{
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.sidebar-footer{
-  padding:10px 14px;
-  background:#2563eb;
-  color:#ffffff;
-  font-size:12px;
-  text-align:center;
-}
-
-/* =========================================================
-   CONTENIDO PRINCIPAL
-========================================================= */
-
-#content{
-  flex:1;
-  height:100vh;
-  overflow:hidden;
-  background:#ffffff;
-  color:#1f2937;
-}
-
-#content-container{
-  width:100%;
-  height:100%;
-}
-
-/* =========================================================
-   VISOR DE DOCUMENTOS HTML
-========================================================= */
-
-#viewer{
-  display:none;
-  width:100%;
-  height:100%;
-  border:none;
-  background:#ffffff;
-}
-
-#welcome-container{
-  height:100%;
-  overflow-y:auto;
-  padding:40px;
-}
-
-.welcome-card{
-  max-width:1050px;
-  margin:auto;
-  padding:34px;
-  background:linear-gradient(135deg,#eff6ff,#ffffff);
-  border:1px solid #bfdbfe;
-  border-radius:12px;
-  box-shadow:0 8px 25px rgba(15,23,42,.08);
-  line-height:1.75;
-}
-
-.welcome-card h1{
-  margin-top:0;
-  padding-bottom:12px;
-  color:#1e3a8a;
-  border-bottom:2px solid #bfdbfe;
-}
-
-.welcome-card h2{
-  margin-top:30px;
-  color:#1d4ed8;
-}
-
-.welcome-card ul{
-  padding-left:28px;
-}
-
-.welcome-card li{
-  margin:8px 0;
-}
-
-/* =========================================================
-   ESTADOS DE CARGA Y ERROR
-========================================================= */
-
-#status-container{
-  display:none;
-  height:100%;
-  overflow-y:auto;
-  padding:40px;
-}
-
-.status-box{
-  max-width:950px;
-  margin:auto;
-  padding:22px;
-  border-radius:8px;
-  line-height:1.7;
-}
-
-.loading-message{
-  color:#1e3a8a;
-  background:#eff6ff;
-  border:1px solid #bfdbfe;
-  border-left:5px solid #2563eb;
-}
-
-.error-message{
-  color:#991b1b;
-  background:#fef2f2;
-  border:1px solid #fecaca;
-  border-left:5px solid #dc2626;
-}
-
-/* =========================================================
-   BARRA SUPERIOR DEL DOCUMENTO
-========================================================= */
-
-.document-toolbar{
-  display:none;
-  position:absolute;
-  top:0;
-  right:0;
-  left:410px;
-  z-index:20;
-  min-height:52px;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:8px 16px;
-  background:#f8fafc;
-  border-bottom:1px solid #dbe3ec;
-  box-shadow:0 2px 6px rgba(15,23,42,.08);
-}
-
-.document-toolbar.visible{
-  display:flex;
-}
-
-.document-title{
-  min-width:0;
-  overflow:hidden;
-  color:#1e3a8a;
-  font-weight:bold;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-
-.toolbar-actions{
-  display:flex;
-  flex-shrink:0;
-  gap:8px;
-}
-
-.toolbar-button{
-  padding:8px 12px;
-  border:1px solid #cbd5e1;
-  border-radius:6px;
-  background:#ffffff;
-  color:#334155;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.toolbar-button:hover{
-  color:#ffffff;
-  background:#2563eb;
-  border-color:#2563eb;
-}
-
-#viewer.toolbar-active{
-  padding-top:52px;
-}
-
-/* =========================================================
-   BOTÓN PARA MOSTRAR EL MENÚ EN MÓVILES
-========================================================= */
-
-#mobile-menu-button{
-  display:none;
-  position:fixed;
-  top:12px;
-  left:12px;
-  z-index:1002;
-  width:44px;
-  height:44px;
-  margin:0;
-  padding:0;
-  border:none;
-  border-radius:8px;
-  background:#2563eb;
-  color:#ffffff;
-  font-size:22px;
-  cursor:pointer;
-  box-shadow:0 4px 12px rgba(0,0,0,.3);
-}
-
-#sidebar-overlay{
-  display:none;
-}
-
-/* =========================================================
-   DISEÑO RESPONSIVO
-========================================================= */
-
-@media(max-width:900px){
-  #mobile-menu-button{
-    display:block;
-  }
-
-  #sidebar{
-    position:fixed;
-    top:0;
-    left:-410px;
-    z-index:1001;
-    transition:left .25s ease;
-    box-shadow:8px 0 25px rgba(0,0,0,.4);
-  }
-
-  #sidebar.open{
-    left:0;
-  }
-
-  #sidebar-overlay{
-    position:fixed;
-    inset:0;
-    z-index:1000;
-    background:rgba(0,0,0,.55);
-  }
-
-  #sidebar-overlay.visible{
-    display:block;
-  }
-
-  .document-toolbar{
-    left:0;
-    padding-left:68px;
-  }
-
-  #welcome-container,
-  #status-container{
-    padding:78px 22px 30px;
-  }
-}
-
-@media(max-width:520px){
-  .login-box{
-    padding:28px 18px;
-  }
-
-  .login-box h1{
-    font-size:26px;
-  }
-
-  .profile img{
-    width:145px;
-    height:145px;
-  }
-
-  #sidebar{
-    width:90%;
-    min-width:0;
-    left:-100%;
-  }
-
-  .document-toolbar{
-    min-height:62px;
-    align-items:flex-start;
-    padding-top:11px;
-  }
-
-  .document-title{
-    padding-top:7px;
-    font-size:13px;
-  }
-
-  .toolbar-button{
-    padding:7px 9px;
-    font-size:12px;
-  }
-
-  #viewer.toolbar-active{
-    padding-top:62px;
-  }
-
-  .welcome-card{
-    padding:24px 18px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- =======================================================
-     PANTALLA DE ACCESO
-======================================================= -->
-
-<section id="login">
-  <div class="login-box">
-
-    <h1>SQL Server Always On</h1>
-    <h2>Availability Groups y Failover Cluster Instances</h2>
-
-    <div class="profile">
-      <img
-        src="https://avatars.githubusercontent.com/u/7384546?v=4"
-        alt="José Alejandro Jiménez Rosa"
-      >
-
-      <p>
-        <strong>José Alejandro Jiménez Rosa</strong><br>
-        Database Administrator y docente universitario<br>
-        SQL Server · PostgreSQL · MongoDB · Oracle
-      </p>
-    </div>
-
-    <p class="login-description">
-      Laboratorios prácticos para instalar, configurar,
-      administrar y mantener soluciones de alta disponibilidad
-      con Windows Server Failover Clustering, SQL Server
-      Always On Availability Groups y Failover Cluster Instances.
-    </p>
-
-    <div class="login-form">
-
-      <div class="password-container">
-        <input
-          type="password"
-          id="password-input"
-          placeholder="Ingrese la clave de desencriptación"
-          autocomplete="current-password"
-        >
-
-        <button
-          type="button"
-          id="toggle-password"
-          class="toggle-password"
-          aria-label="Mostrar u ocultar contraseña"
-          title="Mostrar u ocultar contraseña"
-        >
-          👁
-        </button>
-      </div>
-
-      <button type="button" id="submit-button">
-        Ingresar a los laboratorios
-      </button>
-
-      <p id="error-message"></p>
-
-    </div>
-
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--edge:#2c3b51;--text:#e3edf9;--muted:#a8bed5;--accent:#49d7cf;--blue:#89a8ff;--warn:#f4cc80}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+button,input{font:inherit}button{cursor:pointer;color:var(--text);background:#1b3048;border:1px solid #3b536c;border-radius:9px;padding:8px 12px}button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(--accent)}a{color:#91c6ff}
+header{padding:18px 25px;background:#101c2d;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:13px;align-items:center}.badge{flex:none;border-radius:14px;width:47px;height:47px;display:grid;place-items:center;background:linear-gradient(145deg,#3152c9,#007b82);color:white;font-weight:850;font-size:16px}
+h1.brandtitle{font-size:19px;margin:0;line-height:1.2}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+#shell{display:grid;grid-template-columns:minmax(265px,335px) minmax(0,1fr);min-height:calc(100vh - 84px)}
+aside{border-right:1px solid var(--edge);background:#101a2a;padding:16px;position:sticky;top:0;height:100vh;overflow:auto}
+.search{width:100%;background:#08121e;color:var(--text);border:1px solid #3b5066;border-radius:9px;padding:10px}
+.controls{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.controls button{font-size:12px;padding:5px 8px}
+details.group{border:1px solid var(--edge);background:#17243a;border-radius:9px;margin:8px 0}
+details.group summary{padding:11px 10px;cursor:pointer;font-weight:650;color:#dce8fc;font-size:13px}
+details.group button{display:block;text-align:left;width:100%;border:0;background:transparent;padding:8px 11px;font-size:13px;border-radius:0;color:#bdd0e7;border-top:1px solid #2a3b50}
+details.group button.active{color:white;background:#27466a;border-left:3px solid var(--accent)}
+details.group button:hover{background:#20374d}.done{color:var(--accent)}.historico{color:#c5ad81}.count{color:var(--muted);font-size:12px}progress{width:100%;height:10px;accent-color:var(--accent)}
+main{padding:24px clamp(18px,4vw,55px);min-width:0;max-width:1250px;width:100%;margin:auto;align-self:start}
+#status{font-size:13px;color:var(--muted);margin-bottom:8px}#article{min-height:240px}#article h1{font-size:clamp(23px,3.3vw,35px);line-height:1.25;margin:.6em 0 .8em}#article h2{margin:1.65em 0 .5em;padding-bottom:7px;border-bottom:1px solid var(--edge);font-size:24px;line-height:1.3}#article h3{font-size:18px;margin:1.3em 0 .5em;color:#add0fe}
+#article img{display:block;max-width:100%;height:auto;margin:16px auto;border:1px solid var(--edge);border-radius:12px}
+#article li{margin:5px 0}#article table{border-collapse:collapse;width:100%;font-size:14px}#article th,#article td{border:1px solid var(--edge);padding:9px;vertical-align:top}#article th{background:#223853;color:#e4efff;text-align:left}.table-scroll{overflow:auto;margin:14px 0}
+#article pre{background:#070e19;border:1px solid #33475c;border-radius:10px;padding:18px;white-space:pre;overflow:auto;line-height:1.5;tab-size:4;margin-top:5px}code{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b2e8dd}#article blockquote{border-left:4px solid var(--warn);padding:8px 13px;margin:12px 0;background:#27251f}
+.copyrow{display:flex;justify-content:flex-end;margin-top:14px}.copyrow button{font-size:12px;padding:5px 9px}#toc{background:#15263a;border:1px solid var(--edge);padding:12px 15px;border-radius:12px;margin:12px 0;max-height:260px;overflow:auto}#toc a{display:block;font-size:13px}
+.notice{border:1px solid #705731;background:#2b271e;color:#f4ddb4;padding:12px 15px;border-radius:10px;margin:12px 0}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.bar button{font-size:13px}.bar .spacer{flex:1}
+#gate{max-width:560px;margin:12vh auto;padding:28px;background:#131f31;border:1px solid var(--edge);border-radius:18px}.gatewrap{padding:20px}#gate h2{font-size:26px;margin-top:0}#gate label{display:block;color:var(--muted)}#pass{width:100%;padding:12px;margin:6px 0 10px;background:#091420;border:1px solid #3d546b;color:white;border-radius:9px}#error{min-height:25px;color:#ffad9f}.hide{display:none!important}
+@media(max-width:800px){header{padding:12px}.brandtitle{font-size:17px}#shell{display:block}aside{position:relative;height:auto;max-height:53vh;border-right:0;border-bottom:1px solid var(--edge)}main{padding:15px}#gate{margin:5vh auto}}
+@media print{header,aside,#toc,.bar,#status,.copyrow,.notice,#navtoggle{display:none!important}#shell{display:block}body,main,#article{background:white;color:black}#article pre{background:#f4f4f4;color:black;white-space:pre-wrap}code,a{color:black}#article th{background:#eee;color:black}}
+
+
+/* Identidad visual personal: misma portada y retrato del portal original. */
+body.locked{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1a2f4b 0%,#152032 51%,#101622 100%)}
+body.locked>header{display:none}
+body.locked .gatewrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+#gate{width:100%;max-width:480px;margin:0;padding:26px 35px 24px;border:1px solid #354354;border-radius:12px;background:#1e2836;box-shadow:0 14px 36px rgba(0,0,0,.28);text-align:center}
+#gate h2{font-size:22px;line-height:1.35;color:#fff;margin:0 0 1px;font-weight:750}
+#gate .gate-subtitle{margin:0 0 21px;color:#69aafc;font-size:13px}
+.gate-profile img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:2px solid #2e6df1;display:block;margin:0 auto 8px;box-shadow:0 7px 18px rgba(0,0,0,.25)}
+.gate-profile strong{display:block;font-size:13px;line-height:1.5;color:#f6f8fd}
+.gate-profile .credentials{font-size:11px;font-weight:400;color:#dde7f5;line-height:1.55}
+#gate .gate-description{font-size:11px;color:#c4d0df;line-height:1.65;margin:15px 0 19px}
+#gate #unlock{max-width:346px;margin:0 auto}
+.password-field{position:relative;width:100%}
+#gate #pass{width:100%;height:33px;color:#132033;background:#e8effc;border:1px solid #788ba8;border-radius:6px;padding:6px 35px 6px 10px;font-size:12px;margin:0;outline-color:#6fa1ff;color-scheme:light}
+#gate #showpass{position:absolute;right:2px;top:1px;width:33px;height:31px;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:transparent;color:#586b80;font-size:15px}
+#gate #enter{display:block;width:100%;margin-top:10px;background:#245deb;border:1px solid #3878ff;color:white;border-radius:6px;padding:7px 10px;font-weight:700;font-size:11px;min-height:30px}
+#gate #enter:hover{background:#3470f9}
+#gate #error{margin:5px 0 0;min-height:18px;font-size:11px}
+#gate .gate-footer{font-size:10px;line-height:1.5;color:#aebdd0;margin-top:4px}
+#gate .gate-footer a{color:#8fbdff}
+.sidebar-author{display:flex;align-items:center;gap:10px;margin:0 0 15px;padding:11px 10px;border:1px solid #31445c;border-radius:10px;background:#162439}
+.sidebar-author img{width:49px;height:49px;object-fit:cover;border-radius:50%;border:2px solid #448bfd;flex:none}
+.sidebar-author strong{display:block;color:#f0f6ff;font-size:12px;line-height:1.45}
+.sidebar-author small{display:block;font-size:10px;color:#b6cde6;line-height:1.45}
+@media(max-width:500px){body.locked .gatewrap{padding:14px}#gate{padding:25px 19px 19px}.gate-profile img{width:112px;height:112px}}
+
+
+#article .checkrow{list-style:none;margin:6px 0}#article .runcheck{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle;margin-right:7px}#article figure{margin:15px 0}#article article>header,#article article>footer{font-size:12px;color:var(--muted);display:block;padding:7px 0;background:transparent;border:0}#article input[type="text"],#article input[type="password"]{display:none}
+
+/* Lectura clara similar al visor original, con modo nocturno opcional. */
+main.reader-light{background:#f7faff;color:#25354b;border-radius:0 0 15px 15px;box-shadow:0 7px 24px #07111e40}
+main.reader-light #status,main.reader-light .count{color:#51647d}
+main.reader-light #article h1{color:#15366b} main.reader-light #article h2{color:#1d4b86;border-bottom-color:#d7e4f3} main.reader-light #article h3{color:#265994}
+main.reader-light #article a{color:#195cba} main.reader-light #article td,main.reader-light #article th{border-color:#d4e2f1} main.reader-light #article th{background:#e3edf9;color:#173e72}
+main.reader-light #article code:not(pre code){color:#185b65;background:#e6f2f3;padding:1px 3px;border-radius:3px}
+main.reader-light #article article>header,main.reader-light #article article>footer{color:#58708d}
+main.reader-light #toc{background:#eaf3ff;border-color:#cadcf3;color:#284e79} main.reader-light #toc a{color:#1d5cae}
+main.reader-light .notice{background:#fff7e5;border-color:#e5bd70;color:#754c08}
+#article .visual-reference{margin:20px 0;padding:14px;border:1px solid #32546e;background:#14283d;border-radius:11px}
+#article .visual-reference h3{margin:0 0 8px}
+#article .visual-note{font-size:13px;color:#afc8de}
+#article .lab-figure{margin:14px 0;padding:13px;border:1px solid #3a536a;background:#101e30;border-radius:11px}
+#article .lab-figure img{max-width:100%;max-height:650px;object-fit:contain;margin:0 auto 12px;background:#fff;border:1px solid #dce3ed;border-radius:6px}
+#article .lab-figure figcaption{display:grid;gap:5px;font-size:14px;line-height:1.55}
+#article .lab-figure small{font-size:12px;color:#a9c1d8}
+#article .atlas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+#article .atlas-grid .lab-figure{margin:0}
+#article .atlas-grid .lab-figure img{width:100%;height:200px;object-fit:contain}
+main.reader-light #article .visual-reference{background:#ebf4ff;border-color:#c6daef}
+main.reader-light #article .visual-note{color:#4d6883}
+main.reader-light #article .lab-figure{background:#fff;border-color:#ccdbea}
+main.reader-light #article .lab-figure small{color:#526e8a}
+#article img[role=button]{cursor:zoom-in}
+#article img[role=button]:focus-visible{outline:3px solid #2995e2;outline-offset:3px}
+#imageZoom{max-width:min(96vw,1200px);width:fit-content;max-height:94vh;padding:14px;border:1px solid #477198;border-radius:14px;background:#101c2b;color:#e7f2ff}
+#imageZoom::backdrop{background:#06101deb}
+#imageZoom .zoom-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px}
+#imageZoom .zoom-bar strong{font-size:14px}
+#zoomImg{display:block;max-width:100%;max-height:77vh;object-fit:contain;background:#fff;margin:auto;border-radius:8px}
+#zoomCaption{font-size:13px;line-height:1.5;max-width:1000px;color:#c1d5e9}
+@media print{main.reader-light{box-shadow:none}#imageZoom{display:none!important}#article .lab-figure{break-inside:avoid}}
+
+</style></head><body class="locked">
+<header><div class="brand"><div class="badge">DBA</div><div><h1 class="brandtitle">Always On y WSFC · Manual operativo 2027</h1><div class="sub">Biblioteca técnica personal · José Alejandro Jiménez Rosa</div></div></div><button id="navtoggle" class="hide" type="button">Índice</button><button id="lock" class="hide" type="button">Bloquear</button></header>
+<div class="gatewrap" id="gatewrap">
+<section id="gate" aria-labelledby="gate-title">
+  <h2 id="gate-title">SQL Server · Always On</h2>
+  <p class="gate-subtitle">Alta disponibilidad · WSFC · AG · FCI · DAG</p>
+  <div class="gate-profile">
+    <img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="120" height="120" referrerpolicy="no-referrer">
+    <strong>José Alejandro Jiménez Rosa</strong>
+    <div class="credentials">Database Administrator y docente universitario<br>SQL Server · PostgreSQL · MongoDB · Oracle</div>
   </div>
-</section>
-
-<!-- =======================================================
-     APLICACIÓN PRINCIPAL
-======================================================= -->
-
-<div id="app">
-
-  <button
-    type="button"
-    id="mobile-menu-button"
-    aria-label="Abrir menú"
-    title="Abrir menú"
-  >
-    ☰
-  </button>
-
-  <div id="sidebar-overlay"></div>
-
-  <aside id="sidebar">
-
-    <div class="sidebar-header">
-      <h2>🛡️ SQL Server Always On</h2>
-    </div>
-
-    <div class="sidebar-profile">
-      <img
-        src="https://avatars.githubusercontent.com/u/7384546?v=4"
-        alt="José Alejandro Jiménez Rosa"
-      >
-
-      <strong>José Alejandro Jiménez Rosa</strong><br>
-      Database Administrator<br>
-      SQL Server · PostgreSQL · MongoDB · Oracle
-
-      <div class="sidebar-profile-description">
-        Always On Availability Groups, WSFC, quorum,
-        listeners, automatic seeding, read-only routing
-        y Failover Cluster Instances.
-      </div>
-    </div>
-
-    <div class="folder">
-      📂 AOAG-Setup-and-Configuration-Labs
-    </div>
-
-    <div class="menu-container">
-      <ul id="menu"></ul>
-    </div>
-
-    <div class="sidebar-footer">
-      SQL Server High Availability Labs
-    </div>
-
-  </aside>
-
-  <main id="content">
-
-    <div id="document-toolbar" class="document-toolbar">
-      <div id="document-title" class="document-title">
-        Documento
-      </div>
-
-      <div class="toolbar-actions">
-        <button
-          type="button"
-          id="print-button"
-          class="toolbar-button"
-          title="Imprimir documento"
-        >
-          🖨️ Imprimir
-        </button>
-
-        <button
-          type="button"
-          id="home-button"
-          class="toolbar-button"
-          title="Volver al inicio"
-        >
-          🏠 Inicio
-        </button>
-      </div>
-    </div>
-
-    <div id="content-container">
-
-      <div id="welcome-container">
-        <div class="welcome-card">
-
-          <h1>Laboratorios de SQL Server Always On</h1>
-
-          <p>
-            Seleccione un laboratorio del menú lateral para consultar
-            su contenido.
-          </p>
-
-          <h2>Contenido de la guía</h2>
-
-          <ul>
-            <li>Instalación de Windows Server Failover Cluster.</li>
-            <li>Configuración del quorum del clúster.</li>
-            <li>Validación de prerrequisitos de SQL Server.</li>
-            <li>Creación de Availability Groups.</li>
-            <li>Automatic Seeding de bases de datos.</li>
-            <li>Distributed Availability Groups.</li>
-            <li>Conexión mediante listeners.</li>
-            <li>Mantenimiento de Availability Groups.</li>
-            <li>Configuración de Read-Only Routing.</li>
-            <li>Instalación y mantenimiento de FCI.</li>
-          </ul>
-
-          <p>
-            Los laboratorios están almacenados como documentos HTML
-            cifrados mediante AES y se muestran dentro de este visor
-            después de validar la contraseña.
-          </p>
-
-        </div>
-      </div>
-
-      <div id="status-container">
-        <div id="status-box" class="status-box"></div>
-      </div>
-
-      <iframe
-        id="viewer"
-        name="viewer"
-        title="Visor de laboratorios SQL Server Always On"
-      ></iframe>
-
-    </div>
-
-  </main>
-
-</div>
-
+  <p class="gate-description">Guía operativa para implementar, mantener y diagnosticar alta disponibilidad y recuperación ante desastres en SQL Server on-premises.</p>
+  <form id="unlock">
+    <div class="password-field"><input id="pass" type="password" aria-label="Clave de desencriptación" placeholder="Ingrese la clave de desencriptación" autocomplete="current-password" required><button type="button" id="showpass" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <button type="submit" id="enter">Ingresar a la documentación</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <div class="gate-footer">Manual operativo Always On 2027 · <a href="index.html">Menú anterior</a><br>Cifrado local: no sustituye permisos de servidor.</div>
+</section></div>
+<div id="shell" class="hide"><aside id="sidebar"><div class="sidebar-author"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="49" height="49" referrerpolicy="no-referrer"><div><strong>José Alejandro Jiménez Rosa</strong><small>Database Administrator y docente universitario</small><small>SQL Server · PostgreSQL · MongoDB · Oracle</small></div></div><label for="search" class="count">Buscar en títulos y temas</label><input id="search" class="search" type="search" placeholder="Ej. quorum, failover, listener…"><div class="controls"><button id="expand">Expandir</button><button id="collapse">Contraer</button><button id="home">Inicio</button></div><div id="progressLabel" class="count"></div><progress id="progress" value="0" max="18"></progress><nav id="nav" aria-label="Índice"></nav><div class="sub">Avance local de los 18 capítulos. No acredita ejecución de tareas. Los checks operativos duran solo la sesión.</div></aside>
+<main class="reader-light" id="reader"><div id="status" role="status"></div><div class="bar"><button id="prev">← Anterior</button><button id="next">Siguiente →</button><span class="spacer"></span><button id="complete">Marcar leído</button><button id="resetChecks" type="button" class="hide">Reiniciar checks</button><button id="theme" type="button" aria-pressed="false">Vista oscura</button><button id="print">Imprimir</button></div><div id="warning" class="notice hide"></div><details id="toc" class="hide"><summary>Índice del documento</summary><div id="tocItems"></div></details><article id="article" aria-live="polite"></article><div class="bar"><button id="top">↑ Volver arriba</button></div></main></div>
+<dialog id="imageZoom" aria-labelledby="zoomTitle"><div class="zoom-bar"><strong id="zoomTitle">Vista ampliada</strong><button id="closeZoom" type="button">Cerrar ×</button></div><img id="zoomImg" alt=""><p id="zoomCaption"></p></dialog>
 <script>
-/* =========================================================
-   LISTA DE DOCUMENTOS CIFRADOS
-========================================================= */
-
-const files = [
-  {
-    title: "Lab 01 - Installing a Failover Cluster",
-    icon: "🖥️",
-    file: "Lab 01_ Installing a Failover Cluster.enc.txt"
-  },
-  {
-    title: "Lab 02 - Configuring Cluster Quorum",
-    icon: "⚖️",
-    file: "Lab 02_ Configuring Cluster Quorum.enc.txt"
-  },
-  {
-    title: "Lab 03 - Verify SQL Server Prerequisites",
-    icon: "✅",
-    file: "Lab 03_ Verify SQL Server prerequisites.enc.txt"
-  },
-  {
-    title: "Lab 04 - Create an Availability Group",
-    icon: "🛡️",
-    file: "Lab 04_ Create an Availability Group.enc.txt"
-  },
-  {
-    title: "Lab 05 - Add Database Using Automatic Seeding",
-    icon: "🌱",
-    file: "Lab 05_ Add database using automatic seeding.enc.txt"
-  },
-  {
-    title: "Lab 06 - Creating Distributed Availability Groups",
-    icon: "🌐",
-    file: "Lab 06_ Creating Distributed Availability Groups.enc.txt"
-  },
-  {
-    title: "Lab 07 - Connecting to Availability Groups",
-    icon: "🔗",
-    file: "Lab 07_ Connecting to Availability Groups.enc.txt"
-  },
-  {
-    title: "Lab 08 - Perform Common Maintenance Tasks",
-    icon: "🛠️",
-    file: "Lab 08_ Perform Common Maintenance Tasks.enc.txt"
-  },
-  {
-    title: "Lab 09 - Configuring Read-Only Routing",
-    icon: "📖",
-    file: "Lab 09_ Configuring Read-Only Routing.enc.txt"
-  },
-  {
-    title: "Lab 10 - Install a Two-Node Always On FCI",
-    icon: "🗄️",
-    file: "Lab 10_ Install a Two-node AlwaysOn Failover Cluster Instance.enc.txt"
-  },
-  {
-    title: "Lab 11 - Performing FCI Post-Installation Tasks",
-    icon: "⚙️",
-    file: "Lab 11_ Performing FCI Post Installation Tasks.enc.txt"
-  },
-  {
-    title: "Lab 12 - Performing Common FCI Maintenance Tasks",
-    icon: "🔧",
-    file: "Lab 12_ Performing Common FCI Maintenance Tasks.enc.txt"
-  }
-];
-
-/* =========================================================
-   REFERENCIAS DEL DOM
-========================================================= */
-
-const login = document.getElementById("login");
-const app = document.getElementById("app");
-
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebar-overlay");
-const mobileMenuButton = document.getElementById("mobile-menu-button");
-
-const menu = document.getElementById("menu");
-
-const passwordInput = document.getElementById("password-input");
-const submitButton = document.getElementById("submit-button");
-const togglePasswordButton = document.getElementById("toggle-password");
-const errorMessage = document.getElementById("error-message");
-
-const welcomeContainer = document.getElementById("welcome-container");
-const statusContainer = document.getElementById("status-container");
-const statusBox = document.getElementById("status-box");
-const viewer = document.getElementById("viewer");
-
-const documentToolbar = document.getElementById("document-toolbar");
-const documentTitle = document.getElementById("document-title");
-const printButton = document.getElementById("print-button");
-const homeButton = document.getElementById("home-button");
-
-let password = "";
-let activeFile = null;
-
-/* =========================================================
-   EVENTOS DE ACCESO
-========================================================= */
-
-submitButton.addEventListener("click",loginUser);
-
-passwordInput.addEventListener("keydown",function(event){
-  if(event.key === "Enter"){
-    loginUser();
-  }
+"use strict";
+window.addEventListener("DOMContentLoaded",()=>{
+const GROUPS=[{"name":"Inicio","items":[{"title":"Índice maestro · Ruta por síntoma","file":"AOAG_00_Indice.html","kind":"index"}]},{"name":"01 · Fundamentos y WSFC","items":[{"title":"01 · Diseño de alta disponibilidad, RPO, RTO y topologías","file":"AOAG_01_Diseno_HA.html","kind":"manual"},{"title":"02 · Instalación, validación y operación inicial de WSFC","file":"AOAG_02_Instalacion_WSFC.html","kind":"manual"},{"title":"03 · Quorum, witness, redes y prevención de split-brain","file":"AOAG_03_Quorum_Witness.html","kind":"manual"}]},{"name":"02 · Availability Groups","items":[{"title":"04 · Preparación SQL, endpoints, puertos y seguridad","file":"AOAG_04_Prerequisitos_SQL.html","kind":"manual"},{"title":"05 · Creación de AG y seeding manual FULL/LOG","file":"AOAG_05_Crear_AG_Manual.html","kind":"manual"},{"title":"06 · Seeding automático y alta de bases en un AG","file":"AOAG_06_Seeding_Automatico.html","kind":"manual"},{"title":"07 · Listener, conectividad, TLS, DNS y Read-Only Routing","file":"AOAG_07_Listener_Routing.html","kind":"manual"},{"title":"08 · Failover planificado, roles y mantenimiento AG","file":"AOAG_08_Failover_Mantenimiento.html","kind":"manual"}]},{"name":"03 · Diagnóstico y continuidad","items":[{"title":"09 · Monitoreo diario de AG, colas, RPO, redo y XEL","file":"AOAG_09_Monitoreo_AG.html","kind":"manual"},{"title":"10 · Runbook de incidentes: no sincroniza, log lleno, lease y listener","file":"AOAG_10_Incidentes_AG.html","kind":"manual"},{"title":"11 · Distributed Availability Groups: creación y gestión de desastre","file":"AOAG_11_Distributed_AG.html","kind":"manual"},{"title":"12 · Rolling upgrade, patching, migración y reversión","file":"AOAG_12_Parches_Migraciones.html","kind":"manual"},{"title":"15 · Backups, recuperación, logins, jobs y cifrado en HA","file":"AOAG_15_Backups_Seguridad.html","kind":"manual"}]},{"name":"04 · Failover Cluster Instance","items":[{"title":"13 · Instalación de instancia FCI de dos nodos","file":"AOAG_13_Instalacion_FCI.html","kind":"manual"},{"title":"14 · FCI posinstalación, failover, puertos y almacenamiento","file":"AOAG_14_Operacion_FCI.html","kind":"manual"}]},{"name":"05 · Consulta rápida y laboratorios","items":[{"title":"16 · Checklist operativo, pruebas y cierre de cambios","file":"AOAG_16_Checklist_Operativo.html","kind":"manual"},{"title":"17 · Revisión de los 12 laboratorios y referencias","file":"AOAG_17_Revision_Laboratorios.html","kind":"manual"},{"title":"18 · Atlas visual de 34 capturas","file":"AOAG_18_Atlas_Visual.html","kind":"manual"}]},{"name":"Histórico · 12 laboratorios originales","items":[{"title":"Lab 01 · Instalar WSFC, validar y crear clúster","file":"Lab 01_ Installing a Failover Cluster.html","kind":"historico","note":"Conservar validaciones. Las pruebas Storage pueden ser invasivas; separar creación AG/FCI y preparar permisos.","current":"AOAG_02_Instalacion_WSFC.html"},{"title":"Lab 02 · Quorum y file share witness","file":"Lab 02_ Configuring Cluster Quorum.html","kind":"historico","note":"Revisar permisos CNO/share, witness independiente y dynamic quorum.","current":"AOAG_03_Quorum_Witness.html"},{"title":"Lab 03 · Prerrequisitos SQL y endpoint","file":"Lab 03_ Verify SQL Server prerequisites.html","kind":"historico","note":"Developer solo laboratorio; verificar build, edición y firewall en pares de endpoints.","current":"AOAG_04_Prerequisitos_SQL.html"},{"title":"Lab 04 · AG Join only, listener y dashboard","file":"Lab 04_ Create an Availability Group.html","kind":"historico","note":"Validar cadena, NORECOVERY, nombres lógicos y AD/VCO, no copiar credenciales.","current":"AOAG_05_Crear_AG_Manual.html"},{"title":"Lab 05 · Automatic seeding","file":"Lab 05_ Add database using automatic seeding.html","kind":"historico","note":"Permiso de seeding y capacidad; validar fracaso, no reiniciar seed sin diagnóstico.","current":"AOAG_06_Seeding_Automatico.html"},{"title":"Lab 06 · Distributed AG y failover","file":"Lab 06_ Creating Distributed Availability Groups.html","kind":"historico","note":"Versión 2022+ y REQUIRED_SYNCHRONIZED_SECONDARIES_TO_COMMIT; no ejecutar failover forzado de laboratorio como receta.","current":"AOAG_11_Distributed_AG.html"},{"title":"Lab 07 · Conexiones a réplica y listener","file":"Lab 07_ Connecting to Availability Groups.html","kind":"historico","note":"Probar DNS/puerto/TLS y dirección del rol real mediante el cliente.","current":"AOAG_07_Listener_Routing.html"},{"title":"Lab 08 · Suspender/reanudar, agregar/quitar y failover","file":"Lab 08_ Perform Common Maintenance Tasks.html","kind":"historico","note":"Aprobación, health, quorum y estado de todas las bases; no suspender/remover por rutina.","current":"AOAG_08_Failover_Mantenimiento.html"},{"title":"Lab 09 · Read-only routing","file":"Lab 09_ Configuring Read-Only Routing.html","kind":"historico","note":"Routing URL usa TCP SQL de la réplica; lista para cada posible primario, driver y nombre válidos.","current":"AOAG_07_Listener_Routing.html"},{"title":"Lab 10 · Instalación FCI 2 nodos","file":"Lab 10_ Install a Two-node AlwaysOn Failover Cluster Instance.html","kind":"historico","note":"Validación WSFC/storage, nombre virtual, setup y add node; no formateo sin confirmar LUN nueva.","current":"AOAG_13_Instalacion_FCI.html"},{"title":"Lab 11 · Postinstalación FCI, failover y puerto","file":"Lab 11_ Performing FCI Post Installation Tasks.html","kind":"historico","note":"Mover grupo FCI, no recursos individuales; firewall/TLS en nodos, DAC restringido.","current":"AOAG_14_Operacion_FCI.html"},{"title":"Lab 12 · Cambio IP y disco de FCI","file":"Lab 12_ Performing Common FCI Maintenance Tasks.html","kind":"historico","note":"Preflight de IP y LUN, dependencias, ventana, rollback y prueba tras move.","current":"AOAG_14_Operacion_FCI.html"}]}];
+const all=GROUPS.flatMap(g=>g.items), core=all.filter(x=>x.kind==="manual"), map=new Map(all.map(x=>[x.file,x]));
+const $=id=>document.getElementById(id);
+let sessionChecks=new Map(),zoomOrigin=null;let secret="",current=null,requestId=0,complete=new Set(),buttons=new Map(),sections=[];
+try{complete=new Set(JSON.parse(localStorage.getItem("aoag-dba-2027-read")||"[]").filter(f=>map.get(f)?.kind==="manual"));}catch{}
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const encrypted=f=>f.replace(/\.html$/i,".enc.txt");
+const encode=f=>encodeURIComponent(f);
+const allowedFile=f=>map.has(f)&&!f.includes("/")&&!f.includes("\\");
+function updateProgress(){let count=core.filter(x=>complete.has(x.file)).length;$("progress").max=core.length;$("progress").value=count;$("progressLabel").textContent=count+" de "+core.length+" capítulos leídos · "+Math.round(count/core.length*100)+"%";if(current){$("complete").disabled=current.kind!=="manual";$("complete").textContent=complete.has(current.file)?"Desmarcar leído":"Marcar leído"}for(const [f,b] of buttons){const x=map.get(f);b.textContent=(complete.has(f)?"✓ ":"")+x.title;b.classList.toggle("done",complete.has(f));b.classList.toggle("active",current?.file===f);b.setAttribute("aria-current",current?.file===f?"page":"false");}}
+function buildNav(){const nav=$("nav");nav.replaceChildren();buttons.clear();sections=[];for(const g of GROUPS){const d=document.createElement("details");d.className="group";d.open=!g.name.startsWith("Histórico");const summary=document.createElement("summary");summary.textContent=g.name+" · "+g.items.length;d.append(summary);for(const it of g.items){const b=document.createElement("button");b.type="button";b.textContent=it.title;b.classList.toggle("historico",it.kind==="historico");b.addEventListener("click",()=>openFile(it.file));d.append(b);buttons.set(it.file,b);}nav.append(d);sections.push({d,g});}updateProgress();}
+function filter(){const q=norm($("search").value.trim());for(const {d,g} of sections){let visible=0;for(const it of g.items){const b=buttons.get(it.file),ok=norm(it.title+" "+it.file+" "+(it.note||"")+" "+g.name).includes(q);b.classList.toggle("hide",!ok);if(ok)visible++;}d.classList.toggle("hide",!visible);if(q&&visible)d.open=true;}}
+async function decrypt(file,key){if(!allowedFile(file))throw Error("Documento no reconocido.");const res=await fetch(encode(encrypted(file)),{cache:"no-store",credentials:"same-origin"});if(!res.ok)throw Error("No se encontró "+encrypted(file)+" (HTTP "+res.status+"). Comprueba que lo cifraste y publicaste en esta carpeta.");const cipher=(await res.text()).trim();let clear;try{clear=CryptoJS.AES.decrypt(cipher,key).toString(CryptoJS.enc.Utf8);}catch{throw Error("No se pudo descifrar. Verifica la clave o el archivo.");}if(!clear||!clear.trim())throw Error("Documento vacío o clave incorrecta.");return clear;}
+function setReaderTheme(dark){$("reader").classList.toggle("reader-light",!dark);$("theme").textContent=dark?"Vista clara":"Vista oscura";$("theme").setAttribute("aria-pressed",String(dark));try{localStorage.setItem("aoag-reader-theme",dark?"dark":"light")}catch{}}
+try{setReaderTheme(localStorage.getItem("aoag-reader-theme")==="dark")}catch{setReaderTheme(false)}
+$("theme").onclick=()=>setReaderTheme($("reader").classList.contains("reader-light"));
+function closeImage(){const d=$("imageZoom");if(d.open){if(typeof d.close==="function")d.close();else d.removeAttribute("open");}$("zoomImg").removeAttribute("src");$("zoomCaption").textContent="";if(zoomOrigin?.isConnected)zoomOrigin.focus();zoomOrigin=null;}
+$("closeZoom").onclick=closeImage;$("imageZoom").addEventListener("cancel",e=>{e.preventDefault();closeImage()});$("imageZoom").addEventListener("click",e=>{if(e.target===$("imageZoom"))closeImage()});
+function magnify(im){zoomOrigin=im;$("zoomImg").src=im.src;$("zoomImg").alt=im.alt||"Captura ampliada";$("zoomCaption").textContent=im.closest("figure")?.querySelector("figcaption")?.textContent||im.alt||"";const d=$("imageZoom");if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");$("closeZoom").focus();}
+function safeRender(documentHtml){if(!window.DOMPurify)throw Error("No se cargaron las bibliotecas de lectura segura. Verifica conexión.");const raw=documentHtml.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1]||documentHtml;const frag=DOMPurify.sanitize(raw,{RETURN_DOM_FRAGMENT:true,USE_PROFILES:{html:true},FORBID_TAGS:["style","script","iframe","form","video","audio","object","embed","link","meta"],FORBID_ATTR:["style","srcset","ping"],ALLOW_DATA_ATTR:false});const article=$("article");
+for(const im of frag.querySelectorAll("img")){try{const resolved=new URL(im.getAttribute("src")||"",location.href);const base=new URL("./",location.href);if(resolved.origin!==base.origin||!resolved.pathname.startsWith(base.pathname)||!(/\.(svg|png|jpe?g|gif|webp)$/i.test(resolved.pathname)))im.replaceWith(document.createTextNode(im.alt||"[Imagen externa omitida]"));else{im.loading="lazy";im.referrerPolicy="no-referrer";}}catch{im.remove();}}
+article.replaceChildren(frag);
+for(const im of article.querySelectorAll("img")){im.tabIndex=0;im.setAttribute("role","button");im.title="Ampliar imagen";im.addEventListener("click",()=>magnify(im));im.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();magnify(im)}});}
+for(const link of article.querySelectorAll("a[href]")){const h=link.getAttribute("href");if(h.startsWith("#")){link.addEventListener("click",e=>{e.preventDefault();let id=h.slice(1);try{id=decodeURIComponent(id);}catch{}const target=[...article.querySelectorAll("[id],[name]")].find(n=>n.id===id||n.getAttribute("name")===id);target?.scrollIntoView({behavior:"smooth"});});continue;}let f="",anchor="";try{const parts=h.split("#");f=decodeURIComponent(parts[0]).replace(/^\.\//,"");anchor=parts[1]||"";}catch{}if(map.has(f)){link.href="#";link.addEventListener("click",e=>{e.preventDefault();openFile(f,anchor);});continue;}if(/^https:\/\//i.test(h)){link.target="_blank";link.rel="noopener noreferrer";}else{link.removeAttribute("href");link.title="Referencia local no disponible en el portal cifrado";}}
+for(const table of article.querySelectorAll("table")){const wrap=document.createElement("div");wrap.className="table-scroll";table.before(wrap);wrap.append(table);}
+for(const p of article.querySelectorAll("pre")){const row=document.createElement("div");row.className="copyrow";const b=document.createElement("button");b.textContent="Copiar código";b.type="button";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar código",1200);}catch{b.textContent="Selecciona el código manualmente";}});row.append(b);p.before(row);}
+const heads=[...article.querySelectorAll("h2,h3")],tc=$("tocItems");tc.replaceChildren();heads.forEach((h,i)=>{const a=document.createElement("a");a.href="#";a.textContent=h.textContent;a.style.paddingLeft=h.tagName==="H3"?"16px":"0";a.addEventListener("click",e=>{e.preventDefault();h.scrollIntoView({behavior:"smooth"});});tc.append(a);});$("toc").classList.toggle("hide",!heads.length);
+}
+function showWarning(it){const w=$("warning");w.replaceChildren();w.classList.toggle("hide",it.kind!=="historico");if(it.kind==="historico"){w.append(document.createTextNode("Laboratorio histórico: no ejecutar directamente en producción. "+it.note+" "));const a=document.createElement("button");a.textContent="Abrir capítulo operativo actual";a.addEventListener("click",()=>openFile(it.current));w.append(a);}}
+async function openFile(f,anchor="",key=secret){if(!map.has(f)||!key)return;const it=map.get(f);const rid=++requestId;$("status").textContent="Cargando "+it.title+"…";try{const md=await decrypt(f,key);if(rid!==requestId)return;safeRender(md);current=it;applyChecks(it);showWarning(it);$("status").textContent=it.title;updateProgress();const seq=it.kind==="historico"?all:all.filter(x=>x.kind!=="historico");const i=seq.indexOf(it);$("prev").disabled=i<=0;$("next").disabled=i>=seq.length-1;const u=new URL(location.href);u.searchParams.set("doc",f);history.replaceState(null,"",u);buttons.get(f)?.closest("details")?.setAttribute("open","");if(anchor){let id=anchor;try{id=decodeURIComponent(id);}catch{}[...$("article").querySelectorAll("[id],[name]")].find(n=>n.id===id||n.getAttribute("name")===id)?.scrollIntoView();}else window.scrollTo({top:0,behavior:"instant"});}catch(e){if(rid!==requestId)return;$("status").textContent=e.message;$("article").replaceChildren();$("toc").classList.add("hide");$("warning").classList.add("hide");current=null;updateProgress();$("complete").disabled=true;$("prev").disabled=true;$("next").disabled=true;}}
+$("unlock").addEventListener("submit",async e=>{e.preventDefault();$("error").textContent="";$("enter").disabled=true;const key=$("pass").value;try{if(!window.CryptoJS||!window.DOMPurify )throw Error("No se cargaron las bibliotecas de cifrado/lectura. Recarga la página.");const home=await decrypt("AOAG_00_Indice.html",key);if(!home.includes("Always On y WSFC")||!home.includes("Manual operativo 2027"))throw Error("La clave o el índice no coincide. Genera AOAG_00_Indice.enc.txt desde la nueva biblioteca.");secret=key;document.body.classList.remove("locked");$("sidebar").classList.remove("hide");$("pass").value="";$("gatewrap").classList.add("hide");$("shell").classList.remove("hide");$("lock").classList.remove("hide");if(matchMedia("(max-width:800px)").matches)$("navtoggle").classList.remove("hide");buildNav();const asked=new URL(location.href).searchParams.get("doc");await openFile(map.has(asked)?asked:"AOAG_00_Indice.html");}catch(err){$("error").textContent=err.message;}finally{$("enter").disabled=false;}});
+$("showpass").onclick=()=>{const p=$("pass");p.type=p.type==="password"?"text":"password";const label=p.type==="password"?"Mostrar contraseña":"Ocultar contraseña";$("showpass").setAttribute("aria-label",label);$("showpass").title=label;};
+function applyChecks(it){const checks=Array.from($("article").querySelectorAll('input.runcheck[type="checkbox"]'));$("resetChecks").classList.toggle("hide",!checks.length);if(!checks.length)return;const set=sessionChecks.get(it.file)||new Set();sessionChecks.set(it.file,set);checks.forEach((c,i)=>{c.checked=set.has(i);c.addEventListener("change",()=>{if(c.checked)set.add(i);else set.delete(i);});});}
+$("resetChecks").onclick=()=>{if(current){sessionChecks.delete(current.file);for(const c of $("article").querySelectorAll('input.runcheck[type="checkbox"]')){c.checked=false;}const it=current;openFile(it.file);}};
+$("search").oninput=filter;$("expand").onclick=()=>sections.forEach(({d})=>d.open=true);$("collapse").onclick=()=>sections.forEach(({d})=>d.open=false);$("home").onclick=()=>openFile("AOAG_00_Indice.html");
+function step(n){if(!current)return;const seq=current.kind==="historico"?all:all.filter(x=>x.kind!=="historico");const it=seq[seq.indexOf(current)+n];if(it)openFile(it.file);}
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("top").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});$("print").onclick=()=>window.print();
+$("complete").onclick=()=>{if(current?.kind!=="manual")return;if(complete.has(current.file))complete.delete(current.file);else complete.add(current.file);try{localStorage.setItem("aoag-dba-2027-read",JSON.stringify([...complete]));}catch{}updateProgress();};
+$("navtoggle").onclick=()=>$("sidebar").classList.toggle("hide");
+$("lock").onclick=()=>{closeImage();secret="";sessionChecks.clear();document.body.classList.add("locked");requestId++;current=null;$("article").replaceChildren();$("tocItems").replaceChildren();$("warning").replaceChildren();$("status").textContent="";$("shell").classList.add("hide");$("lock").classList.add("hide");$("navtoggle").classList.add("hide");$("gatewrap").classList.remove("hide");$("pass").type="password";$("pass").focus();};
 });
-
-passwordInput.addEventListener("input",function(){
-  errorMessage.textContent = "";
-});
-
-togglePasswordButton.addEventListener("click",function(){
-  const passwordIsHidden = passwordInput.type === "password";
-
-  passwordInput.type = passwordIsHidden
-    ? "text"
-    : "password";
-
-  togglePasswordButton.textContent = passwordIsHidden
-    ? "🙈"
-    : "👁";
-});
-
-/* =========================================================
-   EVENTOS DEL MENÚ MÓVIL
-========================================================= */
-
-mobileMenuButton.addEventListener("click",toggleMobileMenu);
-sidebarOverlay.addEventListener("click",closeMobileMenu);
-
-function toggleMobileMenu(){
-  sidebar.classList.toggle("open");
-  sidebarOverlay.classList.toggle("visible");
-}
-
-function closeMobileMenu(){
-  sidebar.classList.remove("open");
-  sidebarOverlay.classList.remove("visible");
-}
-
-/* =========================================================
-   EVENTOS DE LA BARRA DE HERRAMIENTAS
-========================================================= */
-
-homeButton.addEventListener("click",showWelcome);
-
-printButton.addEventListener("click",function(){
-  if(viewer.contentWindow){
-    viewer.contentWindow.focus();
-    viewer.contentWindow.print();
-  }
-});
-
-/* =========================================================
-   INICIO DE SESIÓN
-========================================================= */
-
-async function loginUser(){
-  password = passwordInput.value.trim();
-
-  if(!password){
-    errorMessage.textContent = "Debe ingresar una clave.";
-    passwordInput.focus();
-    return;
-  }
-
-  if(files.length === 0){
-    errorMessage.textContent = "No existen laboratorios configurados.";
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Validando clave...";
-  errorMessage.textContent = "";
-
-  try{
-    /*
-      Se valida la contraseña con el primer documento
-      antes de mostrar la aplicación.
-    */
-
-    const firstHtml = await fetchAndDecrypt(
-      files[0].file,
-      password
-    );
-
-    login.style.display = "none";
-    app.style.display = "flex";
-
-    buildMenu();
-
-    showDocument(
-      firstHtml,
-      files[0].title
-    );
-
-    setActiveMenuItem(0);
-    activeFile = files[0].file;
-  }
-  catch(error){
-    errorMessage.textContent = error.message;
-    passwordInput.select();
-  }
-  finally{
-    submitButton.disabled = false;
-    submitButton.textContent = "Ingresar a los laboratorios";
-  }
-}
-
-/* =========================================================
-   CONSTRUCCIÓN DEL MENÚ
-========================================================= */
-
-function buildMenu(){
-  menu.innerHTML = "";
-
-  files.forEach((item,index)=>{
-    const li = document.createElement("li");
-
-    li.title = item.title;
-
-    li.innerHTML = `
-      <span class="file-icon">${item.icon}</span>
-      <span class="file-name">${escapeHtml(item.title)}</span>
-    `;
-
-    li.addEventListener("click",async function(){
-      if(activeFile === item.file){
-        closeMobileMenu();
-        return;
-      }
-
-      await loadFile(item,index);
-      closeMobileMenu();
-    });
-
-    menu.appendChild(li);
-  });
-}
-
-/* =========================================================
-   CARGA DEL DOCUMENTO
-========================================================= */
-
-async function loadFile(item,index){
-  showLoading(item.title);
-
-  try{
-    const decryptedHtml = await fetchAndDecrypt(
-      item.file,
-      password
-    );
-
-    showDocument(
-      decryptedHtml,
-      item.title
-    );
-
-    setActiveMenuItem(index);
-    activeFile = item.file;
-  }
-  catch(error){
-    showError(
-      item.title,
-      item.file,
-      error.message
-    );
-  }
-}
-
-/* =========================================================
-   OBTENER Y DESENCRIPTAR ARCHIVOS
-========================================================= */
-
-async function fetchAndDecrypt(fileName,decryptionPassword){
-  let response;
-
-  try{
-    response = await fetch(fileName,{
-      cache:"no-store"
-    });
-  }
-  catch(error){
-    throw new Error(
-      "No fue posible comunicarse con el servidor."
-    );
-  }
-
-  if(!response.ok){
-    throw new Error(
-      `No se encontró el archivo ${fileName}.`
-    );
-  }
-
-  const encryptedText = (await response.text()).trim();
-
-  if(!encryptedText){
-    throw new Error(
-      `El archivo ${fileName} está vacío.`
-    );
-  }
-
-  let decryptedHtml;
-
-  try{
-    const bytes = CryptoJS.AES.decrypt(
-      encryptedText,
-      decryptionPassword
-    );
-
-    decryptedHtml = bytes.toString(
-      CryptoJS.enc.Utf8
-    );
-  }
-  catch(error){
-    throw new Error(
-      "No se pudo desencriptar el archivo."
-    );
-  }
-
-  if(!decryptedHtml || !decryptedHtml.trim()){
-    throw new Error(
-      "Clave incorrecta o archivo cifrado dañado."
-    );
-  }
-
-  return decryptedHtml;
-}
-
-/* =========================================================
-   MOSTRAR DOCUMENTO
-========================================================= */
-
-function showDocument(html,title){
-  welcomeContainer.style.display = "none";
-  statusContainer.style.display = "none";
-
-  viewer.style.display = "block";
-  viewer.classList.add("toolbar-active");
-  viewer.srcdoc = html;
-
-  documentToolbar.classList.add("visible");
-  documentTitle.textContent = title;
-}
-
-/* =========================================================
-   MOSTRAR PANTALLA DE INICIO
-========================================================= */
-
-function showWelcome(){
-  viewer.style.display = "none";
-  viewer.classList.remove("toolbar-active");
-  viewer.srcdoc = "";
-
-  statusContainer.style.display = "none";
-  welcomeContainer.style.display = "block";
-
-  documentToolbar.classList.remove("visible");
-  documentTitle.textContent = "Documento";
-
-  activeFile = null;
-  clearActiveMenuItem();
-  closeMobileMenu();
-}
-
-/* =========================================================
-   ESTADOS DE CARGA Y ERROR
-========================================================= */
-
-function showLoading(title){
-  welcomeContainer.style.display = "none";
-  viewer.style.display = "none";
-  viewer.srcdoc = "";
-
-  documentToolbar.classList.remove("visible");
-
-  statusContainer.style.display = "block";
-
-  statusBox.className = "status-box loading-message";
-  statusBox.innerHTML = `
-    <strong>Cargando laboratorio:</strong>
-    ${escapeHtml(title)}
-  `;
-}
-
-function showError(title,fileName,message){
-  welcomeContainer.style.display = "none";
-  viewer.style.display = "none";
-  viewer.srcdoc = "";
-
-  documentToolbar.classList.remove("visible");
-
-  statusContainer.style.display = "block";
-
-  statusBox.className = "status-box error-message";
-  statusBox.innerHTML = `
-    <h2>No se pudo cargar el laboratorio</h2>
-
-    <p>
-      <strong>Laboratorio:</strong>
-      ${escapeHtml(title)}
-    </p>
-
-    <p>
-      <strong>Archivo:</strong>
-      ${escapeHtml(fileName)}
-    </p>
-
-    <p>
-      <strong>Error:</strong>
-      ${escapeHtml(message)}
-    </p>
-  `;
-}
-
-/* =========================================================
-   MARCAR LA OPCIÓN ACTIVA
-========================================================= */
-
-function setActiveMenuItem(index){
-  document
-    .querySelectorAll("#menu li")
-    .forEach((element,itemIndex)=>{
-      element.classList.toggle(
-        "active",
-        itemIndex === index
-      );
-    });
-}
-
-function clearActiveMenuItem(){
-  document
-    .querySelectorAll("#menu li")
-    .forEach(element=>{
-      element.classList.remove("active");
-    });
-}
-
-/* =========================================================
-   SEGURIDAD BÁSICA PARA TEXTOS DINÁMICOS
-========================================================= */
-
-function escapeHtml(value){
-  return String(value)
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-}
-</script>
-
-</body>
-</html>
-```
+</script></body></html>
