@@ -93,6 +93,121 @@ main.reader-light #article .lab-figure small{color:#526e8a}
 #zoomCaption{font-size:13px;line-height:1.5;max-width:1000px;color:#c1d5e9}
 @media print{main.reader-light{box-shadow:none}#imageZoom{display:none!important}#article .lab-figure{break-inside:avoid}}
 
+
+/* SQL Server Always On — identidad visual de continuidad operativa.
+   Dimensiones armonizadas con SQL Server DBA y Oracle DBA. */
+:root{
+  --bg:#091522;--panel:#132637;--edge:#2a4d57;--text:#e6f3f5;
+  --muted:#abc5cb;--accent:#54dfb0;--blue:#71b8ed;--warn:#f4cc80;
+  --primary:#08765b;--primary-hover:#09664f;--active:#164b46;
+}
+body{font-family:Arial,sans-serif;font-size:17px;line-height:1.65}
+a{color:#88cfff}
+button{background:#1b3847;border-color:#42636e}
+button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(--accent)}
+
+/* Portada: azul acero y verde esmeralda, alusivos a sincronización y resiliencia. */
+body.locked{background:radial-gradient(ellipse at 50% 0%,#16483f 0%,#122d3c 36%,#0a1929 72%,#07121e 100%)}
+body.locked .gatewrap{min-height:100vh;padding:30px 20px}
+#gate{
+  width:100%;max-width:730px;padding:40px;margin:0;border-radius:16px;
+  background:#132637;border:1px solid #3b675f;
+  box-shadow:0 22px 55px #030c16a8,0 0 0 1px #64e8b414;
+}
+#gate h2{margin:0 0 8px;font-size:34px;line-height:1.2;font-weight:700;color:#f4fbff}
+#gate .gate-subtitle{margin:0 0 22px;font-size:20px;line-height:1.35;font-weight:normal;color:#72e9bc}
+.gate-profile img{width:180px;height:180px;margin:12px auto 16px;border:4px solid #36c99a;box-shadow:0 8px 25px #030d18a8,0 0 0 5px #54dfb019}
+.gate-profile strong{font-size:18px;line-height:1.6;color:#f3fbff}
+.gate-profile .credentials{font-size:16px;line-height:1.6;color:#c4e3e5}
+#gate .gate-description{max-width:620px;margin:20px auto;line-height:1.7;font-size:15px;color:#bed3df}
+#gate #unlock{max-width:520px;margin:28px auto 0}
+#gate #pass{width:100%;height:auto;min-height:49px;padding:14px 48px 14px 15px;border-radius:9px;font-size:15px;background:#0a1c2b;border:1px solid #51707c;color:#f2fbff;color-scheme:dark;outline:none}
+#gate #pass::placeholder{color:#a5bdc8}
+#gate #pass:focus{border-color:#54dfb0;box-shadow:0 0 0 3px #54dfb033}
+#gate #showpass{right:13px;top:50%;transform:translateY(-50%);height:35px;width:35px;color:#aac4d0}
+#gate #showpass:hover,#gate #showpass:focus-visible{color:#72e9bc}
+#gate #enter{
+  width:100%;margin-top:14px;padding:12px 24px;border-radius:9px;
+  font-size:15px;font-weight:bold;min-height:46px;
+  background:linear-gradient(110deg,#08765b,#116751);border:1px solid #269d80;
+  color:#fff;transition:background .18s,border-color .18s
+}
+#gate #enter:hover{background:var(--primary-hover);border-color:var(--accent)}
+#gate #enter:disabled{opacity:.7;cursor:not-allowed}
+#gate #error{min-height:22px;margin:13px 0 0;font-weight:bold;font-size:14px;color:#ffb8ab}
+#gate .gate-footer{font-size:12px;line-height:1.5;color:#a9c6ce}
+#gate .gate-footer a{color:#88cfff}
+
+/* Navegación y lector oscuro. */
+header{background:#102737}
+.badge{font-size:15px;background:linear-gradient(145deg,#126a8d,#08765b);color:#fff;box-shadow:0 0 0 1px #7feac62b}
+h1.brandtitle{font-size:25px}
+.sub{font-size:14px;color:var(--muted)}
+#shell{grid-template-columns:minmax(285px,350px) minmax(0,1fr)}
+aside{padding:18px;background:#0e202e}
+.search{font-size:15px;background:#091a28;border-color:#42626e}
+details.group{background:#152d3a;border-color:var(--edge)}
+details.group summary{font-size:15px;color:#bce9df}
+details.group button{font-size:14px;color:#d3e7eb;border-top-color:#284552}
+details.group button.active{background:var(--active);border-left:3px solid var(--accent);color:#f4fffc}
+details.group button:hover{background:#223e4b}
+details.group button.active:hover{background:#1b5750}
+details.group button.done:not(.active){color:#71e1b6}
+details.group button.historico:not(.active):not(.done){color:#d8bf92}
+.sidebar-author{background:#132d38;border-color:#365e60}
+.sidebar-author img{width:66px;height:66px;border-color:#36c99a}
+.sidebar-author strong{font-size:14px;color:#f0fcff}
+.sidebar-author small{font-size:12px;color:#b2cdd4}
+main{max-width:1550px;padding:32px clamp(20px,3vw,48px)}
+#article{font-size:17px}
+#article h1{font-size:clamp(27px,3.5vw,39px);color:#b7efdc}
+#article h2{font-size:28px}
+#article h3{font-size:22px;color:#87d0e8}
+#article table,#article code,#toc a,#status,.bar button{font-size:15px}
+#article th{background:#1b3d4a;color:#e7f7fa}
+#article pre{background:#071720;border-color:#375865}
+code{color:#a9edcb}
+#toc{background:#142e3b;border-color:var(--edge)}
+#article .visual-reference,#article .lab-figure{background:#102c37;border-color:#39616b}
+#article .visual-note,#article .lab-figure small{color:#b3d4db}
+#article .lab-figure img{width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain}
+#article .lab-figure figcaption{font-size:15px;text-align:center}
+#article img[role=button]:focus-visible{outline-color:#54dfb0}
+#imageZoom{max-width:min(96vw,1600px);background:#102737;border-color:#3d8579;color:#e7f6f7}
+#imageZoom::backdrop{background:#061720ea}
+#zoomCaption{color:#c1d9e1}
+
+/* Modo claro: conserva el mismo lenguaje visual sin sacrificar legibilidad. */
+main.reader-light{background:#f7fbfc;color:#243d49}
+main.reader-light #status,main.reader-light .count{color:#456773}
+main.reader-light #article h1{color:#125a4e}
+main.reader-light #article h2{color:#175b57;border-bottom-color:#cedfdf}
+main.reader-light #article h3{color:#205f80}
+main.reader-light #article a{color:#145f8c}
+main.reader-light #article td,main.reader-light #article th{border-color:#cbdfe2}
+main.reader-light #article th{background:#e1f1ef;color:#18594f}
+main.reader-light #article code:not(pre code){color:#17634f;background:#e1f2eb}
+main.reader-light #article blockquote{background:#fff6e5;color:#694a1d}
+main.reader-light #article article>header,main.reader-light #article article>footer{color:#476875}
+main.reader-light #toc{background:#e8f5f1;border-color:#c2ddd5;color:#245e55}
+main.reader-light #toc a{color:#185f74}
+main.reader-light #article .visual-reference{background:#e9f5f3;border-color:#c3dbd5}
+main.reader-light #article .visual-note{color:#3b6670}
+main.reader-light #article .lab-figure{background:#fff;border-color:#cbdfe2}
+main.reader-light #article .lab-figure small{color:#476875}
+@media(max-width:800px){
+  #shell{display:block}header{padding:12px}h1.brandtitle{font-size:19px}
+  main{padding:17px}#article{font-size:16px}
+  #gate{padding:28px 20px}#gate h2{font-size:28px}
+  #gate .gate-subtitle{font-size:18px}.gate-profile img{width:145px;height:145px}
+}
+@media print{
+  body,main,#article,main.reader-light{background:white;color:black}
+  #article h1,#article h2,#article h3,main.reader-light #article h1,main.reader-light #article h2,main.reader-light #article h3{color:black}
+  #article pre{background:#f4f4f4;color:black}#article code,#article a{color:black}
+  #article th,main.reader-light #article th{background:#eee;color:black}
+}
+
 </style></head><body class="locked">
 <header><div class="brand"><div class="badge">DBA</div><div><h1 class="brandtitle">Always On y WSFC · Manual operativo 2027</h1><div class="sub">Biblioteca técnica personal · José Alejandro Jiménez Rosa</div></div></div><button id="navtoggle" class="hide" type="button">Índice</button><button id="lock" class="hide" type="button">Bloquear</button></header>
 <div class="gatewrap" id="gatewrap">
@@ -100,7 +215,7 @@ main.reader-light #article .lab-figure small{color:#526e8a}
   <h2 id="gate-title">SQL Server · Always On</h2>
   <p class="gate-subtitle">Alta disponibilidad · WSFC · AG · FCI · DAG</p>
   <div class="gate-profile">
-    <img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="120" height="120" referrerpolicy="no-referrer">
+    <img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="180" height="180" referrerpolicy="no-referrer">
     <strong>José Alejandro Jiménez Rosa</strong>
     <div class="credentials">Database Administrator y docente universitario<br>SQL Server · PostgreSQL · MongoDB · Oracle</div>
   </div>
@@ -112,7 +227,7 @@ main.reader-light #article .lab-figure small{color:#526e8a}
   </form>
   <div class="gate-footer">Manual operativo Always On 2027 · <a href="index.html">Menú anterior</a><br>Cifrado local: no sustituye permisos de servidor.</div>
 </section></div>
-<div id="shell" class="hide"><aside id="sidebar"><div class="sidebar-author"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="49" height="49" referrerpolicy="no-referrer"><div><strong>José Alejandro Jiménez Rosa</strong><small>Database Administrator y docente universitario</small><small>SQL Server · PostgreSQL · MongoDB · Oracle</small></div></div><label for="search" class="count">Buscar en títulos y temas</label><input id="search" class="search" type="search" placeholder="Ej. quorum, failover, listener…"><div class="controls"><button id="expand">Expandir</button><button id="collapse">Contraer</button><button id="home">Inicio</button></div><div id="progressLabel" class="count"></div><progress id="progress" value="0" max="18"></progress><nav id="nav" aria-label="Índice"></nav><div class="sub">Avance local de los 18 capítulos. No acredita ejecución de tareas. Los checks operativos duran solo la sesión.</div></aside>
+<div id="shell" class="hide"><aside id="sidebar"><div class="sidebar-author"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="66" height="66" referrerpolicy="no-referrer"><div><strong>José Alejandro Jiménez Rosa</strong><small>Database Administrator y docente universitario</small><small>SQL Server · PostgreSQL · MongoDB · Oracle</small></div></div><label for="search" class="count">Buscar en títulos y temas</label><input id="search" class="search" type="search" placeholder="Ej. quorum, failover, listener…"><div class="controls"><button id="expand">Expandir</button><button id="collapse">Contraer</button><button id="home">Inicio</button></div><div id="progressLabel" class="count"></div><progress id="progress" value="0" max="18"></progress><nav id="nav" aria-label="Índice"></nav><div class="sub">Avance local de los 18 capítulos. No acredita ejecución de tareas. Los checks operativos duran solo la sesión.</div></aside>
 <main class="reader-light" id="reader"><div id="status" role="status"></div><div class="bar"><button id="prev">← Anterior</button><button id="next">Siguiente →</button><span class="spacer"></span><button id="complete">Marcar leído</button><button id="resetChecks" type="button" class="hide">Reiniciar checks</button><button id="theme" type="button" aria-pressed="false">Vista oscura</button><button id="print">Imprimir</button></div><div id="warning" class="notice hide"></div><details id="toc" class="hide"><summary>Índice del documento</summary><div id="tocItems"></div></details><article id="article" aria-live="polite"></article><div class="bar"><button id="top">↑ Volver arriba</button></div></main></div>
 <dialog id="imageZoom" aria-labelledby="zoomTitle"><div class="zoom-bar"><strong id="zoomTitle">Vista ampliada</strong><button id="closeZoom" type="button">Cerrar ×</button></div><img id="zoomImg" alt=""><p id="zoomCaption"></p></dialog>
 <script>
