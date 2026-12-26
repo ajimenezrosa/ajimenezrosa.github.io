@@ -1,0 +1,101 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 02 · Calculadora de propinas · UCSD</title><meta name="description" content="TextInput, decimales y validación"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/book.js"></script></head><body><a class="skip" href="#contenido">Saltar al contenido</a><header><div class="brand"><span class="logo" aria-hidden="true">U</span><div><strong>UCSD · MÓVILES 2027</strong><small>Desarrollo de Aplicaciones Móviles con JavaScript</small></div></div><button id="menu" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button></header><div class="layout"><aside id="side"><nav aria-label="Índice del libro"><a href="index.html" class="home">Libro digital ↗</a><label for="search">Buscar tema o app</label><input id="search" placeholder="Ej. tareas" type="search"><div id="navitems"><a href="index.html">Inicio</a><a href="entorno.html">01 · Entorno</a><a href="fundamentos.html">02 · JavaScript y React</a><a href="interfaz.html">03 · UI y formularios</a><a href="laboratorio.html">04 · Datos y navegación</a><a href="calidad.html">05 · Calidad y despliegue</a><a href="cronograma.html">Calendario de clases</a><a href="entregas.html">Evaluación y portafolio</a><a href="recursos.html">Recursos</a><h3>Primer parcial</h3><a href="app-01.html">01 · Contador de clics</a><a href="app-02.html">02 · Calculadora de propinas</a><a href="app-03.html">03 · Conversor de monedas</a><a href="app-04.html">04 · Recordatorio de tareas</a><h3>Segundo parcial</h3><a href="app-05.html">05 · Calculadora simple</a><a href="app-06.html">06 · Generador de nombres aleatorios</a><a href="app-07.html">07 · Contador de pasos simulado</a><a href="app-08.html">08 · Frases motivacionales</a><h3>Final · portafolio</h3><a href="app-09.html">09 · Cambio de fondo de la app</a><a href="app-10.html">10 · Mini Trivia</a></div><div class="sideprogress"><div><span>Mi avance local</span><b id="progressText">0 / 10</b></div><progress id="progress" value="0" max="10"></progress><small>No envía notas a Classroom.</small></div></nav></aside><main id="contenido"><div class="crumb"><a href="index.html">Inicio</a> / Primer parcial</div><div class="heading"><div class="eyebrow">UNIVERSIDAD CATÓLICA SANTO DOMINGO · 2027</div><h1>App 02 · Calculadora de propinas</h1><p>TextInput, decimales y validación</p></div><div class="appintro"><div><span class="badge">PROYECTO 02 · PRIMER PARCIAL</span><h2>Objetivo de la app</h2><p>Calcula la propina y el total de una cuenta en RD$. La tasa se introduce como porcentaje.</p><p><strong>Conceptos:</strong> TextInput, decimales y validación.</p><div class="actions"><a class="button" href="plantillas/app-02.js" download="App.js">Descargar plantilla App.js</a><a class="button alt" href="entorno.html">Configurar entorno</a></div><div class="callout"><strong>Tu reto:</strong> parte del código base, hazlo funcionar y elige al menos una mejora funcional propia de la lista o de tu autoría. Personaliza el diseño y explica el cambio en README.</div></div><figure class="phone"><label>UCSD · DEMO 02</label><h3>Calculadora de propinas</h3><div class="line">Monto RD$ 1000</div><div class="line">Propina (%) 10</div><div class="line">Calcular</div><div class="line">Total RD$ 1100.00</div><figcaption>Ilustración orientativa del resultado. No sustituye la captura real de tu aplicación ejecutándose.</figcaption></figure></div>
+<h2>1 · Crear el proyecto desde cero</h2><p>Abre una terminal, en una carpeta donde guardes tus prácticas. Cada proyecto debe ser independiente.</p><div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy">Copiar</button></div><pre><code>npx create-expo-app@latest Propinas --template blank
+cd Propinas
+npx expo install react-native-safe-area-context</code></pre></div><p>Reemplaza por completo <code>App.js</code> en la raíz por la plantilla de esta página. Si utilizas Community CLI, sigue la alternativa del <a href="entorno.html#cli">capítulo de entorno</a> y evita dos archivos App con extensiones diferentes.</p>
+<h2>2 · Entender y construir la lógica</h2><p>El componente <code>Screen</code> concentra el estado y los eventos; <code>App</code> proporciona la zona segura. Las funciones Action, Field, Value y ErrorText facilitan reutilizar la interfaz. Estudia las partes antes de copiar.</p><ol><li>Guarda el contenido de cada TextInput como texto incluso si usa teclado numérico.</li><li>Convierte y valida al pulsar Calcular: vacío, texto, montos negativos o porcentaje fuera de rango.</li><li>Calcula propina = monto × porcentaje / 100 y total = monto + propina.</li><li>Presenta dos decimales y limpia el resultado cuando cambie la entrada.</li></ol><h3>Estado y datos iniciales</h3><div class="code"><div class="codebar"><span>JavaScript</span><button type="button" class="copy">Copiar</button></div><pre><code>const [bill, setBill] = useState('');
+  const [pct, setPct] = useState('10');
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');</code></pre></div><h3>Acciones y reglas</h3><div class="code"><div class="codebar"><span>JavaScript</span><button type="button" class="copy">Copiar</button></div><pre><code>const calculate = () =&gt; {
+    const amount = decimal(bill), rate = decimal(pct);
+    if (amount === null || rate === null || amount &lt; 0 || rate &lt; 0 || rate &gt; 100) {
+      setError('Ingresa monto válido y porcentaje de 0 a 100.'); setResult(null); return;
+    }
+    const tip = amount * rate / 100;
+    if (!Number.isFinite(amount + tip)) { setError('Monto demasiado grande.'); setResult(null); return; }
+    setError(''); setResult({tip, total: amount + tip});
+  };</code></pre></div>
+<h2>3 · Plantilla completa de inicio</h2><p>No es la entrega final: es el punto de partida reproducible. Incluye estilos, componentes y funcionalidad básica. Modifica y comenta tus mejoras.</p><details open><summary>Ver App.js completo</summary><div class="code"><div class="codebar"><span>App.js · React Native</span><button type="button" class="copy">Copiar</button></div><pre><code>// UCSD · Proyecto 02 · Plantilla de inicio
+// Profesor José Alejandro Jiménez Rosa
+import React, { useState, useRef } from 'react';
+import { View, Text, TextInput, Pressable, StyleSheet, FlatList, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
+function Action({label,onPress,secondary=false,disabled=false}) {
+  return &lt;Pressable accessibilityRole=&quot;button&quot; accessibilityState={{disabled}} disabled={disabled} onPress={onPress}
+    style={({pressed}) =&gt; [s.button,secondary &amp;&amp; s.secondary,disabled &amp;&amp; s.disabled,pressed &amp;&amp; {opacity:0.8}]}&gt;
+    &lt;Text style={s.buttonText}&gt;{label}&lt;/Text&gt;
+  &lt;/Pressable&gt;;
+}
+function Field({label,value,onChangeText,numeric=false}) {
+  return &lt;View style={{gap:5}}&gt;&lt;Text style={s.note}&gt;{label}&lt;/Text&gt;
+    &lt;TextInput accessibilityLabel={label} style={s.input} value={value} onChangeText={onChangeText}
+      keyboardType={numeric?'decimal-pad':'default'} autoCapitalize={numeric?'none':'sentences'} /&gt;
+  &lt;/View&gt;;
+}
+function Value({children}) {return &lt;Text style={s.value} accessibilityLiveRegion=&quot;polite&quot;&gt;{children}&lt;/Text&gt;;}
+function ErrorText({message}) {return message ? &lt;Text accessibilityRole=&quot;alert&quot; style={s.error}&gt;{message}&lt;/Text&gt; : null;}
+// Acepta un separador decimal (punto o coma); no miles ni texto parcial.
+function decimal(text) {
+  const clean = text.trim().replace(',', '.');
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(clean)) return null;
+  const n = Number(clean);
+  return Number.isFinite(n) ? n : null;
+}
+function money(n) {return n.toFixed(2);}
+
+function Screen() {
+  const [bill, setBill] = useState('');
+  const [pct, setPct] = useState('10');
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+  const calculate = () =&gt; {
+    const amount = decimal(bill), rate = decimal(pct);
+    if (amount === null || rate === null || amount &lt; 0 || rate &lt; 0 || rate &gt; 100) {
+      setError('Ingresa monto válido y porcentaje de 0 a 100.'); setResult(null); return;
+    }
+    const tip = amount * rate / 100;
+    if (!Number.isFinite(amount + tip)) { setError('Monto demasiado grande.'); setResult(null); return; }
+    setError(''); setResult({tip, total: amount + tip});
+  };
+  return &lt;SafeAreaView style={s.safe}&gt;
+    &lt;KeyboardAvoidingView style={s.root} behavior={Platform.OS==='ios'?'padding':undefined}&gt;
+      &lt;ScrollView keyboardShouldPersistTaps=&quot;handled&quot; contentContainerStyle={s.wrap}&gt;
+      &lt;Text style={s.title}&gt;Calculadora de propinas&lt;/Text&gt;
+      &lt;Field label=&quot;Monto RD$&quot; value={bill} onChangeText={v =&gt; {setBill(v); setResult(null); setError('');}} numeric/&gt;
+      &lt;Field label=&quot;Propina (%)&quot; value={pct} onChangeText={v =&gt; {setPct(v); setResult(null); setError('');}} numeric/&gt;
+      &lt;Action label=&quot;Calcular&quot; onPress={calculate}/&gt;
+      &lt;ErrorText message={error}/&gt;
+      {result !== null &amp;&amp; &lt;&gt;&lt;Text style={s.note}&gt;Propina: RD$ {money(result.tip)}&lt;/Text&gt;&lt;Value&gt;RD$ {money(result.total)}&lt;/Value&gt;&lt;/&gt;}
+      &lt;/ScrollView&gt;
+    &lt;/KeyboardAvoidingView&gt;
+  &lt;/SafeAreaView&gt;;
+}
+export default function App() {return &lt;SafeAreaProvider&gt;&lt;Screen/&gt;&lt;/SafeAreaProvider&gt;;}
+
+const s = StyleSheet.create({
+  safe:{flex:1,backgroundColor:'#0d2238'},
+  root:{flex:1,backgroundColor:'#0d2238'},
+  wrap:{padding:20,gap:14,flexGrow:1},
+  listWrap:{padding:20,gap:12,flex:1},
+  title:{fontSize:25,fontWeight:'800',color:'#e7f2ff'},
+  note:{fontSize:16,color:'#d2e1ee'},
+  value:{fontSize:27,fontWeight:'800',color:'#75e4ce',textAlign:'center',paddingVertical:12},
+  button:{backgroundColor:'#06665e',paddingVertical:13,paddingHorizontal:14,minHeight:48,borderRadius:12,alignItems:'center',justifyContent:'center',flexShrink:1},
+  secondary:{backgroundColor:'#334a62'},disabled:{opacity:0.45},
+  buttonText:{color:'#fff',fontSize:16,fontWeight:'700',textAlign:'center'},
+  error:{color:'#ffc0b5',fontSize:15},
+  input:{borderWidth:1,borderColor:'#7389a1',borderRadius:10,padding:12,color:'#f2f8ff',backgroundColor:'#19354d',fontSize:17,minHeight:48},
+  row:{flexDirection:'row',flexWrap:'wrap',gap:9,alignItems:'center'},
+  card:{backgroundColor:'#19354d',padding:14,borderRadius:14,gap:10,marginBottom:8},
+  track:{height:18,backgroundColor:'#334a62',borderRadius:10,overflow:'hidden'},
+  fill:{height:'100%',backgroundColor:'#75e4ce'}
+});
+</code></pre></div></details>
+<h2>4 · Ejecutar y verificar</h2><div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy">Copiar</button></div><pre><code>npx expo start</code></pre></div><p>Abre en Expo Go o en el emulador Android (tecla <kbd>a</kbd> cuando esté disponible). En iOS exige dispositivo/SDK compatibles. Guarda App.js y observa Fast Refresh; si no actualiza, reinicia el servidor con <code>npx expo start --clear</code>.</p><div class="tablewrap"><table><thead><tr><th>Prueba manual</th><th>Resultado esperado</th><th>Tu evidencia</th></tr></thead><tbody><tr><td>1000 y 10</td><td>Propina 100.00; total 1100.00</td><td>Registrar resultado</td></tr><tr><td>500 y 0</td><td>Total 500.00</td><td>Registrar resultado</td></tr><tr><td>Vacío o tasa 101</td><td>Error sin total</td><td>Registrar resultado</td></tr></tbody></table></div>
+<h2>5 · Mejora sugerida explicada</h2><p>Agrega división de la cuenta entre personas. Declara el estado junto a los demás y agrega el campo y resultado en JSX después del total.</p><div class="code"><div class="codebar"><span>Fragmento a integrar; no es App.js completo</span><button type="button" class="copy">Copiar</button></div><pre><code>// Estado:
+const [people, setPeople] = useState('1');
+// JSX:
+&lt;Field label=&quot;Personas&quot; value={people} onChangeText={setPeople} numeric/&gt;
+{result &amp;&amp; Number.isInteger(Number(people)) &amp;&amp; Number(people) &gt; 0 &amp;&amp;
+  &lt;Text style={s.note}&gt;Por persona: RD$ {money(result.total / Number(people))}&lt;/Text&gt;}</code></pre></div><p>Comprueba el comportamiento previo y luego el nuevo. Si el fragmento agrega estado, decláralo dentro de Screen junto a las otras llamadas a useState, nunca dentro de condicionales.</p><h3>Otras ideas que puedes elegir</h3><ul><li>Añade botones de 10%, 15% y 20%.</li><li>Muestra cálculo de impuesto por separado si el ejercicio lo exige; no confundas con propina.</li><li>Añade historial de cuentas sin guardar datos personales.</li></ul>
+<h2>6 · Entregar en Classroom</h2><ul><li>Código fuente completo (App.js, package.json, archivo de bloqueo y recursos utilizados). No incluir node_modules, .env ni credenciales.</li><li>Una captura PNG/JPG REAL mostrando la app ejecutada en teléfono o emulador; incluye otra si ayuda a demostrar la mejora.</li><li>README: nombre de la app, requisitos, pasos para ejecutar, mejoras propias, tabla de pruebas y limitaciones.</li><li>Adjunta ZIP o enlace a repositorio accesible al profesor; usa el nombre Apellido_Nombre_App02.zip.</li><li>Prepárate para explicar qué modificaste y mostrar la app en funcionamiento.</li></ul><p>Consulta <a href="entregas.html">los criterios y la distribución de puntos</a>.</p><label class="check"><input type="checkbox" data-app="2"> He ejecutado y probado el proyecto 02 (avance personal, no calificación).</label><div class="next"><a href="app-01.html">← Proyecto anterior</a><a href="app-03.html">Siguiente proyecto →</a></div><footer>José Alejandro Jiménez Rosa · Profesor universitario · UCSD · Edición académica 2027<br><a href="index.html">Volver al índice</a> · <a href="recursos.html">Referencias oficiales</a></footer></main></div></body></html>
