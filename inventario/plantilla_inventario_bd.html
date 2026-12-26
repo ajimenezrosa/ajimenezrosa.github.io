@@ -41,7 +41,7 @@ input[type=file]{display:none}
 <body>
 <main>
 <header><h1>Inventario cifrado de conexiones a bases de datos</h1><p>PostgreSQL y SQL Server · Plantilla HTML · datos externos en JSON</p></header>
-<p class="notice"><strong>Protección:</strong> el inventario permanece oculto hasta comprobar criptográficamente la clave maestra. El formato compatible original cifra las contraseñas por conexión; sus restantes campos pueden leerse directamente desde el JSON. El formato integral v2 cifra también esos campos. Mantén los datos sensibles en una ubicación autorizada y restringida. No guardes la clave maestra en los archivos.</p>
+<p class="notice"><strong>Protección:</strong> el inventario permanece oculto hasta comprobar criptográficamente la clave maestra. El formato integral v3 cifra el archivo entero en un único bloque AES-256-GCM, incluidas las contraseñas, hosts, usuarios y bases de datos. También se admiten los formatos anteriores. Mantén los datos sensibles en una ubicación autorizada y restringida. No guardes la clave maestra en los archivos.</p>
 <section class="panel" aria-label="Origen del inventario">
     <div class="controls">
         <button id="loadJson" type="button">Seleccionar archivo JSON</button>
@@ -78,6 +78,8 @@ input[type=file]{display:none}
         <div class="controls">
             <button id="expandAll" type="button">Expandir todos</button>
             <button id="collapseAll" type="button">Contraer todos</button>
+            <button id="showAllPasswords" type="button">Mostrar todas las claves</button>
+            <button id="hideAllPasswords" type="button">Ocultar todas las claves</button>
         </div>
     </div>
     <div id="serverGroups"></div>
@@ -90,8 +92,11 @@ input[type=file]{display:none}
 // Si se aloja junto al HTML, esta ruta relativa funciona en GitHub Pages
 // y en cualquier subcarpeta del sitio, sin codificar el dominio.
 const INVENTORY_URL = './inventario_conexiones.json';
-const FULL_FORMAT = 'inventario-bd-cifrado-v2';
-const FULL_AAD = 'InventarioBD-v2';
+const FULL_FORMAT_V2 = 'inventario-bd-cifrado-v2';
+const FULL_FORMAT_V3 = 'inventario-bd-cifrado-v3';
+const FULL_AAD_V2 = 'InventarioBD-v2';
+const FULL_AAD_V3 = 'InventarioBD-v3';
+const PLAIN_FORMAT_V3 = 'inventario-bd-datos-v3';
 const AUTO_LOCK_MS = 5 * 60 * 1000;
 
 const $ = id => document.getElementById(id);
@@ -129,6 +134,8 @@ function syncControls() {
     $('toggleMaster').disabled = !canUnlock;
     $('lock').disabled = !(unlocked || unlocking);
     filter.disabled = !unlocked;
+    $('showAllPasswords').disabled = !unlocked;
+    $('hideAllPasswords').disabled = !unlocked;
     $('lockedPanel').hidden = unlocked;
     $('tablePanel').hidden = !unlocked;
     $('filterPanel').hidden = !unlocked;
@@ -188,7 +195,7 @@ function validateLegacy(data) {
     return data;
 }
 function validateSource(data) {
-    if (data?.format === FULL_FORMAT) {
+    if ([FULL_FORMAT_V2,FULL_FORMAT_V3].includes(data?.format)) {
         validateParameters(data);
         if (fromB64(data.iv).length !== 12 ||
             fromB64(data.ciphertext).length < 16) throw new Error('Archivo cifrado inválido');
@@ -215,23 +222,47 @@ async function decryptRow(row, key) {
     try { return decoder.decode(bytes); }
     finally { bytes.fill(0); }
 }
+function validatePlainV3(data) {
+    if (!data || data.format !== PLAIN_FORMAT_V3 || !Array.isArray(data.rows) || !data.rows.length) {
+        throw new Error('Formato interno inválido.');
+    }
+    for (const r of data.rows) {
+        if (!r || !['label','host','engine','db','user','status','password']
+            .every(k => typeof r[k] === 'string') || !Number.isInteger(r.port)) {
+            throw new Error('Conexión incompleta.');
+        }
+    }
+    return data;
+}
 async function openInventory(password, source) {
     let inner;
-    if (source.format === FULL_FORMAT) {
+    if ([FULL_FORMAT_V2,FULL_FORMAT_V3].includes(source.format)) {
         const outerKey = await derive(password, source);
+        const isV3 = source.format === FULL_FORMAT_V3;
         const clear = await crypto.subtle.decrypt({
-            name:'AES-GCM',iv:fromB64(source.iv),additionalData:encoder.encode(FULL_AAD)
+            name:'AES-GCM',iv:fromB64(source.iv),
+            additionalData:encoder.encode(isV3 ? FULL_AAD_V3 : FULL_AAD_V2)
         },outerKey,fromB64(source.ciphertext));
         const bytes = new Uint8Array(clear);
-        try { inner = validateLegacy(JSON.parse(decoder.decode(bytes))); }
-        finally { bytes.fill(0); }
+        try {
+            const decoded = JSON.parse(decoder.decode(bytes));
+            if (isV3) {
+                // Una sola operación autenticada recupera todo el inventario.
+                // La clave de sesión se usa para comprobar que continúa desbloqueado.
+                return {vault:validatePlainV3(decoded),key:outerKey};
+            }
+            inner = validateLegacy(decoded);
+        } finally { bytes.fill(0); }
     } else {
         inner = validateLegacy(source);
     }
     const key = await derive(password, inner);
-    // AES-GCM autentica la clave y los datos. No hay contraseña hardcodeada.
+    // Compatibilidad: verifica el cifrado por conexión de versiones anteriores.
     await decryptRow(inner.rows[0], key);
     return { vault:inner, key };
+}
+function readPassword(row,key,vault) {
+    return vault.format === PLAIN_FORMAT_V3 ? Promise.resolve(row.password) : decryptRow(row,key);
 }
 function serverKey(row) {
     // Una IP/hostname identifica el servidor. Puertos y bases se conservan
@@ -331,7 +362,7 @@ function render() {
         table.setAttribute('aria-label','Conexiones de ' + group.host);
         const thead = document.createElement('thead');
         const headerRow = document.createElement('tr');
-        for (const title of ['Servidor / etiqueta','Host','Puerto','Motor','Base de datos','Usuario','Estado informado','Contraseña cifrada']) {
+        for (const title of ['Servidor / etiqueta','Host','Puerto','Motor','Base de datos','Usuario','Estado informado','Contraseña protegida']) {
             const th = document.createElement('th');
             th.scope = 'col';
             th.textContent = title;
@@ -377,7 +408,7 @@ function render() {
                 }
                 btn.disabled = true;
                 try {
-                    const value = await decryptRow(r,key);
+                    const value = await readPassword(r,key,activeVault);
                     // No revelar luego de bloquear, cambiar archivo, filtro o plegar.
                     if (sessionVersion !== version || sessionKey !== key || viewVersion !== view || collapsedServers.has(group.key)) return;
                     visible.set(i,value);
@@ -501,6 +532,28 @@ $('collapseAll').addEventListener('click', () => {
     viewVersion++;
     visible.clear();
     for (const group of groupedRows(activeVault.rows)) collapsedServers.add(group.key);
+    startAutoLock();
+    render();
+});
+$('showAllPasswords').addEventListener('click', async () => {
+    if (!activeVault || !sessionKey) return;
+    const version = sessionVersion, view = viewVersion, key = sessionKey, vault = activeVault;
+    $('showAllPasswords').disabled = true;
+    try {
+        const results = await Promise.all(vault.rows.map(r => readPassword(r,key,vault)));
+        if (sessionVersion !== version || sessionKey !== key || viewVersion !== view) return;
+        collapsedServers.clear();
+        results.forEach((value,i) => visible.set(i,value));
+        startAutoLock();
+        render();
+    } catch {
+        if (sessionVersion === version && viewVersion === view) lockAll('Error al descifrar. Sesión bloqueada.','bad');
+    }
+});
+$('hideAllPasswords').addEventListener('click', () => {
+    if (!activeVault || !sessionKey) return;
+    viewVersion++;
+    visible.clear();
     startAutoLock();
     render();
 });
