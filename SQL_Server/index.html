@@ -58,6 +58,53 @@ body.locked .gatewrap{min-height:100vh;display:flex;align-items:center;justify-c
 .sidebar-author small{display:block;font-size:10px;color:#b6cde6;line-height:1.45}
 @media(max-width:500px){body.locked .gatewrap{padding:14px}#gate{padding:25px 19px 19px}.gate-profile img{width:112px;height:112px}}
 
+
+/* Dimensiones unificadas con el portal Oracle DBA.
+   Se conserva íntegramente la identidad cromática de SQL Server. */
+body{font-family:Arial,sans-serif;font-size:17px;line-height:1.65}
+body.locked .gatewrap{min-height:100vh;padding:30px 20px}
+#gate{width:100%;max-width:730px;padding:40px;border-radius:16px;margin:0}
+#gate h2{margin:0 0 8px;font-size:34px;line-height:1.2;font-weight:700}
+#gate .gate-subtitle{margin:0 0 22px;font-size:20px;line-height:1.35;font-weight:normal}
+.gate-profile img{width:180px;height:180px;margin:12px auto 16px;border-width:4px}
+.gate-profile strong{font-size:18px;line-height:1.6}
+.gate-profile .credentials{font-size:16px;line-height:1.6}
+#gate .gate-description{max-width:620px;margin:20px auto;line-height:1.7;font-size:15px}
+#gate #unlock{max-width:520px;margin:28px auto 0}
+#gate #pass{width:100%;height:auto;min-height:49px;padding:14px 48px 14px 15px;border-radius:9px;font-size:15px}
+#gate #showpass{right:13px;top:50%;transform:translateY(-50%);height:35px;width:35px}
+#gate #enter{width:100%;margin-top:14px;padding:12px 24px;border-radius:9px;font-size:15px;font-weight:bold;min-height:46px}
+#gate #error{min-height:22px;margin:13px 0 0;font-weight:bold;font-size:14px}
+#gate .gate-footer{font-size:12px;line-height:1.5}
+.badge{font-size:15px}
+h1.brandtitle{font-size:25px}
+.sub{font-size:14px}
+#shell{grid-template-columns:minmax(285px,350px) minmax(0,1fr)}
+aside{padding:18px}
+.search{font-size:15px}
+details.group summary{font-size:15px}
+details.group button{font-size:14px}
+.sidebar-author img{width:66px;height:66px}
+.sidebar-author strong{font-size:14px}
+.sidebar-author small{font-size:12px}
+main{max-width:1550px;padding:32px clamp(20px,3vw,48px)}
+#article{font-size:17px}
+#article h1{font-size:clamp(27px,3.5vw,39px)}
+#article h2{font-size:28px}
+#article h3{font-size:22px}
+#article table,#article code,#toc a,#status,.bar button{font-size:15px}
+@media(max-width:800px){
+  #shell{display:block}
+  header{padding:12px}
+  h1.brandtitle{font-size:19px}
+  main{padding:17px}
+  #article{font-size:16px}
+  #gate{padding:28px 20px}
+  #gate h2{font-size:28px}
+  #gate .gate-subtitle{font-size:18px}
+  .gate-profile img{width:145px;height:145px}
+}
+
 </style></head><body class="locked">
 <header><div class="brand"><div class="badge">DBA</div><div><h1 class="brandtitle">SQL Server DBA · Manual operativo 2027</h1><div class="sub">Biblioteca técnica personal · José Alejandro Jiménez Rosa</div></div></div><button id="navtoggle" class="hide" type="button">Índice</button><button id="lock" class="hide" type="button">Bloquear</button></header>
 <div class="gatewrap" id="gatewrap">
@@ -65,7 +112,7 @@ body.locked .gatewrap{min-height:100vh;display:flex;align-items:center;justify-c
   <h2 id="gate-title">SQL Server</h2>
   <p class="gate-subtitle">Resolución de Problemas y Administración</p>
   <div class="gate-profile">
-    <img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="120" height="120" referrerpolicy="no-referrer">
+    <img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="180" height="180" referrerpolicy="no-referrer">
     <strong>José Alejandro Jiménez Rosa</strong>
     <div class="credentials">Database Administrator y docente universitario<br>SQL Server · PostgreSQL · MongoDB · Oracle</div>
   </div>
@@ -77,7 +124,7 @@ body.locked .gatewrap{min-height:100vh;display:flex;align-items:center;justify-c
   </form>
   <div class="gate-footer">Manual operativo DBA 2027 · <a href="index.html">Menú anterior</a><br>Cifrado local: no sustituye permisos de servidor.</div>
 </section></div>
-<div id="shell" class="hide"><aside id="sidebar"><div class="sidebar-author"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="49" height="49" referrerpolicy="no-referrer"><div><strong>José Alejandro Jiménez Rosa</strong><small>Database Administrator y docente universitario</small><small>SQL Server · PostgreSQL · MongoDB · Oracle</small></div></div><label for="search" class="count">Buscar en títulos y temas</label><input id="search" class="search" type="search" placeholder="Ej. Always On, backup, CPU…"><div class="controls"><button id="expand">Expandir</button><button id="collapse">Contraer</button><button id="home">Inicio</button></div><div id="progressLabel" class="count"></div><progress id="progress" value="0" max="16"></progress><nav id="nav" aria-label="Índice"></nav><div class="sub">Avance local de los 16 capítulos. No acredita ejecución de tareas.</div></aside>
+<div id="shell" class="hide"><aside id="sidebar"><div class="sidebar-author"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="66" height="66" referrerpolicy="no-referrer"><div><strong>José Alejandro Jiménez Rosa</strong><small>Database Administrator y docente universitario</small><small>SQL Server · PostgreSQL · MongoDB · Oracle</small></div></div><label for="search" class="count">Buscar en títulos y temas</label><input id="search" class="search" type="search" placeholder="Ej. Always On, backup, CPU…"><div class="controls"><button id="expand">Expandir</button><button id="collapse">Contraer</button><button id="home">Inicio</button></div><div id="progressLabel" class="count"></div><progress id="progress" value="0" max="16"></progress><nav id="nav" aria-label="Índice"></nav><div class="sub">Avance local de los 16 capítulos. No acredita ejecución de tareas.</div></aside>
 <main><div id="status" role="status"></div><div class="bar"><button id="prev">← Anterior</button><button id="next">Siguiente →</button><span class="spacer"></span><button id="complete">Marcar leído</button><button id="print">Imprimir</button></div><div id="warning" class="notice hide"></div><details id="toc" class="hide"><summary>Índice del documento</summary><div id="tocItems"></div></details><article id="article" aria-live="polite"></article><div class="bar"><button id="top">↑ Volver arriba</button></div></main></div>
 <script>
 "use strict";
