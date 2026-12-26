@@ -14,8 +14,9 @@
             --text: #edf3fd;
             --muted: #a5b7cf;
             --blue: #7cbcff;
-            --content-width: 1280px;
+            --content-width: 1320px;
         }
+
         *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
@@ -28,252 +29,227 @@
             color: var(--text);
         }
         .container {
-            width: min(100% - 48px, var(--content-width));
+            width: min(calc(100% - 64px), var(--content-width));
             margin: 0 auto;
-            padding: 40px 0 24px;
+            padding: 36px 0 28px;
         }
+
+        /* Perfil profesional: misma fotografía y texto original. */
         .profile {
             display: grid;
-            grid-template-columns: 166px minmax(0, 1fr);
-            gap: 30px;
+            grid-template-columns: 142px minmax(0, 1fr);
             align-items: center;
-            padding: 30px 34px;
-            border-radius: 22px;
+            gap: 30px;
+            padding: 30px 36px;
             border: 1px solid #354763;
+            border-radius: 20px;
             background: linear-gradient(120deg, #1b2d49, #152237 58%, #111c2e);
             box-shadow: 0 16px 45px #0003;
         }
         .profile-image-wrapper {
-            width: 166px;
-            height: 166px;
+            width: 142px;
+            height: 142px;
             padding: 4px;
             border-radius: 50%;
             background: linear-gradient(145deg, #7ec9ff, #4277e5 58%, #747de9);
             box-shadow: 0 10px 30px #0b132c80;
         }
         .profile-image-wrapper img {
-            width: 100%;
-            height: 100%;
-            display: block;
+            width: 100%; height: 100%; display: block;
             border: 4px solid #162338;
             border-radius: 50%;
             object-fit: cover;
         }
         .profile h1 {
-            font-size: clamp(25px, 3.1vw, 36px);
+            font-size: clamp(26px, 3vw, 37px);
             line-height: 1.18;
             letter-spacing: -.035em;
-            margin: 0 0 5px;
+            margin: 0 0 7px;
         }
-        .role {
-            margin: 0 0 15px;
-            color: var(--blue);
-            font-size: 16px;
-            font-weight: 650;
-        }
-        .description {
-            margin: 0;
-            color: #c8d7e9;
-            font-size: 15px;
-            line-height: 1.7;
-            max-width: 900px;
-        }
+        .role { margin: 0 0 13px; color: var(--blue); font-size: 17px; font-weight: 650; }
+        .description { margin: 0; color: #c8d7e9; font-size: 15.5px; line-height: 1.75; max-width: 860px; }
+
+        /* Navegación compacta, sin una segunda fila de tarjetas. */
         .portal-nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 38px;
-        }
-        .portal-nav a {
-            display: inline-flex;
             align-items: center;
-            min-height: 40px;
-            padding: 8px 16px;
-            border: 1px solid #2f4059;
-            border-radius: 8px;
-            color: #c5d7eb;
-            background: #142135;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background .18s, border-color .18s;
-        }
-        .portal-nav a:hover { background: #223653; border-color: #6299e5; color: white; }
-        .section-header {
-            margin: 0 0 22px;
-            padding: 0 0 15px;
+            gap: 8px 20px;
+            margin: 0 0 35px;
+            padding: 14px 4px;
             border-bottom: 1px solid var(--border);
         }
-        .section-header h2 {
-            margin: 0 0 4px;
-            font-size: clamp(23px, 2.5vw, 28px);
-            letter-spacing: -.025em;
-            line-height: 1.25;
-            color: #f3f7ff;
-        }
-        .section-header p {
-            margin: 0;
-            color: var(--muted);
+        .portal-nav a {
+            color: #c5d7eb;
+            text-decoration: none;
             font-size: 14px;
-            line-height: 1.6;
+            font-weight: 600;
+            padding: 7px 5px;
+            border-bottom: 2px solid transparent;
+        }
+        .portal-nav a:hover { color: var(--text); border-bottom-color: var(--blue); }
+        .portal-nav a:last-child { color: var(--blue); }
+        .section-header { margin: 0 0 23px; }
+        .section-header h2 {
+            margin: 0 0 6px;
+            color: #f3f7ff;
+            font-size: clamp(24px, 2.7vw, 31px);
+            line-height: 1.25;
+            letter-spacing: -.025em;
+        }
+        .section-header p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+        /* Cuatro áreas con el mismo ancho y una sola jerarquía visual. */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
         }
         .resource-group {
-            margin: 0 0 28px;
-            scroll-margin-top: 20px;
             min-width: 0;
+            padding: 20px;
+            scroll-margin-top: 20px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: #111c2e;
         }
         .group-title {
             display: flex;
             align-items: center;
-            gap: 9px;
-            margin: 0 0 11px;
-            font-size: 17px;
-            font-weight: 650;
-            line-height: 1.4;
-            color: #dbe8f9;
+            gap: 11px;
+            margin: 0 0 16px;
+            padding: 0 0 13px;
+            border-bottom: 1px solid var(--border);
+            color: #edf3fd;
+            font-size: 18px;
+            font-weight: 680;
+            line-height: 1.35;
+            letter-spacing: -.015em;
         }
         .group-title::before {
-            content: "";
-            width: 4px;
-            height: 17px;
-            border-radius: 3px;
-            background: #77aaf5;
+            content: attr(data-number);
             flex: none;
+            display: grid;
+            place-items: center;
+            width: 33px; height: 33px;
+            color: var(--blue);
+            background: #1d2c43;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .02em;
         }
+
+        /* Todas las herramientas usan la misma fila, icono y tipografía. */
         .menu {
             display: grid;
-            gap: 12px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 9px;
         }
-        .menu--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .menu--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        .menu--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .section-split {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-        }
-        .menu--stacked { grid-template-columns: minmax(0, 1fr); }
         .menu-card {
             --accent: var(--blue);
             position: relative;
+            min-height: 87px;
             display: grid;
-            grid-template-columns: 62px minmax(0, 1fr) 13px;
+            grid-template-columns: 54px minmax(0, 1fr) 20px;
             align-items: center;
-            gap: 13px;
-            min-height: 112px;
-            padding: 16px 13px 16px 16px;
-            border: 1px solid var(--border);
-            border-radius: 13px;
+            gap: 15px;
+            padding: 13px 15px;
+            border: 1px solid transparent;
+            border-radius: 12px;
             background: var(--panel);
-            text-decoration: none;
             color: var(--text);
-            overflow: hidden;
-            transition: transform .18s, background .18s, border-color .18s, box-shadow .18s;
-        }
-        .menu-card::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 13px;
-            bottom: 13px;
-            width: 3px;
-            border-radius: 0 3px 3px 0;
-            background: var(--accent);
+            text-decoration: none;
+            transition: border-color .18s ease, background .18s ease, transform .18s ease;
         }
         .menu-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             border-color: var(--accent);
             background: var(--panel-hover);
-            box-shadow: 0 11px 24px #0003;
         }
         .menu-card:focus-visible, .portal-nav a:focus-visible {
             outline: 3px solid var(--blue);
             outline-offset: 3px;
         }
         .icon-container {
-            width: 62px;
-            height: 62px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
+            width: 54px; height: 54px;
+            display: grid; place-items: center;
+            border-radius: 10px;
             padding: 8px;
             background: #f4f8fc;
             border: 1px solid #d7e2ed;
         }
         .icon-container img, .icon-container svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: contain;
+            width: 100%; height: 100%; display: block; object-fit: contain;
         }
-        .card-copy {
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        .card-copy { min-width: 0; display: grid; align-content: center; gap: 4px; }
         .card-title {
             color: #f1f6ff;
-            font-size: 15px;
-            line-height: 1.36;
-            font-weight: 650;
+            font-size: 16.5px;
+            line-height: 1.35;
+            font-weight: 680;
             overflow-wrap: anywhere;
         }
-        .card-description {
-            color: var(--muted);
-            font-size: 12.5px;
-            line-height: 1.45;
-            overflow-wrap: anywhere;
-        }
+        .card-description { color: var(--muted); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
         .open-mark {
-            align-self: start;
+            justify-self: end;
             color: #9db1cc;
-            font-size: 16px;
+            font-size: 19px;
             line-height: 1;
+            transition: color .18s ease;
         }
         .menu-card:hover .open-mark { color: var(--accent); }
+
+        /* Docencia: una fila independiente, del mismo ancho que el catálogo. */
         .ucsd-section {
-            margin-top: 9px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
+            margin-top: 34px;
+            padding: 25px 20px 20px;
+            border: 1px solid #354763;
+            border-radius: 17px;
+            background: linear-gradient(120deg, #1b2d49, #111c2e 78%);
             scroll-margin-top: 20px;
         }
-        .ucsd-section .section-header {
-            border-bottom: 0;
-            margin-bottom: 14px;
-            padding-bottom: 0;
+        .ucsd-section .section-header { margin: 0 0 17px; }
+        .ucsd-section .section-header h2 { font-size: clamp(22px, 2.3vw, 27px); }
+        .ucsd-section .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+        .ucsd-section .menu-card {
+            min-height: 100px;
+            border-color: var(--border);
         }
+        .ucsd-section .menu-card:hover { border-color: var(--accent); }
+
         footer {
             margin: 34px 0 0;
             padding-top: 17px;
             border-top: 1px solid var(--border);
             color: #a3b4ca;
             text-align: center;
-            font-size: 12px;
+            font-size: 13px;
         }
-        @media (max-width: 1100px) {
-            .menu--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: 900px) {
+            .container { width: min(calc(100% - 36px), var(--content-width)); padding-top: 24px; }
+            .profile { grid-template-columns: 115px minmax(0, 1fr); gap: 22px; padding: 24px; }
+            .profile-image-wrapper { width: 115px; height: 115px; }
+            .resource-grid { gap: 16px; }
+            .resource-group { padding: 15px; }
+            .menu-card { grid-template-columns: 48px minmax(0, 1fr) 16px; gap: 10px; padding: 12px; }
+            .icon-container { width: 48px; height: 48px; }
+            .card-title { font-size: 16px; }
+            .card-description { font-size: 13px; }
+            .ucsd-section .menu { gap: 16px; }
         }
-        @media (max-width: 850px) {
-            .container { width: min(100% - 32px, var(--content-width)); padding-top: 24px; }
-            .profile { grid-template-columns: 130px minmax(0, 1fr); padding: 24px; gap: 22px; }
-            .profile-image-wrapper { width: 130px; height: 130px; }
-            .menu--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .section-split { gap: 20px; }
-        }
-        @media (max-width: 600px) {
+        @media (max-width: 680px) {
             .container { width: calc(100% - 28px); padding-top: 14px; }
-            .profile { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; text-align: center; padding: 24px 18px; }
-            .profile-image-wrapper { width: 120px; height: 120px; }
+            .profile { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 24px 18px; gap: 16px; }
             .description { font-size: 14px; }
-            .portal-nav { margin: 15px 0 28px; gap: 7px; }
-            .portal-nav a { font-size: 12px; padding: 7px 12px; min-height: 36px; }
-            .menu--three, .menu--four, .menu--two, .section-split { grid-template-columns: minmax(0, 1fr); }
-            .section-split { gap: 0; }
-            .menu-card { grid-template-columns: 57px minmax(0, 1fr) 13px; min-height: 96px; padding: 13px; }
-            .icon-container { width: 57px; height: 57px; }
-            .resource-group { margin-bottom: 24px; }
-            .ucsd-section { padding-top: 20px; }
+            .portal-nav { justify-content: center; gap: 3px 12px; padding: 12px 0; margin-bottom: 25px; }
+            .portal-nav a { font-size: 13px; }
+            .resource-grid, .ucsd-section .menu { grid-template-columns: minmax(0, 1fr); }
+            .group-title { font-size: 17px; }
+            .menu-card { min-height: 82px; }
+            .ucsd-section { margin-top: 24px; padding: 20px 15px 15px; }
+            .ucsd-section .menu-card { min-height: 90px; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -309,9 +285,10 @@
             <p>Technical documentation, laboratories, administration tools and personal resources.</p>
         </div>
 
+        <div class="resource-grid">
         <section class="resource-group" id="sql-server" aria-labelledby="sql-server-heading">
-            <h3 class="group-title" id="sql-server-heading">Microsoft SQL Server</h3>
-            <div class="menu menu--three">
+            <h3 class="group-title" id="sql-server-heading" data-number="01">Microsoft SQL Server</h3>
+            <div class="menu">
                 <a class="menu-card" style="--accent:#6190ff" href="/SQL_Server/index.html" target="_blank" rel="noopener noreferrer">
                     <span class="icon-container" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="48" height="48" decoding="async"></span>
                     <span class="card-copy">
@@ -340,8 +317,8 @@
         </section>
 
         <section class="resource-group" id="relacionales" aria-labelledby="relacionales-heading">
-            <h3 class="group-title" id="relacionales-heading">Bases de datos relacionales</h3>
-            <div class="menu menu--four">
+            <h3 class="group-title" id="relacionales-heading" data-number="02">Bases de datos relacionales</h3>
+            <div class="menu">
                 <a class="menu-card" style="--accent:#73b3ec" href="../postgresSql/postgresindex.html" target="_blank" rel="noopener noreferrer">
                     <span class="icon-container" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" width="48" height="48" decoding="async"></span>
                     <span class="card-copy">
@@ -377,10 +354,9 @@
             </div>
         </section>
 
-        <div class="section-split">
         <section class="resource-group" id="nosql" aria-labelledby="nosql-heading">
-            <h3 class="group-title" id="nosql-heading">Bases de datos NoSQL</h3>
-            <div class="menu menu--stacked">
+            <h3 class="group-title" id="nosql-heading" data-number="03">Bases de datos NoSQL</h3>
+            <div class="menu">
                 <a class="menu-card" style="--accent:#58ce95" href="../mongoDB/index.html" target="_blank" rel="noopener noreferrer">
                     <span class="icon-container" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg" alt="" width="48" height="48" decoding="async"></span>
                     <span class="card-copy">
@@ -400,8 +376,8 @@
             </div>
         </section>
         <section class="resource-group" id="infraestructura" aria-labelledby="infraestructura-heading">
-            <h3 class="group-title" id="infraestructura-heading">Sistemas operativos y automatización</h3>
-            <div class="menu menu--stacked">
+            <h3 class="group-title" id="infraestructura-heading" data-number="04">Sistemas operativos y automatización</h3>
+            <div class="menu">
                 <a class="menu-card" style="--accent:#eeab51" href="../Linux/index.html" target="_blank" rel="noopener noreferrer">
                     <span class="icon-container" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="" width="48" height="48" decoding="async"></span>
                     <span class="card-copy">
@@ -454,7 +430,7 @@
                 <h2 id="ucsd-heading">Clases que imparto en la UCSD</h2>
                 <p>Universidad Católica Santo Domingo · Material académico, libros digitales, laboratorios y proyectos de clase.</p>
             </div>
-            <div class="menu menu--two">
+            <div class="menu">
                 <a class="menu-card" style="--accent:#60a5fa" href="/UCSD/Base-de-datos-I/" target="_blank" rel="noopener noreferrer">
                     <span class="icon-container" aria-hidden="true"><svg
                         viewBox="0 0 64 64"
