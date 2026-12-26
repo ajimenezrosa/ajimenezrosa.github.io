@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventario cifrado de conexiones BD</title>
+<style>
+
+:root{color-scheme:light;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}body{margin:0;background:#f3f6fa;color:#12223a}main{max-width:1180px;margin:40px auto;padding:0 22px}header{background:#132c50;color:white;border-radius:18px;padding:27px 30px;box-shadow:0 10px 30px #122c5025}header h1{margin:0;font-size:27px}header p{color:#d3e1f3;margin:10px 0 0}.notice{margin:20px 0;color:#566478;font-size:14px;line-height:1.55}.panel{background:white;border:1px solid #dee5ec;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 12px #172f4b08}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input{border:1px solid #b9c6d5;border-radius:8px;padding:11px 12px;font-size:15px;min-width:240px}input[type=search]{flex:1}button{font:inherit;padding:10px 14px;cursor:pointer;border-radius:8px;border:1px solid #b2c6d9;background:#eef4fb;color:#193752}button.primary{background:#145d9c;color:white;border-color:#145d9c}button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:not-allowed}.status{font-weight:600;font-size:14px;margin-top:12px}.good{color:#11764c}.bad{color:#a53032}.muted{color:#68778a}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#44546a;background:#ecf2f8;white-space:nowrap}td,th{padding:12px 10px;border-bottom:1px solid #e7edf4;vertical-align:middle}td.secret{min-width:185px}.pill{font-size:12px;border-radius:12px;padding:4px 8px;background:#edf3fa;white-space:nowrap}.pill.warn{background:#fff0e9;color:#9d421e}.pw{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.foot{font-size:12px;color:#66768a;padding:22px 0 35px}a{color:#145d9c}
+
+[hidden]{display:none!important}
+input[type=file]{display:none}
+.empty{padding:28px 16px;text-align:center;color:#68778a;border:1px dashed #c8d4e1;border-radius:10px;background:#f6f9fc}
+.empty strong{display:block;color:#193752;font-size:18px;margin-bottom:4px}
+#dataStatus{overflow-wrap:anywhere}
+@media(max-width:600px){main{margin:18px auto;padding:0 12px}header{padding:20px}header h1{font-size:22px}.panel{padding:15px}input:not([type=file]){min-width:0;width:100%;box-sizing:border-box}.controls{align-items:stretch}.controls button{flex:1}}
+
+/* Agrupación por servidor: cada servidor tiene su propia tabla. */
+#tablePanel{padding:18px}
+.group-tools{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.group-tools h2{font-size:18px;margin:0;color:#193752}
+.group-tools .controls{gap:8px}
+.group-tools button{font-size:13px}
+.server-group{border:1px solid #d5e0ed;border-radius:12px;overflow:hidden;margin:12px 0;background:#fff}
+.server-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;text-align:left;border:0;border-radius:0;background:#132c50;color:white;padding:15px 18px;min-height:60px}
+.server-heading:hover{filter:none;background:#193b67}
+.server-heading:focus-visible,.group-tools button:focus-visible{outline:3px solid #4599db;outline-offset:-3px}
+.server-heading-copy{display:grid;gap:3px;min-width:0}
+.server-name{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.server-meta{font-size:12px;font-weight:400;color:#d3e1f3;overflow-wrap:anywhere}
+.server-badge{background:#25466e;border:1px solid #52749a;color:white;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.server-heading-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.server-chevron{font-size:17px;width:16px;text-align:center}
+.server-group .tablewrap{max-width:100%;overflow:auto}
+.server-group table{min-width:930px}
+.server-group tr:last-child td{border-bottom:0}
+@media(max-width:600px){#tablePanel{padding:10px}.server-heading{padding:12px;gap:8px}.server-heading-right{gap:6px}.server-badge{font-size:11px;padding:3px 6px}.server-name{font-size:15px}.group-tools h2{font-size:16px}}
+
+</style>
+</head>
+<body>
+<main>
+<header><h1>Inventario cifrado de conexiones a bases de datos</h1><p>PostgreSQL y SQL Server · Plantilla HTML · datos externos en JSON</p></header>
+<p class="notice"><strong>Protección:</strong> el inventario permanece oculto hasta comprobar criptográficamente la clave maestra. El formato compatible original cifra las contraseñas por conexión; sus restantes campos pueden leerse directamente desde el JSON. El formato integral v2 cifra también esos campos. Mantén los datos sensibles en una ubicación autorizada y restringida. No guardes la clave maestra en los archivos.</p>
+<section class="panel" aria-label="Origen del inventario">
+    <div class="controls">
+        <button id="loadJson" type="button">Seleccionar archivo JSON</button>
+        <button id="reloadJson" type="button">Cargar inventario de la carpeta</button>
+        <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+        <span id="dataStatus" class="muted" role="status" aria-live="polite">Buscando inventario…</span>
+    </div>
+    <p class="notice" style="margin-bottom:0">Se intenta cargar <code>inventario_conexiones.json</code> desde la misma carpeta. También puedes seleccionar un archivo JSON compatible en tu equipo.</p>
+</section>
+<section class="panel" aria-label="Acceso al inventario">
+    <div class="controls">
+        <input id="master" type="password" placeholder="Introduce la clave maestra" autocomplete="off" aria-label="Clave maestra" disabled>
+        <button class="primary" id="unlock" type="button" disabled>Desbloquear</button>
+        <button id="lock" type="button" disabled>Bloquear</button>
+        <button id="toggleMaster" type="button" aria-pressed="false" disabled>Mostrar clave</button>
+    </div>
+    <div id="status" class="status muted" role="status" aria-live="polite">Bloqueado. No hay inventario disponible.</div>
+</section>
+<section id="lockedPanel" class="panel" aria-live="polite">
+    <div class="empty">
+        <strong>No hay inventario disponible</strong>
+        <span>Introduce la clave maestra correcta para consultar las conexiones.</span>
+    </div>
+</section>
+<section id="filterPanel" class="panel" hidden>
+    <div class="controls">
+        <input id="filter" type="search" placeholder="Buscar por servidor, IP, base de datos, usuario o estado" aria-label="Filtrar conexiones" disabled>
+        <span id="count" class="muted"></span>
+    </div>
+</section>
+<section id="tablePanel" class="panel" hidden aria-label="Inventario agrupado por servidor">
+    <div class="group-tools">
+        <h2>Servidores y conexiones</h2>
+        <div class="controls">
+            <button id="expandAll" type="button">Expandir todos</button>
+            <button id="collapseAll" type="button">Contraer todos</button>
+        </div>
+    </div>
+    <div id="serverGroups"></div>
+</section>
+<div class="foot">Los estados son informados, no comprobados mediante conexiones reales. Bloqueo automático tras cinco minutos de inactividad. Utiliza HTTPS o localhost para Web Crypto.</div>
+</main>
+<script>
+'use strict';
+
+// Si se aloja junto al HTML, esta ruta relativa funciona en GitHub Pages
+// y en cualquier subcarpeta del sitio, sin codificar el dominio.
+const INVENTORY_URL = './inventario_conexiones.json';
+const FULL_FORMAT = 'inventario-bd-cifrado-v2';
+const FULL_AAD = 'InventarioBD-v2';
+const AUTO_LOCK_MS = 5 * 60 * 1000;
+
+const $ = id => document.getElementById(id);
+const groupRoot = $('serverGroups'), msg = $('status'), master = $('master'),
+      filter = $('filter'), fileInput = $('jsonFile');
+const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8', {fatal:true});
+const secure = window.isSecureContext && !!window.crypto?.subtle;
+
+// sourceVault conserva el archivo tal como llega (cifrado en el formato v2).
+// activeVault y sessionKey solo se establecen tras descifrar correctamente.
+let sourceVault = null, activeVault = null, sessionKey = null;
+let visible = new Map(), lockTimeout = null;
+const collapsedServers = new Set();
+const serverOrder = new Intl.Collator('es', {numeric:true,sensitivity:'base'});
+let viewVersion = 0;
+let loadVersion = 0, sessionVersion = 0, loading = false, unlocking = false;
+
+function fromB64(value) {
+    if (typeof value !== 'string' || !value.length) throw new Error('Formato Base64 inválido');
+    return Uint8Array.from(atob(value), ch => ch.charCodeAt(0));
+}
+function setStatus(text, kind = 'muted') {
+    msg.textContent = text;
+    msg.className = 'status ' + kind;
+}
+function setDataStatus(text, kind = 'muted') {
+    $('dataStatus').textContent = text;
+    $('dataStatus').className = kind;
+}
+function syncControls() {
+    const unlocked = !!activeVault && !!sessionKey;
+    const canUnlock = secure && !!sourceVault && !loading && !unlocking && !unlocked;
+    master.disabled = !canUnlock;
+    $('unlock').disabled = !canUnlock;
+    $('toggleMaster').disabled = !canUnlock;
+    $('lock').disabled = !(unlocked || unlocking);
+    filter.disabled = !unlocked;
+    $('lockedPanel').hidden = unlocked;
+    $('tablePanel').hidden = !unlocked;
+    $('filterPanel').hidden = !unlocked;
+}
+function resetMaster() {
+    master.value = '';
+    master.type = 'password';
+    $('toggleMaster').textContent = 'Mostrar clave';
+    $('toggleMaster').setAttribute('aria-pressed', 'false');
+}
+function startAutoLock() {
+    clearTimeout(lockTimeout);
+    if (activeVault && sessionKey) {
+        lockTimeout = setTimeout(() => {
+            lockAll('Bloqueado automáticamente por inactividad. No hay inventario disponible.');
+        }, AUTO_LOCK_MS);
+    }
+}
+function lockAll(message = 'Bloqueado. No hay inventario disponible.', kind = 'muted') {
+    // Invalida operaciones asíncronas que hayan comenzado antes del bloqueo.
+    sessionVersion++;
+    unlocking = false;
+    sessionKey = null;
+    activeVault = null;
+    visible.clear();
+    collapsedServers.clear();
+    viewVersion++;
+    resetMaster();
+    filter.value = '';
+    clearTimeout(lockTimeout);
+    lockTimeout = null;
+    groupRoot.replaceChildren();
+    $('count').textContent = '';
+    setStatus(message, kind);
+    syncControls();
+    render();
+}
+function validateParameters(data) {
+    if (!data || !Number.isInteger(data.iterations) ||
+        data.iterations < 100000 || data.iterations > 2000000 ||
+        fromB64(data.salt).length < 16) {
+        throw new Error('Parámetros de cifrado inválidos');
+    }
+}
+function validateLegacy(data) {
+    validateParameters(data);
+    if (!Array.isArray(data.rows) || !data.rows.length) throw new Error('Inventario vacío o inválido');
+    for (const row of data.rows) {
+        if (!row || !['host','db','user','iv','ciphertext','engine','status','label']
+            .every(k => typeof row[k] === 'string') ||
+            !Number.isInteger(row.port) ||
+            fromB64(row.iv).length !== 12 ||
+            fromB64(row.ciphertext).length < 16) {
+            throw new Error('Conexión incompleta o cifrado inválido');
+        }
+    }
+    return data;
+}
+function validateSource(data) {
+    if (data?.format === FULL_FORMAT) {
+        validateParameters(data);
+        if (fromB64(data.iv).length !== 12 ||
+            fromB64(data.ciphertext).length < 16) throw new Error('Archivo cifrado inválido');
+        return data;
+    }
+    // Compatibilidad con el JSON de credenciales cifradas por conexión.
+    return validateLegacy(data);
+}
+async function derive(password, source) {
+    const bytes = encoder.encode(password);
+    try {
+        const raw = await crypto.subtle.importKey('raw', bytes,'PBKDF2',false,['deriveKey']);
+        return await crypto.subtle.deriveKey({
+            name:'PBKDF2', salt:fromB64(source.salt), iterations:source.iterations, hash:'SHA-256'
+        },raw,{name:'AES-GCM',length:256},false,['decrypt']);
+    } finally { bytes.fill(0); }
+}
+async function decryptRow(row, key) {
+    const aad = encoder.encode([row.host,row.port,row.db,row.user].join('|'));
+    const clear = await crypto.subtle.decrypt({
+        name:'AES-GCM',iv:fromB64(row.iv),additionalData:aad
+    },key,fromB64(row.ciphertext));
+    const bytes = new Uint8Array(clear);
+    try { return decoder.decode(bytes); }
+    finally { bytes.fill(0); }
+}
+async function openInventory(password, source) {
+    let inner;
+    if (source.format === FULL_FORMAT) {
+        const outerKey = await derive(password, source);
+        const clear = await crypto.subtle.decrypt({
+            name:'AES-GCM',iv:fromB64(source.iv),additionalData:encoder.encode(FULL_AAD)
+        },outerKey,fromB64(source.ciphertext));
+        const bytes = new Uint8Array(clear);
+        try { inner = validateLegacy(JSON.parse(decoder.decode(bytes))); }
+        finally { bytes.fill(0); }
+    } else {
+        inner = validateLegacy(source);
+    }
+    const key = await derive(password, inner);
+    // AES-GCM autentica la clave y los datos. No hay contraseña hardcodeada.
+    await decryptRow(inner.rows[0], key);
+    return { vault:inner, key };
+}
+function serverKey(row) {
+    // Una IP/hostname identifica el servidor. Puertos y bases se conservan
+    // como conexiones dentro del grupo, aunque existan varias instancias.
+    const host = row.host.trim().toLocaleLowerCase();
+    return host ? 'host:' + host : 'label:' + row.label.trim().toLocaleLowerCase();
+}
+function groupedRows(rows) {
+    const groups = new Map();
+    rows.forEach((row,index) => {
+        const key = serverKey(row);
+        if (!groups.has(key)) {
+            groups.set(key,{ key, host:row.host.trim() || row.label.trim() || 'Servidor sin identificar', entries:[], labels:new Set(), engines:new Set() });
+        }
+        const group = groups.get(key);
+        group.entries.push({row,index});
+        if (row.label.trim()) group.labels.add(row.label.trim());
+        if (row.engine.trim()) group.engines.add(row.engine.trim());
+    });
+    return [...groups.values()].sort((a,b) => serverOrder.compare(a.host,b.host));
+}
+function render() {
+    groupRoot.replaceChildren();
+    $('count').textContent = '';
+    // No se crea ningún encabezado, IP, tabla o fila hasta validar la clave.
+    if (!activeVault || !sessionKey) {
+        syncControls();
+        return;
+    }
+    const allGroups = groupedRows(activeVault.rows);
+    const q = filter.value.toLocaleLowerCase().trim();
+    let n = 0, serverCount = 0;
+    for (const group of allGroups) {
+        const entries = group.entries.filter(({row:r}) =>
+            [r.label,r.host,String(r.port),r.db,r.user,r.engine,r.status]
+                .join(' ').toLocaleLowerCase().includes(q)
+        );
+        if (!entries.length) continue;
+        n += entries.length;
+        const groupId = 'servidor-tabla-' + serverCount++;
+        const expanded = !collapsedServers.has(group.key);
+        const section = document.createElement('section');
+        section.className = 'server-group';
+
+        const header = document.createElement('button');
+        header.type = 'button';
+        header.className = 'server-heading';
+        header.setAttribute('aria-expanded', String(expanded));
+        header.setAttribute('aria-controls', groupId);
+        const copy = document.createElement('span');
+        copy.className = 'server-heading-copy';
+        const name = document.createElement('span');
+        name.className = 'server-name';
+        const labels = [...group.labels];
+        name.textContent = labels.length === 1 && labels[0].toLocaleLowerCase() !== group.host.toLocaleLowerCase()
+            ? labels[0] + ' · ' + group.host : group.host;
+        const meta = document.createElement('span');
+        meta.className = 'server-meta';
+        meta.textContent = [...group.engines].sort(serverOrder.compare).join(' · ') || 'Conexiones de bases de datos';
+        copy.append(name,meta);
+        const right = document.createElement('span');
+        right.className = 'server-heading-right';
+        const badge = document.createElement('span');
+        badge.className = 'server-badge';
+        badge.textContent = q ? entries.length + ' de ' + group.entries.length :
+            group.entries.length + (group.entries.length === 1 ? ' conexión' : ' conexiones');
+        const chevron = document.createElement('span');
+        chevron.className = 'server-chevron';
+        chevron.setAttribute('aria-hidden','true');
+        chevron.textContent = expanded ? '▾' : '▸';
+        right.append(badge,chevron);
+        header.append(copy,right);
+        header.addEventListener('click', () => {
+            if (!activeVault || !sessionKey) return;
+            viewVersion++;
+            if (collapsedServers.has(group.key)) collapsedServers.delete(group.key);
+            else {
+                collapsedServers.add(group.key);
+                for (const entry of group.entries) visible.delete(entry.index);
+            }
+            startAutoLock();
+            render();
+            // El botón se vuelve a crear; conserva el foco tras expandir/contraer.
+            document.getElementById(groupId)?.previousElementSibling?.focus();
+        });
+        section.append(header);
+        const wrap = document.createElement('div');
+        wrap.className = 'tablewrap';
+        wrap.id = groupId;
+        wrap.hidden = !expanded;
+        section.append(wrap);
+        groupRoot.append(section);
+
+        // Al contraer no renderizamos filas ni claves de ese servidor.
+        if (!expanded) continue;
+        const table = document.createElement('table');
+        table.setAttribute('aria-label','Conexiones de ' + group.host);
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        for (const title of ['Servidor / etiqueta','Host','Puerto','Motor','Base de datos','Usuario','Estado informado','Contraseña cifrada']) {
+            const th = document.createElement('th');
+            th.scope = 'col';
+            th.textContent = title;
+            headerRow.append(th);
+        }
+        thead.append(headerRow);
+        const tbody = document.createElement('tbody');
+        table.append(thead,tbody);
+        wrap.append(table);
+        for (const {row:r,index:i} of entries) {
+            const tr = document.createElement('tr');
+            function td(value) {
+                const cell = document.createElement('td');
+                cell.textContent = String(value);
+                tr.append(cell);
+                return cell;
+            }
+            td(r.label); td(r.host); td(r.port); td(r.engine); td(r.db); td(r.user);
+            const stat = td('');
+            const tag = document.createElement('span');
+            tag.className = 'pill' + (r.status.startsWith('No conecta') ? ' warn' : '');
+            tag.textContent = r.status;
+            stat.append(tag);
+            const secret = td('');
+            secret.className = 'secret';
+            if (visible.has(i)) {
+                const value = document.createElement('div');
+                value.className = 'pw';
+                value.textContent = visible.get(i);
+                secret.append(value);
+            }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = visible.has(i) ? 'Ocultar' : 'Ver clave';
+            btn.addEventListener('click', async () => {
+                const version = sessionVersion, view = viewVersion, key = sessionKey;
+                if (!activeVault || !key) return;
+                if (visible.has(i)) {
+                    visible.delete(i);
+                    startAutoLock();
+                    render();
+                    return;
+                }
+                btn.disabled = true;
+                try {
+                    const value = await decryptRow(r,key);
+                    // No revelar luego de bloquear, cambiar archivo, filtro o plegar.
+                    if (sessionVersion !== version || sessionKey !== key || viewVersion !== view || collapsedServers.has(group.key)) return;
+                    visible.set(i,value);
+                    startAutoLock();
+                    render();
+                } catch {
+                    if (sessionVersion === version && viewVersion === view) lockAll('Error al descifrar. Sesión bloqueada.','bad');
+                }
+            });
+            secret.append(btn);
+            tbody.append(tr);
+        }
+    }
+    if (!serverCount) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No se encontraron conexiones con ese filtro.';
+        groupRoot.append(empty);
+    }
+    $('count').textContent = n + ' de ' + activeVault.rows.length + ' conexiones · ' +
+        serverCount + ' de ' + allGroups.length + ' servidores';
+    syncControls();
+}
+async function unlockInventory() {
+    if (!secure) {
+        setStatus('Para desbloquear usa HTTPS o localhost.','bad');
+        return;
+    }
+    if (loading || unlocking || activeVault) return;
+    if (!sourceVault) { setStatus('No hay inventario disponible. Carga un JSON compatible.','bad'); return; }
+    if (!master.value) { setStatus('Introduce la clave maestra.','bad'); return; }
+
+    const version = ++sessionVersion;
+    const source = sourceVault;
+    const password = master.value;
+    unlocking = true;
+    resetMaster();
+    setStatus('Verificando la clave maestra…');
+    syncControls();
+
+    try {
+        const result = await openInventory(password,source);
+        if (version !== sessionVersion || source !== sourceVault) return;
+        unlocking = false;
+        activeVault = result.vault;
+        sessionKey = result.key;
+        setStatus('Inventario desbloqueado. Pulsa «Ver clave» junto a cada conexión.','good');
+        startAutoLock();
+        render();
+    } catch {
+        if (version === sessionVersion) lockAll('Clave incorrecta o archivo no válido. No hay inventario disponible.','bad');
+    }
+}
+async function loadInventory(reader, auto = false) {
+    // La última selección tiene prioridad, aunque se solape con la carga automática.
+    const version = ++loadVersion;
+    loading = true;
+    sourceVault = null;
+    lockAll('Bloqueado. No hay inventario disponible.');
+    setDataStatus('Cargando archivo…');
+
+    try {
+        const data = validateSource(await reader());
+        if (version !== loadVersion) return;
+        sourceVault = data;
+        loading = false;
+        setDataStatus('Archivo cargado. Inventario protegido.','good');
+        setStatus(secure ? 'Introduce la clave maestra para mostrar el inventario.' :
+            'Archivo cargado. Usa HTTPS o localhost para descifrar.', secure ? 'muted' : 'bad');
+        render();
+    } catch {
+        if (version !== loadVersion) return;
+        sourceVault = null;
+        loading = false;
+        setDataStatus(auto ?
+            'No se pudo cargar inventario_conexiones.json. Selecciónalo manualmente.' :
+            'El archivo seleccionado no es un inventario cifrado compatible.','bad');
+        lockAll('No hay inventario disponible.');
+    }
+}
+function autoLoad() {
+    return loadInventory(async () => {
+        const response = await fetch(INVENTORY_URL, {cache:'no-store',credentials:'same-origin'});
+        if (!response.ok) throw new Error('No se encontró el archivo');
+        return await response.json();
+    },true);
+}
+
+$('loadJson').addEventListener('click', () => fileInput.click());
+$('reloadJson').addEventListener('click', autoLoad);
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    fileInput.value = '';
+    if (file) loadInventory(async () => JSON.parse(await file.text()));
+});
+$('unlock').addEventListener('click', unlockInventory);
+$('lock').addEventListener('click', () => lockAll());
+$('toggleMaster').addEventListener('click', () => {
+    const reveal = master.type === 'password';
+    master.type = reveal ? 'text' : 'password';
+    $('toggleMaster').textContent = reveal ? 'Ocultar clave' : 'Mostrar clave';
+    $('toggleMaster').setAttribute('aria-pressed', String(reveal));
+});
+master.addEventListener('keydown', e => { if (e.key === 'Enter') unlockInventory(); });
+filter.addEventListener('input', () => {
+    viewVersion++;
+    collapsedServers.clear();
+    visible.clear();
+    startAutoLock();
+    render();
+});
+$('expandAll').addEventListener('click', () => {
+    if (!activeVault || !sessionKey) return;
+    viewVersion++;
+    collapsedServers.clear();
+    startAutoLock();
+    render();
+});
+$('collapseAll').addEventListener('click', () => {
+    if (!activeVault || !sessionKey) return;
+    viewVersion++;
+    visible.clear();
+    for (const group of groupedRows(activeVault.rows)) collapsedServers.add(group.key);
+    startAutoLock();
+    render();
+});
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && (activeVault || unlocking)) lockAll();
+});
+window.addEventListener('pagehide', () => lockAll());
+
+syncControls();
+render();
+autoLoad();
+</script>
+</body>
+</html>
