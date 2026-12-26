@@ -1,22 +1,8 @@
-```html
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-mode="admin" data-root="manual-2027/">
 <head>
-<meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>PostgreSQL - Administración y Resolución de Problemas</title>
-
-<!-- Librería para desencriptar los archivos -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-
-<!-- Librería para convertir Markdown a HTML -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
-
 <style>
 /* =========================================================
    CONFIGURACIÓN GENERAL
@@ -641,15 +627,66 @@ code{
     font-size:26px;
   }
 }
+
+/* Interfaz de biblioteca 2027; la pantalla inicial original se mantiene intacta. */
+[hidden]{display:none!important}
+#app.unlocked{display:flex}
+#app:not(.unlocked){display:none}
+#app #sidebar{min-width:320px;width:355px}
+#app .sidebar-header{display:flex;justify-content:space-between;align-items:center;gap:7px}
+#app .sidebar-header h2{font-size:18px}
+#app .sidebar-profile{padding:12px 15px}
+#app .sidebar-profile img{width:72px;height:72px}
+#search-box{margin:12px 12px 7px}
+#search-box input{padding:12px!important;background:#111827}
+#search-box label{font-size:12px;color:#cbd5e1;display:block;margin-bottom:5px}
+#menu{padding:4px 10px 20px}
+#menu details{margin:6px 0 10px;border:1px solid #374151;border-radius:8px;background:#252526}
+#menu summary{cursor:pointer;padding:13px 10px;font-size:14px;color:#93c5fd;font-weight:700}
+#menu button{width:100%;background:transparent;border:0;border-left:3px solid transparent;color:#d4d4d4;padding:11px 10px;text-align:left;font-size:14px;cursor:pointer;line-height:1.45}
+#menu button:hover,#menu button:focus-visible{background:#334155;color:white}
+#menu button.active{background:#334155;border-left-color:#60a5fa;color:white;font-weight:700}
+#menu button .num{display:inline-block;color:#93c5fd;font-variant-numeric:tabular-nums;margin-right:5px}
+#menu button span{white-space:normal}
+#search-result{font-size:12px;color:#cbd5e1;margin:0 15px 8px;min-height:16px}
+#app #content{padding:25px 35px 70px;scroll-behavior:smooth}
+#appbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid #dbeafe;padding-bottom:14px;max-width:1050px;margin:auto auto 24px}
+#appbar h2{font-size:16px;color:#1f4f75;margin:0}
+#controls{display:flex;gap:6px;flex-wrap:wrap}
+.ui-button{background:#336791;color:white;border:1px solid #28557a;font-size:13px;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:bold}
+.ui-button.secondary{background:transparent;color:#1f4f75;border:1px solid #93c5fd}
+#app .sidebar-header .ui-button{background:#334155;color:#dbeafe;border-color:#475569}
+.ui-button:disabled{opacity:.45;cursor:not-allowed}
+#toc{margin:0 0 22px;padding:16px;background:#f8fafc;border:1px solid #dbeafe;border-radius:8px}
+#toc summary{cursor:pointer;font-weight:700;color:#1f4f75}
+#toc a{display:block;font-size:14px;margin:6px 0;text-decoration:none;color:#28557a}
+#toc .depth-3{padding-left:15px}
+#article{overflow-wrap:anywhere}
+#article img{display:block;margin:22px auto}
+#article img[src^="data:image/"]{max-width:100%;max-height:720px}
+#article pre{white-space:pre;overflow-x:auto}
+#article table{display:block;max-width:100%;overflow:auto}
+#chapter-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0;border-top:1px solid #dbeafe;padding-top:16px}
+#chapter-nav button{flex:0 1 auto}
+#bookmode .book-chapter{border-top:2px solid #bfdbfe;padding-top:24px;margin-top:40px}
+.chapter-kicker{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:10px}
+#app.dark #content{background:#111827;color:#dbeafe}
+#app.dark #content-container h1,#app.dark #content-container h2,#app.dark #content-container h3,#app.dark #appbar h2,#app.dark #toc summary{color:#93c5fd}
+#app.dark #content-container h4{color:#cbd5e1}
+#app.dark #content-container table td{border-color:#334155}
+#app.dark #content-container table tr:nth-child(even){background:#1f2937}
+#app.dark #content-container blockquote{background:#1f2937;color:#dbeafe}
+#app.dark #content-container a,#app.dark #toc a{color:#93c5fd}
+#app.dark #toc{background:#1f2937;border-color:#334155}
+#app.dark #content-container code:not(pre code){background:#334155;color:#fda4af}
+#app.dark .ui-button.secondary{color:#dbeafe}
+#app.dark #appbar,#app.dark #chapter-nav{border-color:#334155}
+#app.dark .chapter-kicker{color:#cbd5e1}
+#app.dark #content-container img{background:#f8fafc;padding:5px}
+@media(max-width:900px){#app #sidebar{width:min(355px,88vw);min-width:0;left:-100%}#app #sidebar.open{left:0}#app #content{padding:75px 18px 40px}#appbar{align-items:flex-start}#appbar h2{max-width:100%}#appbar #controls{justify-content:flex-start}#chapter-nav{flex-wrap:wrap}#app #sidebar-overlay.visible{display:block}}
+@media print{#app #sidebar,#appbar,#chapter-nav,#toc,#mobile-menu-button,.copy-button{display:none!important}#app,#app #content{display:block;height:auto;overflow:visible;padding:0;background:white;color:black}#app #content-container{max-width:none;padding:0}pre{white-space:pre-wrap}#login{display:none!important}}
 </style>
-</head>
-
-<body>
-
-<!-- =======================================================
-     PANTALLA DE ACCESO
-======================================================= -->
-
+</head><body>
 <section id="login">
   <div class="login-box">
 
@@ -706,624 +743,11 @@ code{
 
   </div>
 </section>
-
-<!-- =======================================================
-     APLICACIÓN PRINCIPAL
-======================================================= -->
-
-<div id="app">
-
-  <button
-    type="button"
-    id="mobile-menu-button"
-    aria-label="Abrir menú"
-    title="Abrir menú"
-  >
-    ☰
-  </button>
-
-  <div id="sidebar-overlay"></div>
-
-  <aside id="sidebar">
-
-    <div class="sidebar-header">
-      <h2>🐘 PostgreSQL Administration</h2>
-    </div>
-
-    <div class="sidebar-profile">
-      <img
-        src="https://avatars.githubusercontent.com/u/7384546?v=4"
-        alt="José Alejandro Jiménez Rosa"
-      >
-
-      <strong>José Alejandro Jiménez Rosa</strong><br>
-      Database Administrator<br>
-      SQL Server · PostgreSQL · MongoDB · Oracle
-
-      <div class="sidebar-profile-description">
-        Administración, backups, roles, mantenimiento,
-        particionado, replicación y alta disponibilidad.
-      </div>
-    </div>
-
-    <div class="folder">
-      📂 PostgreSQL-Administration-Guide
-    </div>
-
-    <div class="menu-container">
-      <ul id="menu"></ul>
-    </div>
-
-    <div class="sidebar-footer">
-      PostgreSQL Knowledge Base
-    </div>
-
-  </aside>
-
-  <main id="content">
-    <div id="content-container">
-
-      <div class="welcome-card">
-        <h1>Bienvenido</h1>
-
-        <p>
-          Seleccione una categoría del menú lateral para consultar
-          la documentación técnica de PostgreSQL.
-        </p>
-
-        <ul>
-          <li>Introducción y arquitectura de PostgreSQL.</li>
-          <li>Backups y recuperación de bases de datos.</li>
-          <li>Particionado de tablas.</li>
-          <li>Administración de roles y permisos.</li>
-          <li>Mantenimiento preventivo y programado.</li>
-          <li>DBLink y manejo de transacciones.</li>
-          <li>Replicación y alta disponibilidad.</li>
-          <li>Consultas SQL administrativas.</li>
-          <li>Instalación y administración del servidor.</li>
-        </ul>
-      </div>
-
-    </div>
-  </main>
-
-</div>
-
-<script>
-/* =========================================================
-   LISTA DE DOCUMENTOS CIFRADOS
-========================================================= */
-
-const files = [
-  {
-    title: "Introducción a PostgreSQL",
-    icon: "📘",
-    file: "Introducción.enc.txt"
-  },
-  {
-    title: "Backup y recuperación",
-    icon: "💾",
-    file: "Backup.enc.txt"
-  },
-  {
-    title: "Particionado de tablas",
-    icon: "🧩",
-    file: "ParticionadodeTablas.enc.txt"
-  },
-  {
-    title: "Gestión de roles y permisos",
-    icon: "👥",
-    file: "GestióndeRolesyPermisos.enc.txt"
-  },
-  {
-    title: "Plan maestro de mantenimiento para PostgreSQL",
-    icon: "🛠️",
-    file: "mantenimientosprogramados.enc.txt"
-  },
-  {
-    title: "DBLink, transacciones y backup",
-    icon: "🔗",
-    file: "DBLinkTransaccionesyBackup.enc.txt"
-  },
-  {
-    title: "Replicación PostgreSQL",
-    icon: "🔄",
-    file: "ReplicaciónPostgreSQL.enc.txt"
-  },
-  {
-    title: "Consultas SQL prácticas",
-    icon: "📑",
-    file: "SeleccionarRegistros.enc.txt"
-  },
-  {
-    title: "Instalación y administración del servidor",
-    icon: "🖥️",
-    file: "InstalaciónyAdministracióndelServidor.enc.txt"
-  },
-  {
-    title: "Recursos y guías externas",
-    icon: "📚",
-    file: "RecursosyGuíasExternas.enc.txt"
-  },
-  {
-    title: "TCPSV",
-    icon: "🌐",
-    file: "TCPSV.enc.txt"
-  },
-  {
-    title: "Equivalente a SQL Server Always On Availability Groups",
-    icon: "🛡️",
-    file: "Equivalente a SQL Server Always On Availability Groups (AG).enc.txt"
-  },
-  {
-    title: "Instalacion de Patroni - listener en postgrres",
-    icon: "🛡️",
-    file: "PostgreSQL_Patroni_Listener_Keepalived.enc.txt"
-  },
-  
-  {
-    title: "Manejo de Indices en Postgres",
-    icon: "🛡️",
-    file: "Indices_postgres.enc.txt"
-  },
-  {
-    title: "PostgreSQL Proceso Depuracion Tablas Transaccionales",
-    icon: "🛡️",
-    file: "PostgreSQL_Proceso_Depuracion_Tablas_Transaccionales.enc.txt"
-  },
-  {
-    title: "Auditoria Logins Fallidos PostgreSQL17",
-    icon: "🛡️",
-    file: "Auditoria_Logins_Fallidos_PostgreSQL17.enc.txt"
-  },
-  {
-    title: "BARMAN para desaster recovery",
-    icon: "🛡️",
-    file: "barman.enc.txt"
-  }
-
-
-
-];
-
-/* =========================================================
-   REFERENCIAS DEL DOM
-========================================================= */
-
-const login = document.getElementById("login");
-const app = document.getElementById("app");
-
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebar-overlay");
-const mobileMenuButton = document.getElementById("mobile-menu-button");
-
-const menu = document.getElementById("menu");
-const content = document.getElementById("content-container");
-const contentArea = document.getElementById("content");
-
-const passwordInput = document.getElementById("password-input");
-const submitButton = document.getElementById("submit-button");
-const togglePasswordButton = document.getElementById("toggle-password");
-const errorMessage = document.getElementById("error-message");
-
-let password = "";
-let activeFile = null;
-
-/* =========================================================
-   CONFIGURACIÓN DE SHOWDOWN
-========================================================= */
-
-const converter = new showdown.Converter({
-  tables:true,
-  strikethrough:true,
-  tasklists:true,
-  ghCodeBlocks:true,
-  simplifiedAutoLink:true,
-  openLinksInNewWindow:true,
-  emoji:true
-});
-
-/* =========================================================
-   EVENTOS DE ACCESO
-========================================================= */
-
-submitButton.addEventListener("click",loginUser);
-
-passwordInput.addEventListener("keydown",function(event){
-  if(event.key === "Enter"){
-    loginUser();
-  }
-});
-
-passwordInput.addEventListener("input",function(){
-  errorMessage.textContent = "";
-});
-
-togglePasswordButton.addEventListener("click",function(){
-  const passwordIsHidden = passwordInput.type === "password";
-
-  passwordInput.type = passwordIsHidden
-    ? "text"
-    : "password";
-
-  togglePasswordButton.textContent = passwordIsHidden
-    ? "🙈"
-    : "👁";
-});
-
-/* =========================================================
-   EVENTOS DEL MENÚ MÓVIL
-========================================================= */
-
-mobileMenuButton.addEventListener("click",toggleMobileMenu);
-sidebarOverlay.addEventListener("click",closeMobileMenu);
-
-function toggleMobileMenu(){
-  sidebar.classList.toggle("open");
-  sidebarOverlay.classList.toggle("visible");
-}
-
-function closeMobileMenu(){
-  sidebar.classList.remove("open");
-  sidebarOverlay.classList.remove("visible");
-}
-
-/* =========================================================
-   INICIO DE SESIÓN
-========================================================= */
-
-async function loginUser(){
-  password = passwordInput.value.trim();
-
-  if(!password){
-    errorMessage.textContent = "Debe ingresar una clave.";
-    passwordInput.focus();
-    return;
-  }
-
-  if(files.length === 0){
-    errorMessage.textContent = "No existen documentos configurados.";
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Validando clave...";
-  errorMessage.textContent = "";
-
-  try{
-    /*
-      Se intenta abrir el primer documento antes de mostrar
-      la aplicación para comprobar que la contraseña sea válida.
-    */
-
-    const firstMarkdown = await fetchAndDecrypt(
-      files[0].file,
-      password
-    );
-
-    login.style.display = "none";
-    app.style.display = "flex";
-
-    buildMenu();
-
-    renderMarkdown(
-      firstMarkdown,
-      files[0].title
-    );
-
-    setActiveMenuItem(0);
-    activeFile = files[0].file;
-  }
-  catch(error){
-    errorMessage.textContent = error.message;
-    passwordInput.select();
-  }
-  finally{
-    submitButton.disabled = false;
-    submitButton.textContent = "Ingresar a la documentación";
-  }
-}
-
-/* =========================================================
-   CREACIÓN DEL MENÚ
-========================================================= */
-
-function buildMenu(){
-  menu.innerHTML = "";
-
-  files.forEach((item,index)=>{
-    const li = document.createElement("li");
-
-    li.title = item.title;
-
-    li.innerHTML = `
-      <span class="file-icon">${item.icon}</span>
-      <span class="file-name">${escapeHtml(item.title)}</span>
-    `;
-
-    li.addEventListener("click",async function(){
-      if(activeFile === item.file){
-        closeMobileMenu();
-        return;
-      }
-
-      await loadFile(item,index);
-      closeMobileMenu();
-    });
-
-    menu.appendChild(li);
-  });
-}
-
-
-
-
-/* =========================================================
-   CARGA DEL DOCUMENTO
-========================================================= */
-
-async function loadFile(item,index){
-  content.innerHTML = `
-    <div class="loading-message">
-      <strong>Cargando:</strong>
-      ${escapeHtml(item.title)}
-    </div>
-  `;
-
-  try{
-    const markdown = await fetchAndDecrypt(
-      item.file,
-      password
-    );
-
-    renderMarkdown(markdown,item.title);
-    setActiveMenuItem(index);
-    activeFile = item.file;
-
-    contentArea.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-  }
-  catch(error){
-    content.innerHTML = `
-      <div class="error-box">
-        <h2>No se pudo cargar el documento</h2>
-
-        <p>
-          <strong>Documento:</strong>
-          ${escapeHtml(item.title)}
-        </p>
-
-        <p>
-          <strong>Archivo:</strong>
-          ${escapeHtml(item.file)}
-        </p>
-
-        <p>${escapeHtml(error.message)}</p>
-      </div>
-    `;
-  }
-}
-
-/* =========================================================
-   OBTENER Y DESENCRIPTAR ARCHIVOS
-========================================================= */
-
-async function fetchAndDecrypt(fileName,decryptionPassword){
-  let response;
-
-  try{
-    response = await fetch(fileName,{
-      cache:"no-store"
-    });
-  }
-  catch(error){
-    throw new Error(
-      "No fue posible comunicarse con el servidor."
-    );
-  }
-
-  if(!response.ok){
-    throw new Error(
-      `No se encontró el archivo ${fileName}.`
-    );
-  }
-
-  const encryptedText = (await response.text()).trim();
-
-  if(!encryptedText){
-    throw new Error(
-      `El archivo ${fileName} está vacío.`
-    );
-  }
-
-  let markdown;
-
-  try{
-    const bytes = CryptoJS.AES.decrypt(
-      encryptedText,
-      decryptionPassword
-    );
-
-    markdown = bytes.toString(
-      CryptoJS.enc.Utf8
-    );
-  }
-  catch(error){
-    throw new Error(
-      "No se pudo desencriptar el archivo."
-    );
-  }
-
-  if(!markdown || !markdown.trim()){
-    throw new Error(
-      "Clave incorrecta o archivo cifrado dañado."
-    );
-  }
-
-  return markdown;
-}
-
-/* =========================================================
-   MOSTRAR EL MARKDOWN
-========================================================= */
-
-function renderMarkdown(markdown,title){
-  const html = converter.makeHtml(markdown);
-
-  content.innerHTML = html;
-
-  /*
-    Si el documento no contiene un encabezado principal,
-    se agrega automáticamente el título del menú.
-  */
-
-  if(!content.querySelector("h1")){
-    const heading = document.createElement("h1");
-    heading.textContent = title;
-    content.prepend(heading);
-  }
-
-  addCopyButtons();
-  configureExternalLinks();
-}
-
-/* =========================================================
-   MARCAR LA OPCIÓN ACTIVA
-========================================================= */
-
-function setActiveMenuItem(index){
-  document
-    .querySelectorAll("#menu li")
-    .forEach((element,itemIndex)=>{
-      element.classList.toggle(
-        "active",
-        itemIndex === index
-      );
-    });
-}
-
-/* =========================================================
-   BOTONES PARA COPIAR CÓDIGO
-========================================================= */
-
-function addCopyButtons(){
-  document
-    .querySelectorAll("#content-container pre")
-    .forEach(pre=>{
-      if(pre.querySelector(".copy-button")){
-        return;
-      }
-
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.textContent = "Copiar";
-      button.className = "copy-button";
-
-      button.addEventListener("click",async function(){
-        const codeElement = pre.querySelector("code");
-
-        const textToCopy = codeElement
-          ? codeElement.innerText
-          : getPreTextWithoutButton(pre);
-
-        try{
-          await navigator.clipboard.writeText(textToCopy);
-          showCopiedState(button);
-        }
-        catch(error){
-          fallbackCopyText(textToCopy);
-          showCopiedState(button);
-        }
-      });
-
-      pre.appendChild(button);
-    });
-}
-
-function showCopiedState(button){
-  button.textContent = "Copiado";
-  button.classList.add("copied");
-
-  setTimeout(function(){
-    button.textContent = "Copiar";
-    button.classList.remove("copied");
-  },1500);
-}
-
-function getPreTextWithoutButton(pre){
-  const clone = pre.cloneNode(true);
-  const button = clone.querySelector(".copy-button");
-
-  if(button){
-    button.remove();
-  }
-
-  return clone.innerText;
-}
-
-function fallbackCopyText(text){
-  const textarea = document.createElement("textarea");
-
-  textarea.value = text;
-  textarea.style.position = "fixed";
-  textarea.style.opacity = "0";
-  textarea.style.pointerEvents = "none";
-
-  document.body.appendChild(textarea);
-
-  textarea.select();
-  document.execCommand("copy");
-
-  textarea.remove();
-}
-
-/* =========================================================
-   CONFIGURACIÓN DE ENLACES EXTERNOS
-========================================================= */
-
-function configureExternalLinks(){
-  document
-    .querySelectorAll("#content-container a")
-    .forEach(link=>{
-      const href = link.getAttribute("href");
-
-      if(
-        href &&
-        (
-          href.startsWith("http://") ||
-          href.startsWith("https://")
-        )
-      ){
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      }
-    });
-}
-
-/* =========================================================
-   SEGURIDAD BÁSICA PARA LOS TEXTOS DEL MENÚ
-========================================================= */
-
-function escapeHtml(value){
-  return String(value)
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-}
-</script>
-
-</body>
-</html>
-```
-
-
-<!-- 
-dame este mismo menu tal cual esta, quiero en el mismo que me agreges un boton luego de autenticar que me carge esta pagina
-<button><a href="../postgresSql/Libro_Tecnico/postgres_dba_book.html" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Database-postgres.svg" alt="PostgreSQL"></a></button>
-
-damelo de una forma elegante y que sea afin con el diseno, quiero que se vea que es una manual de postgres. -->
+<div id="app" aria-label="Biblioteca PostgreSQL" hidden>
+<button id="mobile-menu-button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button><div id="sidebar-overlay"></div>
+<aside id="sidebar"><div class="sidebar-header"><h2>PostgreSQL DBA 2027</h2><button class="ui-button" id="lock">Bloquear</button></div>
+<div class="sidebar-profile"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa"><strong>José Alejandro Jiménez Rosa</strong><div class="sidebar-profile-description">Biblioteca técnica personal · Operación, laboratorio e incidentes</div></div>
+<div id="search-box"><label for="chapter-search">Buscar en la biblioteca</label><input id="chapter-search" type="search" placeholder="Buscar capítulo o término…" autocomplete="off"></div><p id="search-result" aria-live="polite"></p><nav class="menu-container" aria-label="Capítulos"><div id="menu"></div></nav><div class="sidebar-footer">Manual operativo y libro técnico</div></aside>
+<main id="content"><header id="appbar"><div><h2 id="mode-title">Manual operativo</h2><span id="chapter-position" class="chapter-kicker"></span></div><div id="controls"><button id="mode-toggle" class="ui-button secondary">Modo libro</button><button id="theme-toggle" class="ui-button secondary">Tema oscuro</button><button id="index-button" class="ui-button secondary">Índice</button></div></header><div id="content-container"><details id="toc" open><summary>Contenido de la sección</summary><nav id="toc-links" aria-label="Índice de sección"></nav></details><div id="article"></div><nav id="chapter-nav"><button id="prev" class="ui-button">← Anterior</button><button id="next" class="ui-button">Siguiente →</button></nav></div></main></div>
+<script src="manual-2027/viewer.js" defer></script>
+</body></html>
