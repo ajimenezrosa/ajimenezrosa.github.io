@@ -14,9 +14,10 @@ async function decodeBundle(encrypted, password) {
  if(salt.length!==16||iv.length!==12||cipher.length<16) throw new Error('Archivo inválido.');
  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password), 'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:encrypted.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
- const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(expected),tagLength:128},key,cipher);
+ let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(expected),tagLength:128},key,cipher);
+ if(encrypted.compression==='gzip'){if(typeof DecompressionStream!=='function')throw new Error('Navegador incompatible');clear=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}else if(encrypted.compression && encrypted.compression!=='none')throw new Error('Compresión no válida');
  const parsed=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(clear));
- if(parsed.version!==expected||!Array.isArray(parsed.chapters)||parsed.chapters.length<2||parsed.chapters.length>100||parsed.chapters.some(c=>!c||typeof c.id!=='string'||typeof c.html!=='string'||typeof c.title!=='string'||typeof c.group!=='string'||typeof c.text!=='string')) throw new Error('Biblioteca inválida.');
+ if(parsed.version!==expected||!Array.isArray(parsed.chapters)||parsed.chapters.length<2||parsed.chapters.length>300||parsed.chapters.some(c=>!c||typeof c.id!=='string'||typeof c.html!=='string'||typeof c.title!=='string'||typeof c.group!=='string'||typeof c.text!=='string')) throw new Error('Biblioteca inválida.');
  if(new Set(parsed.chapters.map(c=>c.id)).size!==parsed.chapters.length) throw new Error('Capítulos duplicados.');
  return parsed;
 }
