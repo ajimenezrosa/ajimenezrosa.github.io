@@ -233,6 +233,279 @@
       #sidebar #menu-search { padding: 6px 8px; margin-top: 5px; }
       #sidebar { max-height: 56vh; }
     }
+  
+    /* MySQL DBA — azul oceánico y naranja inspirados en MySQL.
+       Dimensiones comunes de la biblioteca DBA 2027. */
+    :root {
+      --mysql-blue: #00758f;
+      --mysql-deep: #005d75;
+      --mysql-orange: #f29111;
+      --mysql-amber: #ffc46d;
+      --mysql-navy: #0b2434;
+      --mysql-panel: #15384b;
+      --mysql-edge: #365c70;
+      --mysql-light: #f8fbfc;
+      --mysql-ink: #243e50;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font: 17px/1.65 Arial, sans-serif;
+      background: var(--mysql-light);
+      color: var(--mysql-ink);
+    }
+    button, input { font: inherit; }
+    button {
+      background: var(--mysql-deep);
+      color: white;
+      transition: background .18s, border-color .18s;
+    }
+    button:hover { background: #004f65; }
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--mysql-orange);
+      outline-offset: 2px;
+    }
+
+    /* Acceso: la fotografía y los controles siguen el formato de los demás portales. */
+    #login {
+      padding: 30px 20px;
+      background: radial-gradient(ellipse at 50% 0%, #14566d 0%, #103647 40%, #0b2434 72%, #071a28 100%);
+      color: #e7f3fa;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 730px;
+      margin: 0;
+      padding: 40px;
+      background: #153448;
+      border: 1px solid #48758a;
+      border-radius: 16px;
+      box-shadow: 0 22px 55px #06141fb3, 0 0 0 1px #f2911114;
+    }
+    .login-box h1 {
+      margin: 0 0 8px;
+      color: #f6fbff;
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .login-box h2 {
+      margin: 0 0 22px;
+      color: var(--mysql-amber);
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 400;
+    }
+    #login .profile img {
+      display: block;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      margin: 12px auto 16px;
+      border: 4px solid var(--mysql-orange);
+      box-shadow: 0 8px 25px #06182499, 0 0 0 5px #f2911119;
+    }
+    #login .profile p {
+      margin: 0;
+      color: #cadee9;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    #login .profile strong { color: #f6fbff; font-size: 18px; }
+    .login-box > p:not(#error-message) {
+      max-width: 620px;
+      margin: 20px auto;
+      line-height: 1.7;
+      font-size: 15px;
+      color: #c5dce9;
+    }
+    #password-input {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      min-height: 49px;
+      margin: 28px auto 0;
+      padding: 14px 15px;
+      font-size: 15px;
+      color: #eef8ff;
+      background: #0b2434;
+      border: 1px solid #6a91a4;
+      border-radius: 9px;
+      color-scheme: dark;
+      outline: none;
+    }
+    #password-input::placeholder { color: #b2cbd8; }
+    #password-input:focus {
+      border-color: var(--mysql-orange);
+      box-shadow: 0 0 0 3px #f2911133;
+    }
+    /* El input ya es de bloque; no es necesario el salto de línea original. */
+    #password-input + br { display: none; }
+    #submit-button {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      margin: 14px auto 0;
+      min-height: 46px;
+      padding: 12px 24px;
+      font-size: 15px;
+      background: linear-gradient(110deg, #00758f, #005d75);
+      border: 1px solid #3997ac;
+      border-radius: 9px;
+    }
+    #submit-button:hover { background: #00556b; border-color: var(--mysql-orange); }
+    #submit-button:disabled { opacity: .7; cursor: not-allowed; }
+    #error-message {
+      min-height: 22px;
+      margin: 13px 0 0;
+      color: #ffb1a7;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Menú desplegable — azul MySQL y naranja para la selección. */
+    #sidebar {
+      width: 350px;
+      padding: 18px;
+      background: #0b2434;
+      color: #e2f1f8;
+      border-right: 1px solid var(--mysql-edge);
+    }
+    #sidebar h2 { color: var(--mysql-amber); font-size: 25px; line-height: 1.2; margin: 0 0 10px; }
+    #sidebar h3 { color: #c0ddea; font-size: 14px; line-height: 1.4; margin: 0 0 10px; }
+    #sidebar .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      padding: 11px 10px;
+      background: #15394b;
+      border: 1px solid #3c6174;
+      border-radius: 10px;
+    }
+    #sidebar .profile img {
+      width: 66px;
+      height: 66px;
+      flex: none;
+      margin: 0;
+      object-fit: cover;
+      border: 2px solid var(--mysql-orange);
+    }
+    #sidebar .profile p {
+      min-width: 0;
+      margin: 0;
+      font-size: 12px;
+      color: #b9d0df;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    #sidebar .profile strong { color: #f4fbff; font-size: 14px; }
+    #sidebar #logout-button { font-size: 13px; padding: 8px 12px; }
+    #sidebar li { background: #17384a; color: #d4e7f2; }
+    #sidebar li:hover { background: #264e65; }
+    #sidebar li.active {
+      background: #005d75;
+      color: white;
+      box-shadow: inset 3px 0 var(--mysql-orange);
+    }
+    .module-group details { border-color: #3a5e70; }
+    .module-group summary {
+      font-size: 15px;
+      color: #ffca83;
+      background: #173b50;
+    }
+    .module-group summary:hover { background: #254e64; }
+    .module-count { color: #c3d9e5; background: #0b2434; }
+    #sidebar .module-lessons li { font-size: 14px; }
+    #sidebar summary:focus-visible, #sidebar li[role="button"]:focus-visible { outline-color: var(--mysql-orange); }
+    #sidebar .module-tools button {
+      color: #e9f5fb;
+      background: #244b61;
+      font-size: 12px;
+    }
+    #sidebar .module-tools button:hover { background: #32627a; }
+    #sidebar .module-info { color: #afcbd9; }
+    #sidebar #index-button {
+      color: #ffcc89;
+      background: #173b50;
+      border-color: #3a5e70;
+    }
+    #sidebar #index-button.active { background: #005d75; color: white; box-shadow: inset 3px 0 var(--mysql-orange); }
+    #sidebar #menu-search {
+      background: #0f2c3e;
+      border-color: #4b7185;
+      color: #eff9ff;
+      outline-color: var(--mysql-orange);
+      font-size: 15px;
+    }
+    #sidebar #menu-search::placeholder { color: #aac7d6; }
+
+    /* Visor técnico de alto contraste y secciones de código. */
+    #content {
+      min-width: 0;
+      padding: 32px clamp(20px,3vw,48px);
+      background: var(--mysql-light);
+    }
+    #content-container {
+      max-width: 1550px;
+      line-height: 1.65;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+    #content-container h1 { font-size: clamp(27px,3.5vw,39px); line-height: 1.25; color: #005d75; }
+    #content-container h2 { font-size: 28px; line-height: 1.3; color: #005d75; padding-bottom: 7px; border-bottom: 1px solid #d0e1e8; }
+    #content-container h3 { font-size: 22px; color: #235e7e; }
+    #content-container a { color: #006780; }
+    #content-container table { font-size: 15px; }
+    #content-container th, #content-container td { border-color: #cfdee5; }
+    #content-container th { background: #e1f0f5; color: #164d63; }
+    #content-container img { border-radius: 8px; }
+    #content-container pre {
+      background: #0f293b;
+      color: #e3f1fa;
+      border: 1px solid #35596d;
+      padding: 46px 18px 18px;
+      overflow-wrap: normal;
+    }
+    #content-container code { font: 15px/1.6 Consolas, monospace; }
+    #content-container :not(pre) > code { color: #005d75; background: #e2f0f5; padding: 1px 4px; border-radius: 4px; }
+    .copy-button {
+      margin-top: 0;
+      background: #00758f;
+      color: white;
+      border: 1px solid #368da3;
+      font-size: 12px;
+    }
+    .copy-button:hover { background: #005d75; }
+    #content-container blockquote {
+      color: #69501c;
+      background: #fff5e4;
+      border-left: 4px solid #e3931b;
+      margin: 14px 0;
+      padding: 8px 14px;
+    }
+    #content-container .notice { background: #fff3df; border-left-color: var(--mysql-orange); color: #73470e; }
+    @media (max-width: 800px) {
+      #login { padding: 30px 20px; }
+      .login-box { margin: 0; padding: 28px 20px; }
+      .login-box h1 { font-size: 28px; }
+      .login-box h2 { font-size: 18px; }
+      #login .profile img { width: 145px; height: 145px; }
+      #sidebar { width: 100%; max-height: 56vh; padding: 12px; }
+      #sidebar h2 { font-size: 19px; }
+      #sidebar .profile { padding: 7px 10px; }
+      #sidebar .profile img { width: 48px; height: 48px; margin: 0; }
+      #sidebar .profile p { font-size: 11px; }
+      #sidebar .profile strong { font-size: 12px; }
+      #content { padding: 17px; }
+      #content-container { font-size: 16px; }
+    }
+    @media print {
+      #sidebar, .copy-button { display: none !important; }
+      #app, #content { display: block; height: auto; overflow: visible; }
+      #content, #content-container { background: white; color: black; padding: 0; max-width: none; }
+      #content-container pre { background: #f3f4f6; color: black; padding: 15px; white-space: pre-wrap; }
+    }
+
   </style>
 </head>
 
@@ -244,7 +517,7 @@
     <h2>by Alejandro Jiménez</h2>
 
     <div class="profile">
-      <img src="https://avatars.githubusercontent.com/u/7384546?v=4" width="200" alt="Jose Alejandro Jimenez Rosa">
+      <img src="https://avatars.githubusercontent.com/u/7384546?v=4" width="180" height="180" alt="Jose Alejandro Jimenez Rosa">
       <p>
         <strong>Jose Alejandro Jimenez Rosa</strong><br>
         Database Administrator<br>
@@ -273,7 +546,7 @@
     <!-- <h2>by Alejandro Jiménez</h2> -->
 
     <div class="profile">
-      <img src="https://avatars.githubusercontent.com/u/7384546?v=4" width="200" alt="Jose Alejandro Jimenez Rosa">
+      <img src="https://avatars.githubusercontent.com/u/7384546?v=4" width="66" height="66" alt="Jose Alejandro Jimenez Rosa">
       <p>
         <strong>Jose Alejandro Jimenez Rosa</strong><br>
                  Database Administrator<br>
