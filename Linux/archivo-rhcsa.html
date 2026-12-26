@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Archivo histórico RHCSA · Linux</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
+
+<style>
+:root{
+  --redhat-red:#ee0000;
+  --redhat-dark:#151515;
+  --sidebar-bg:#1f1f1f;
+  --sidebar-secondary:#292929;
+  --sidebar-hover:#333333;
+  --sidebar-active:#3b3b3b;
+  --border-color:#404040;
+  --text-light:#d4d4d4;
+  --text-muted:#a3a3a3;
+  --content-bg:#ffffff;
+  --content-text:#1f2937;
+  --success:#16a34a;
+  --danger:#dc2626;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  height:100%;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+  background:var(--redhat-dark);
+  color:var(--text-light);
+}
+
+/* =========================================================
+   PANTALLA DE ACCESO
+========================================================= */
+
+#login{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  background:
+    linear-gradient(rgba(15,15,15,.88),rgba(15,15,15,.95)),
+    radial-gradient(circle at top,#4b0000 0%,#151515 55%);
+}
+
+.login-box{
+  width:100%;
+  max-width:720px;
+  padding:40px;
+  border-radius:18px;
+  background:#202020;
+  border-top:5px solid var(--redhat-red);
+  box-shadow:0 15px 45px rgba(0,0,0,.55);
+}
+
+.redhat-logo{
+  width:95px;
+  height:95px;
+  margin:0 auto 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  background:var(--redhat-red);
+  color:white;
+  font-size:45px;
+  box-shadow:0 8px 25px rgba(238,0,0,.3);
+}
+
+.login-box h1{
+  margin:0 0 8px;
+  color:#ffffff;
+  font-size:32px;
+}
+
+.login-box h2{
+  margin:0 0 25px;
+  color:#fca5a5;
+  font-size:19px;
+  font-weight:500;
+}
+
+.profile{
+  margin:25px 0;
+}
+
+.profile img{
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid var(--redhat-red);
+}
+
+.profile p{
+  line-height:1.6;
+  color:#d1d5db;
+}
+
+.course-description{
+  max-width:570px;
+  margin:20px auto;
+  color:#cbd5e1;
+  line-height:1.7;
+}
+
+.password-container{
+  max-width:480px;
+  margin:25px auto 0;
+}
+
+.password-wrapper{
+  position:relative;
+}
+
+input[type="password"],
+input[type="text"]{
+  width:100%;
+  padding:14px 52px 14px 15px;
+  border-radius:9px;
+  border:1px solid #555;
+  outline:none;
+  background:#111111;
+  color:#ffffff;
+  font-size:15px;
+}
+
+input:focus{
+  border-color:var(--redhat-red);
+  box-shadow:0 0 0 3px rgba(238,0,0,.17);
+}
+
+.toggle-password{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  border:none;
+  background:transparent;
+  color:#d1d5db;
+  cursor:pointer;
+  font-size:18px;
+  padding:5px;
+}
+
+#submit-button{
+  width:100%;
+  margin-top:14px;
+  padding:14px 25px;
+  border:none;
+  border-radius:9px;
+  background:var(--redhat-red);
+  color:#ffffff;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#submit-button:hover{
+  background:#cc0000;
+  transform:translateY(-1px);
+}
+
+#error-message{
+  min-height:22px;
+  margin-top:12px;
+  color:#f87171;
+  font-weight:bold;
+}
+
+/* =========================================================
+   APLICACIÓN
+========================================================= */
+
+#app{
+  display:none;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+#sidebar{
+  width:390px;
+  min-width:390px;
+  display:flex;
+  flex-direction:column;
+  background:var(--sidebar-bg);
+  border-right:1px solid var(--border-color);
+  transition:.25s;
+}
+
+.sidebar-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 17px;
+  background:#181818;
+  border-bottom:3px solid var(--redhat-red);
+}
+
+.sidebar-header h2{
+  margin:0;
+  color:#ffffff;
+  font-size:17px;
+}
+
+.sidebar-header button{
+  margin:0;
+  padding:6px 9px;
+  border:none;
+  border-radius:5px;
+  background:#333333;
+  color:white;
+  cursor:pointer;
+}
+
+.sidebar-profile{
+  padding:18px;
+  text-align:center;
+  border-bottom:1px solid var(--border-color);
+  background:#202020;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.sidebar-profile img{
+  width:82px;
+  height:82px;
+  object-fit:cover;
+  display:block;
+  margin:0 auto 10px;
+  border-radius:50%;
+  border:3px solid var(--redhat-red);
+}
+
+.sidebar-profile strong{
+  color:#ffffff;
+}
+
+.repository-name{
+  padding:11px 16px;
+  background:#171717;
+  color:#fca5a5;
+  font-weight:bold;
+  font-size:14px;
+  border-bottom:1px solid var(--border-color);
+}
+
+.search-container{
+  padding:12px;
+  border-bottom:1px solid var(--border-color);
+  background:#202020;
+}
+
+#search-input{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #444;
+  border-radius:7px;
+  background:#131313;
+  color:#ffffff;
+  outline:none;
+}
+
+#search-input:focus{
+  border-color:var(--redhat-red);
+}
+
+.modules-container{
+  flex:1;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#555 #222;
+}
+
+/* =========================================================
+   MÓDULOS
+========================================================= */
+
+.module{
+  border-bottom:1px solid var(--border-color);
+}
+
+.module-header{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:12px 15px;
+  border:none;
+  border-left:4px solid transparent;
+  background:var(--sidebar-secondary);
+  color:#ffffff;
+  text-align:left;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.module-header:hover{
+  background:#323232;
+  border-left-color:var(--redhat-red);
+}
+
+.module-header.open{
+  background:#303030;
+  border-left-color:var(--redhat-red);
+}
+
+.module-arrow{
+  width:15px;
+  color:#fca5a5;
+  transition:transform .2s;
+}
+
+.module-header.open .module-arrow{
+  transform:rotate(90deg);
+}
+
+.module-icon{
+  color:var(--redhat-red);
+}
+
+.module-title{
+  flex:1;
+}
+
+.module-count{
+  min-width:28px;
+  padding:2px 7px;
+  text-align:center;
+  border-radius:12px;
+  background:#171717;
+  color:#d1d5db;
+  font-size:11px;
+}
+
+.module-pages{
+  display:none;
+  list-style:none;
+  margin:0;
+  padding:0;
+  background:#1b1b1b;
+}
+
+.module-pages.open{
+  display:block;
+}
+
+.module-pages li{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:9px 12px 9px 31px;
+  border-left:4px solid transparent;
+  color:#d4d4d4;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.4;
+  transition:.15s;
+}
+
+.module-pages li:hover{
+  background:var(--sidebar-hover);
+}
+
+.module-pages li.active{
+  background:var(--sidebar-active);
+  border-left-color:var(--redhat-red);
+  color:#ffffff;
+}
+
+.file-icon{
+  width:18px;
+  flex-shrink:0;
+  color:#fca5a5;
+}
+
+.file-name{
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* =========================================================
+   CONTENIDO
+========================================================= */
+
+#content{
+  flex:1;
+  overflow-y:auto;
+  background:var(--content-bg);
+  color:var(--content-text);
+  padding:36px;
+}
+
+#content-container{
+  max-width:1050px;
+  margin:auto;
+  line-height:1.75;
+}
+
+#content-container h1{
+  padding-bottom:12px;
+  border-bottom:3px solid var(--redhat-red);
+  color:#111827;
+}
+
+#content-container h2{
+  margin-top:35px;
+  padding-left:12px;
+  border-left:5px solid var(--redhat-red);
+  color:#1f2937;
+}
+
+#content-container h3{
+  color:#374151;
+}
+
+#content-container a{
+  color:#c40000;
+}
+
+#content-container blockquote{
+  margin:20px 0;
+  padding:12px 18px;
+  border-left:5px solid var(--redhat-red);
+  background:#fff1f2;
+  color:#4b5563;
+}
+
+#content-container table{
+  width:100%;
+  margin:22px 0;
+  border-collapse:collapse;
+}
+
+#content-container th,
+#content-container td{
+  padding:10px 12px;
+  border:1px solid #d1d5db;
+  text-align:left;
+}
+
+#content-container th{
+  background:#fee2e2;
+}
+
+#content-container img{
+  max-width:100%;
+  border-radius:8px;
+}
+
+pre{
+  position:relative;
+  margin:22px 0;
+  padding:19px;
+  overflow-x:auto;
+  border-left:5px solid var(--redhat-red);
+  border-radius:8px;
+  background:#111827;
+  color:#e5e7eb;
+}
+
+code{
+  font-family:Consolas,"Courier New",monospace;
+}
+
+p code,
+li code,
+td code{
+  padding:2px 5px;
+  border-radius:4px;
+  background:#f3f4f6;
+  color:#be123c;
+}
+
+pre code{
+  padding:0;
+  background:transparent;
+  color:inherit;
+}
+
+.copy-button{
+  position:absolute;
+  top:8px;
+  right:8px;
+  margin:0;
+  padding:6px 10px;
+  border:none;
+  border-radius:5px;
+  background:var(--redhat-red);
+  color:#ffffff;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.copy-button:hover{
+  background:#cc0000;
+}
+
+.welcome-card{
+  padding:30px;
+  border:1px solid #e5e7eb;
+  border-top:5px solid var(--redhat-red);
+  border-radius:12px;
+  background:#ffffff;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.welcome-card h1{
+  margin-top:0;
+}
+
+.welcome-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+  margin-top:25px;
+}
+
+.welcome-item{
+  padding:20px;
+  border-radius:10px;
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+}
+
+.welcome-item strong{
+  display:block;
+  margin-bottom:8px;
+  color:#b91c1c;
+}
+
+.loading{
+  padding:25px;
+  text-align:center;
+}
+
+.error-box{
+  padding:20px;
+  border-left:5px solid var(--danger);
+  border-radius:7px;
+  background:#fef2f2;
+  color:#991b1b;
+}
+
+/* =========================================================
+   BOTÓN MÓVIL
+========================================================= */
+
+#mobile-menu-button{
+  display:none;
+  position:fixed;
+  top:14px;
+  left:14px;
+  z-index:1001;
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:8px;
+  background:var(--redhat-red);
+  color:white;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+}
+
+.sidebar-overlay{
+  display:none;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+  #mobile-menu-button{
+    display:block;
+  }
+
+  #sidebar{
+    position:fixed;
+    top:0;
+    left:-400px;
+    z-index:1000;
+    height:100vh;
+    box-shadow:8px 0 30px rgba(0,0,0,.5);
+  }
+
+  #sidebar.mobile-open{
+    left:0;
+  }
+
+  .sidebar-overlay{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    background:rgba(0,0,0,.65);
+  }
+
+  .sidebar-overlay.visible{
+    display:block;
+  }
+
+  #content{
+    padding:75px 20px 30px;
+  }
+}
+
+@media(max-width:480px){
+  #sidebar{
+    width:92%;
+    min-width:92%;
+  }
+
+  .login-box{
+    padding:28px 20px;
+  }
+
+  .login-box h1{
+    font-size:26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =======================================================
+     PANTALLA DE LOGIN
+======================================================= -->
+
+<div id="login">
+
+  <div class="login-box">
+
+    <div class="redhat-logo">🎩</div>
+
+    <h1>Biblioteca histórica RHCSA</h1>
+    <h2>Documentación original · acceso cifrado</h2>
+
+    <div class="profile">
+      <img
+        src="https://avatars.githubusercontent.com/u/7384546?v=4"
+        alt="Alejandro Jiménez"
+      >
+
+      <p>
+        <strong>Jose Alejandro Jimenez Rosa</strong><br>
+        Database Administrator<br>
+        Linux · SQL Server · PostgreSQL · MongoDB · Oracle
+      </p>
+    </div>
+
+    <p class="course-description">Material anterior conservado para consulta; comprueba la vigencia de los comandos antes de ejecutarlos.<br><a href="index.html" style="color:#fca5a5">Volver al manual Linux DBA 2027</a><br>
+      Manual práctico para la preparación del examen RHCSA,
+      administración de Red Hat Enterprise Linux, usuarios,
+      permisos, almacenamiento, servicios, redes, seguridad,
+      contenedores y automatización.
+    </p>
+
+    <div class="password-container">
+
+      <div class="password-wrapper">
+
+        <input
+          type="password"
+          id="password-input"
+          placeholder="Ingrese la clave de desencriptación"
+          autocomplete="current-password"
+        >
+
+        <button
+          type="button"
+          class="toggle-password"
+          id="toggle-password"
+          title="Mostrar u ocultar contraseña"
+        >
+          👁
+        </button>
+
+      </div>
+
+      <button id="submit-button">
+        Ingresar al manual
+      </button>
+
+      <p id="error-message"></p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- =======================================================
+     APLICACIÓN
+======================================================= -->
+
+<div id="app">
+
+  <button id="mobile-menu-button" title="Abrir menú">
+    ☰
+  </button>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside id="sidebar">
+
+    <div class="sidebar-header">
+      <h2>🎩 Archivo RHCSA</h2><button id="archive-lock" type="button" title="Bloquear">Bloquear</button>
+
+      <button id="close-mobile-sidebar" title="Cerrar menú">
+        ✕
+      </button>
+    </div>
+
+    <div class="sidebar-profile">
+
+      <img
+        src="https://avatars.githubusercontent.com/u/7384546?v=4"
+        alt="Alejandro Jiménez"
+      >
+
+      <strong>Jose Alejandro Jimenez Rosa</strong><br>
+      Database Administrator<br>
+      Linux · SQL Server · PostgreSQL<br>
+      MongoDB · Oracle
+
+    </div>
+
+    <div class="repository-name">
+      📂 RHCSA-Red-Hat-Manual
+    </div>
+
+    <div class="search-container">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Buscar clase o tema..."
+      >
+    </div>
+
+    <div
+      id="modules-container"
+      class="modules-container"
+    ></div>
+
+  </aside>
+
+  <main id="content">
+
+    <div id="content-container">
+
+      <div class="welcome-card">
+
+        <h1>Bienvenido al manual RHCSA</h1>
+
+        <p>
+          Seleccione una clase dentro de los módulos del menú lateral.
+        </p>
+
+        <div class="welcome-grid">
+
+          <div class="welcome-item">
+            <strong>📁 Organización</strong>
+            Contenido organizado por módulos y objetivos del examen.
+          </div>
+
+          <div class="welcome-item">
+            <strong>🔐 Seguridad</strong>
+            Los archivos Markdown pueden mantenerse cifrados con AES.
+          </div>
+
+          <div class="welcome-item">
+            <strong>⌨️ Práctica</strong>
+            Incluye comandos, ejemplos y ejercicios para laboratorios.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+/*
+=============================================================
+CONFIGURACIÓN DE LOS MÓDULOS Y ARCHIVOS
+=============================================================
+
+Cada módulo tiene esta estructura:
+
+{
+  title: "Nombre del módulo",
+  icon: "📁",
+  open: true,
+  pages: [
+    {
+      title: "Nombre de la página",
+      file: "archivo.enc.txt"
+    }
+  ]
+}
+
+Puedes agregar todos los módulos y páginas que necesites.
+*/
+
+const modules = [
+  {
+    "title": "01 · Fundamentos y archivos",
+    "icon": "🎓",
+    "open": true,
+    "pages": [
+      {
+        "title": "Linux en la vida cotidiana",
+        "file": "01-linux-en-la-vida-cotidiana.enc.txt"
+      },
+      {
+        "title": "¿Qué es un Sistema Operativo?",
+        "file": "02-Que es un Sistema Operativo.enc.txt"
+      },
+      {
+        "title": "Linux vs Windows",
+        "file": "02.2-linux vs windows.enc.txt"
+      },
+      {
+        "title": "3. Acceso a la Consola y Terminal",
+        "file": "03-acceso-consola-terminal.enc.txt"
+      },
+      {
+        "title": "¿Qué es Linux?",
+        "file": "3-Que es linux.enc.txt"
+      },
+      {
+        "title": "4. Uso de la Ayuda y Documentación",
+        "file": "04-ayuda-documentacion.enc.txt"
+      },
+      {
+        "title": "5. Comprendiendo el concepto de Root en Linux",
+        "file": "05-navegacion-sistema-archivos.enc.txt"
+      },
+      {
+        "title": "6. Administración y Cambio de Contraseñas con `passwd`",
+        "file": "06-Changing Password.enc.txt"
+      },
+      {
+        "title": "7. Navegación por el Sistema de Archivos y Propiedades de Archivos",
+        "file": "07-Files System Structure-Navigation-Proporties.enc.txt"
+      },
+      {
+        "title": "8. Creación, Copia y Búsqueda de Archivos y Directorios",
+        "file": "08-Creación, Copia y Búsqueda de Archivos y Directorios.enc.txt"
+      },
+      {
+        "title": "9. Navegación por el Sistema de Archivos y Propiedades de Archivos",
+        "file": "09-Copiar, mover, renombrar y eliminar archivos de forma segura.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "02 · Usuarios, permisos y sudo",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "10. Administración de Usuarios",
+        "file": "10-administracion-usuarios.enc.txt"
+      },
+      {
+        "title": "11. Administración de Grupos",
+        "file": "11-administracion-grupos.enc.txt"
+      },
+      {
+        "title": "12. Permisos en Linux",
+        "file": "12-permisos-linux.enc.txt"
+      },
+      {
+        "title": "13. Permisos Especiales en Linux",
+        "file": "13-permisos-especiales.enc.txt"
+      },
+      {
+        "title": "14. ACL (Access Control Lists) en Linux",
+        "file": "14-acl-linux.enc.txt"
+      },
+      {
+        "title": "15. Configuración de Sudo",
+        "file": "15-configuracion-sudo.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "03 · Procesos, systemd y cron",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "16. Administración de Procesos en Linux",
+        "file": "16-administracion-procesos.enc.txt"
+      },
+      {
+        "title": "17. Prioridad de Procesos en Linux",
+        "file": "17-prioridad-procesos.enc.txt"
+      },
+      {
+        "title": "18. Systemd y Administración de Servicios",
+        "file": "18-systemd-servicios.enc.txt"
+      },
+      {
+        "title": "19. Journalctl y Administración de Logs en Linux",
+        "file": "19-journalctl-logs.enc.txt"
+      },
+      {
+        "title": "20. Programación de Tareas con Cron y At",
+        "file": "20-cron-at.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "04 · Storage, LVM, swap y RAID",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "21. Administración de Discos y Particiones en Linux",
+        "file": "21-discos-particiones.enc.txt"
+      },
+      {
+        "title": "22. Sistemas de Archivos en Linux",
+        "file": "22-sistemas-archivos.enc.txt"
+      },
+      {
+        "title": "23. Montaje de Sistemas de Archivos y Configuración de `/etc/fstab`",
+        "file": "23-montaje-fstab.enc.txt"
+      },
+      {
+        "title": "24. Administración de LVM (Logical Volume Manager)",
+        "file": "24-administracion-lvm.enc.txt"
+      },
+      {
+        "title": "25. Ampliación de Volúmenes, Particiones y Sistemas de Archivos en Linux",
+        "file": "25-ampliar-volumenes.enc.txt"
+      },
+      {
+        "title": "26. Administración de Memoria Swap en Linux",
+        "file": "26-administracion-swap.enc.txt"
+      },
+      {
+        "title": "27.1 Fundamentos de RAID y conceptos de almacenamiento",
+        "file": "27-1-fundamentos-raid.enc.txt"
+      },
+      {
+        "title": "27.2 Creación de RAID con `mdadm`",
+        "file": "27-2-creacion-raid-mdadm.enc.txt"
+      },
+      {
+        "title": "27.3 Administración y monitoreo de arreglos RAID",
+        "file": "27-3-administracion-monitoreo-raid.enc.txt"
+      },
+      {
+        "title": "27.4 Recuperación, reemplazo de discos y reconstrucción",
+        "file": "27-4-recuperacion-reemplazo-raid.enc.txt"
+      },
+      {
+        "title": "27.5 RAID avanzado, troubleshooting y laboratorios RHCSA",
+        "file": "27-5-raid-avanzado-troubleshooting-labs.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "05 · Red y conectividad",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "28 · Conceptos de redes (copia histórica adicional)",
+        "file": "28-conceptos-redes-Parte1.enc.txt"
+      },
+      {
+        "title": "Capítulo 28 - Conceptos Fundamentales de Redes",
+        "file": "28-conceptos-redes.enc.txt"
+      },
+      {
+        "title": "29. Interfaces de Red y NetworkManager (RHCSA)",
+        "file": "29-interfaces-networkmanager.enc.txt"
+      },
+      {
+        "title": "30. Configuración con nmcli",
+        "file": "30-configuracion-nmcli.enc.txt"
+      },
+      {
+        "title": "31. Hostname y Configuración DNS",
+        "file": "31-hostname-dns.enc.txt"
+      },
+      {
+        "title": "32. IPv4, IPv6 y Subnetting",
+        "file": "32-ipv4-ipv6-subnetting.enc.txt"
+      },
+      {
+        "title": "33. Rutas Estáticas (Static Routes)",
+        "file": "33-rutas-estaticas.enc.txt"
+      },
+      {
+        "title": "34. Diagnóstico y Solución de Problemas de Red",
+        "file": "34-diagnostico-red.enc.txt"
+      },
+      {
+        "title": "35. Puertos, Sockets y Servicios de Red",
+        "file": "35-puertos-sockets-servicios.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "06 · Seguridad, SELinux, firewall y SSH",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "36. Fundamentos de Seguridad en Linux",
+        "file": "36-fundamentos-seguridad.enc.txt"
+      },
+      {
+        "title": "37. Firewalld: Conceptos y Zonas",
+        "file": "37-firewalld-zonas.enc.txt"
+      },
+      {
+        "title": "38. Administración de Firewalld con firewall-cmd",
+        "file": "38-firewalld-comandos.enc.txt"
+      },
+      {
+        "title": "39. Apertura de Puertos y Servicios con Firewalld",
+        "file": "39-firewalld-puertos-servicios.enc.txt"
+      },
+      {
+        "title": "40. Introducción a SELinux",
+        "file": "40-introduccion-selinux.enc.txt"
+      },
+      {
+        "title": "41. Modos de Operación de SELinux",
+        "file": "41-modos-selinux.enc.txt"
+      },
+      {
+        "title": "42. Contextos de Seguridad (Security Contexts) en SELinux",
+        "file": "42-contextos-selinux.enc.txt"
+      },
+      {
+        "title": "43. Gestión de Contextos con restorecon, chcon y semanage",
+        "file": "43-restorecon-semanage.enc.txt"
+      },
+      {
+        "title": "44. Booleanos de SELinux",
+        "file": "44-booleanos-selinux.enc.txt"
+      },
+      {
+        "title": "45. Diagnóstico y Solución de Problemas con SELinux",
+        "file": "45-diagnostico-selinux.enc.txt"
+      },
+      {
+        "title": "46. Configuración Básica de OpenSSH",
+        "file": "46-configuracion-openssh.enc.txt"
+      },
+      {
+        "title": "47. Hardening de SSH (Asegurando el Acceso Remoto)",
+        "file": "47-hardening-ssh.enc.txt"
+      },
+      {
+        "title": "48. Autenticación mediante Llaves SSH (SSH Keys)",
+        "file": "48-claves-ssh.enc.txt"
+      },
+      {
+        "title": "49. Auditoría y Logs en Red Hat Enterprise Linux",
+        "file": "49-auditoria-logs.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "07 · RPM, DNF y repositorios",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "51. Introducción a la Administración del Software en Red Hat Enterprise Linux",
+        "file": "51-introduccion-administracion-software.enc.txt"
+      },
+      {
+        "title": "52. Administración de Paquetes RPM",
+        "file": "52-administracion-rpm.enc.txt"
+      },
+      {
+        "title": "53. Administración de Software con DNF",
+        "file": "53-administracion-dnf.enc.txt"
+      },
+      {
+        "title": "54. Configuración de Repositorios en Red Hat Enterprise Linux",
+        "file": "54-configuracion-repositorios.enc.txt"
+      },
+      {
+        "title": "55. AppStream y Módulos de Aplicaciones",
+        "file": "55-appstream-modulos-aplicaciones.enc.txt"
+      },
+      {
+        "title": "56. Historial y Administración Avanzada de DNF",
+        "file": "56-historial-administracion-avanzada-dnf.enc.txt"
+      },
+      {
+        "title": "57. Firmas GPG y Seguridad de Paquetes",
+        "file": "57-firmas-gpg-seguridad-paquetes.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "08 · Arranque y recuperación",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "59. Proceso de Arranque de Linux",
+        "file": "59-proceso-arranque-linux.enc.txt"
+      },
+      {
+        "title": "60. GRUB2 y el Cargador de Arranque",
+        "file": "60-grub2-cargador-arranque.enc.txt"
+      },
+      {
+        "title": "61. Targets y Modos de systemd",
+        "file": "61-targets-modos-systemd.enc.txt"
+      },
+      {
+        "title": "62. Parámetros del Kernel durante el Arranque",
+        "file": "62-parametros-kernel-arranque.enc.txt"
+      },
+      {
+        "title": "63. Recuperación de la Contraseña de root",
+        "file": "63-recuperacion-password-root.enc.txt"
+      },
+      {
+        "title": "64. Modos Rescue y Emergency — Fase 1",
+        "file": "64-modos-rescue-emergency.enc.txt"
+      },
+      {
+        "title": "64. Modos Rescue y Emergency — Fase 2",
+        "file": "64. Modos Rescue y Emergency2.enc.txt"
+      },
+      {
+        "title": "64. Modos Rescue y Emergency — Fase 3A",
+        "file": "64. Modos Rescue y Emergency3A.enc.txt"
+      },
+      {
+        "title": "64. Modos Rescue y Emergency — Fase 3B",
+        "file": "64. Modos Rescue y Emergency3B.enc.txt"
+      },
+      {
+        "title": "65. Initramfs y Dracut",
+        "file": "65-initramfs-dracut.enc.txt"
+      },
+      {
+        "title": "66. Diagnóstico de problemas de arranque",
+        "file": "66-diagnostico-problemas-arranque.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "09 · Podman",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "68. Introducción a los Contenedores y Podman",
+        "file": "68-introduccion-contenedores-podman.enc.txt"
+      },
+      {
+        "title": "69. Instalación y Configuración de Podman (Fase 1)",
+        "file": "69-instalacion-configuracion-podman1.enc.txt"
+      },
+      {
+        "title": "69. Instalación y Configuración de Podman (Fase 2)",
+        "file": "69-instalacion-configuracion-podman2.enc.txt"
+      },
+      {
+        "title": "69. Instalación y Configuración de Podman (Fase 3)",
+        "file": "69-instalacion-configuracion-podman3.enc.txt"
+      },
+      {
+        "title": "69. Instalación y Configuración de Podman (Fase 4)",
+        "file": "69-instalacion-configuracion-podman4.enc.txt"
+      },
+      {
+        "title": "70. Gestión de Imágenes de Contenedores (Fase 1)",
+        "file": "70-gestion-imagenes-contenedores.enc.txt"
+      },
+      {
+        "title": "71. Crear y Administrar Contenedores (Fase 1)",
+        "file": "71-crear-administrar-contenedores.enc.txt"
+      },
+      {
+        "title": "72. Redes en Podman (Fase 1)",
+        "file": "72-redes-podman.enc.txt"
+      },
+      {
+        "title": "73. Almacenamiento y Volúmenes en Podman (Fase 1)",
+        "file": "73-almacenamiento-volumenes-podman.enc.txt"
+      },
+      {
+        "title": "74. Podman Rootless vs Rootful (Fase 1)",
+        "file": "74-podman-rootless-rootful.enc.txt"
+      },
+      {
+        "title": "75. Systemd y Contenedores con Podman (Fase 1)",
+        "file": "75-systemd-contenedores-podman.enc.txt"
+      },
+      {
+        "title": "76. Troubleshooting de Contenedores con Podman (Fase 1)",
+        "file": "76-troubleshooting-contenedores-podman.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "10 · Ansible",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "78. Introducción a Ansible (Fase 1)",
+        "file": "78-introduccion-ansible.enc.txt"
+      },
+      {
+        "title": "79. Instalación y Configuración de Ansible (Fase 1)",
+        "file": "79-instalacion-configuracion-ansible.enc.txt"
+      },
+      {
+        "title": "80. Inventarios en Ansible (Fase 1)",
+        "file": "80-inventarios-ansible.enc.txt"
+      },
+      {
+        "title": "81. Comandos Ad-Hoc en Ansible (Fase 1)",
+        "file": "81-comandos-ad-hoc.enc.txt"
+      },
+      {
+        "title": "82. Playbooks en Ansible (Fase 1)",
+        "file": "82. Playbooks en Ansible.enc.txt"
+      },
+      {
+        "title": "83. Variables y Facts en Ansible (Fase 1)",
+        "file": "83-variables-facts.enc.txt"
+      },
+      {
+        "title": "84. Roles en Ansible (Fase 1)",
+        "file": "84-roles-ansible.enc.txt"
+      },
+      {
+        "title": "85. Templates y Jinja2 en Ansible (Fase 1)",
+        "file": "85-templates-jinja2.enc.txt"
+      },
+      {
+        "title": "86. Ansible Vault (Fase 1)",
+        "file": "86-ansible-vault.enc.txt"
+      },
+      {
+        "title": "87. Galaxy y Colecciones (Ansible Galaxy & Collections) (Fase 1)",
+        "file": "87.-Galaxy-y-Colecciones-Ansible Galaxy-Collections.enc.txt"
+      },
+      {
+        "title": "88. Troubleshooting y Depuración de Playbooks (Fase 1)",
+        "file": "88-troubleshooting-ansible.enc.txt"
+      }
+    ]
+  },
+  {
+    "title": "Prácticas y simulaciones",
+    "icon": "📁",
+    "open": false,
+    "pages": [
+      {
+        "title": "50. Laboratorio Integrador de Seguridad",
+        "file": "50-laboratorio-seguridad.enc.txt"
+      },
+      {
+        "title": "53. Laboratorio de Administración de Usuarios y Grupos en Linux — Fase 1",
+        "file": "53-laboratorio-usuarios.enc.txt"
+      },
+      {
+        "title": "54. Laboratorio de Administración de LVM (Logical Volume Manager) — Fase 1",
+        "file": "54-laboratorio-lvm.enc.txt"
+      },
+      {
+        "title": "55. Laboratorio de Administración de Redes en Linux — Fase 1",
+        "file": "55-laboratorio-redes.enc.txt"
+      },
+      {
+        "title": "56. Laboratorio de Seguridad en Linux",
+        "file": "56-laboratorio-seguridad.enc.txt"
+      },
+      {
+        "title": "57. Simulación Oficial del Examen RHCSA (EX200)",
+        "file": "57-simulacion-examen-rhcsa.enc.txt"
+      },
+      {
+        "title": "58. Laboratorio Práctico: Administración del Software",
+        "file": "58-laboratorio-administracion-software.enc.txt"
+      },
+      {
+        "title": "67. Laboratorio de Arranque y Recuperación",
+        "file": "67-laboratorio-arranque-recuperacion.enc.txt"
+      },
+      {
+        "title": "77. Laboratorio Integral de Podman para RHCSA (Fase 1)",
+        "file": "77-laboratorio-podman.enc.txt"
+      },
+      {
+        "title": "89. Laboratorio Final de Automatización con Ansible (Fase 1)",
+        "file": "89-laboratorio-ansible.enc.txt"
+      }
+    ]
+  }
+];
+
+/* =========================================================
+   REFERENCIAS DEL DOM
+========================================================= */
+
+const login = document.getElementById("login");
+const app = document.getElementById("app");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebar-overlay");
+
+const modulesContainer = document.getElementById("modules-container");
+const content = document.getElementById("content-container");
+
+const passwordInput = document.getElementById("password-input");
+const submitButton = document.getElementById("submit-button");
+const togglePasswordButton = document.getElementById("toggle-password");
+const errorMessage = document.getElementById("error-message");
+
+const searchInput = document.getElementById("search-input");
+const mobileMenuButton = document.getElementById("mobile-menu-button");
+const closeMobileSidebar = document.getElementById("close-mobile-sidebar");
+
+let password = "";
+let currentFile = null;
+
+const converter = new showdown.Converter({
+  tables:true,
+  strikethrough:true,
+  tasklists:true,
+  simplifiedAutoLink:true,
+  openLinksInNewWindow:true
+});
+
+/* =========================================================
+   EVENTOS
+========================================================= */
+
+submitButton.addEventListener("click",loginUser);
+
+passwordInput.addEventListener("keydown",function(event){
+  if(event.key === "Enter"){
+    loginUser();
+  }
+});
+
+togglePasswordButton.addEventListener("click",function(){
+
+  const currentType = passwordInput.getAttribute("type");
+
+  if(currentType === "password"){
+    passwordInput.setAttribute("type","text");
+    togglePasswordButton.textContent = "🙈";
+  }else{
+    passwordInput.setAttribute("type","password");
+    togglePasswordButton.textContent = "👁";
+  }
+
+});
+
+searchInput.addEventListener("input",function(){
+  buildModules(searchInput.value);
+});
+
+mobileMenuButton.addEventListener("click",openMobileMenu);
+closeMobileSidebar.addEventListener("click",closeMobileMenu);
+sidebarOverlay.addEventListener("click",closeMobileMenu);
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+async function loginUser(){
+  if(submitButton.disabled)return;
+  const candidate=passwordInput.value;
+  if(!candidate.trim()){errorMessage.textContent="Debe ingresar una clave.";return;}
+  submitButton.disabled=true;submitButton.textContent="Verificando…";errorMessage.textContent="";
+  try{
+    const firstPage=getFirstPage();
+    const response=await fetch(encodeURI(firstPage.file),{cache:"no-store"});
+    if(!response.ok)throw new Error("Archivo no disponible");
+    const encrypted=await response.text();
+    const markdown=CryptoJS.AES.decrypt(encrypted.trim(),candidate).toString(CryptoJS.enc.Utf8);
+    if(!markdown || !markdown.includes("Linux en la vida cotidiana"))throw new Error("Clave incorrecta");
+    password=candidate;passwordInput.value="";passwordInput.type="password";
+    login.style.display="none";app.style.display="flex";buildModules();
+    await loadPage(firstPage.file,firstPage.title);
+  }catch{
+    password="";errorMessage.textContent="Clave incorrecta o archivo no disponible.";passwordInput.focus();
+  }finally{submitButton.disabled=false;submitButton.textContent="Ingresar al manual";}
+}
+document.getElementById("archive-lock").addEventListener("click",()=>{password="";window.location.reload();});
+window.addEventListener("pagehide",()=>{password="";modulesContainer.replaceChildren();content.replaceChildren();app.style.display="none";login.style.display="flex";passwordInput.value="";});
+
+/* =========================================================
+   CONSTRUIR LOS MÓDULOS
+========================================================= */
+
+function buildModules(searchText = ""){
+
+  modulesContainer.innerHTML = "";
+
+  const normalizedSearch = normalizeText(searchText);
+
+  modules.forEach((module,moduleIndex)=>{
+
+    const filteredPages = module.pages.filter(page=>{
+
+      if(!normalizedSearch){
+        return true;
+      }
+
+      const pageText = normalizeText(
+        module.title + " " + page.title
+      );
+
+      return pageText.includes(normalizedSearch);
+    });
+
+    if(normalizedSearch && filteredPages.length === 0){
+      return;
+    }
+
+    const moduleElement = document.createElement("section");
+    moduleElement.className = "module";
+
+    const moduleHeader = document.createElement("button");
+    moduleHeader.type = "button";
+    moduleHeader.className = "module-header";
+
+    const shouldOpen =
+      normalizedSearch.length > 0 ||
+      module.open === true;
+
+    if(shouldOpen){
+      moduleHeader.classList.add("open");
+    }
+
+    moduleHeader.innerHTML = `
+      <span class="module-arrow">▶</span>
+      <span class="module-icon">${module.icon || "📁"}</span>
+      <span class="module-title">${escapeHtml(module.title)}</span>
+      <span class="module-count">${filteredPages.length}</span>
+    `;
+
+    const pagesList = document.createElement("ul");
+    pagesList.className = "module-pages";
+
+    if(shouldOpen){
+      pagesList.classList.add("open");
+    }
+
+    filteredPages.forEach(page=>{
+
+      const pageItem = document.createElement("li");
+
+      pageItem.dataset.file = page.file;
+
+      pageItem.innerHTML = `
+        <span class="file-icon">📄</span>
+        <span class="file-name">${escapeHtml(page.title)}</span>
+      `;
+
+      if(currentFile === page.file){
+        pageItem.classList.add("active");
+      }
+
+      pageItem.addEventListener("click",function(){
+
+        document
+          .querySelectorAll(".module-pages li")
+          .forEach(item=>item.classList.remove("active"));
+
+        pageItem.classList.add("active");
+
+        loadPage(page.file,page.title);
+        closeMobileMenu();
+      });
+
+      pagesList.appendChild(pageItem);
+    });
+
+    moduleHeader.addEventListener("click",function(){
+
+      const isOpen = moduleHeader.classList.contains("open");
+
+      if(isOpen){
+        moduleHeader.classList.remove("open");
+        pagesList.classList.remove("open");
+      }else{
+        moduleHeader.classList.add("open");
+        pagesList.classList.add("open");
+      }
+
+      modules[moduleIndex].open = !isOpen;
+    });
+
+    moduleElement.appendChild(moduleHeader);
+    moduleElement.appendChild(pagesList);
+
+    modulesContainer.appendChild(moduleElement);
+  });
+
+  if(modulesContainer.children.length === 0){
+
+    modulesContainer.innerHTML = `
+      <div style="
+        padding:25px 18px;
+        text-align:center;
+        color:#a3a3a3;
+      ">
+        No se encontraron páginas.
+      </div>
+    `;
+  }
+}
+
+/* =========================================================
+   CARGAR Y DESENCRIPTAR ARCHIVOS
+========================================================= */
+
+async function loadPage(fileName,title){
+
+  currentFile = fileName;
+
+  content.innerHTML = `
+    <div class="loading">
+      <h2>Cargando contenido</h2>
+      <p>${escapeHtml(title)}</p>
+    </div>
+  `;
+
+  try{
+
+    const response = await fetch(encodeURI(fileName),{
+      cache:"no-store"
+    });
+
+    if(!response.ok){
+      throw new Error(
+        `No se pudo cargar el archivo "${fileName}". Código HTTP: ${response.status}`
+      );
+    }
+
+    const encryptedContent = await response.text();
+
+    if(!encryptedContent.trim()){
+      throw new Error("El archivo está vacío.");
+    }
+
+    const bytes = CryptoJS.AES.decrypt(
+      encryptedContent.trim(),
+      password
+    );
+
+    const markdown = bytes.toString(CryptoJS.enc.Utf8);
+
+    if(!markdown){
+      throw new Error(
+        "La clave es incorrecta o el archivo cifrado está dañado."
+      );
+    }
+
+    const html = converter.makeHtml(markdown);
+
+    content.innerHTML = html;
+
+    addCopyButtons();
+    markCurrentPage();
+    document.getElementById("content").scrollTop = 0;
+
+  }catch(error){
+
+    console.error(error);
+
+    content.innerHTML = `
+      <div class="error-box">
+        <h2>Error al abrir la página</h2>
+        <p>${escapeHtml(error.message)}</p>
+
+        <p>
+          Verifique que:
+        </p>
+
+        <ul>
+          <li>El archivo exista en la misma ruta del HTML.</li>
+          <li>El nombre del archivo sea exactamente correcto.</li>
+          <li>La clave de desencriptación sea válida.</li>
+          <li>El sitio se ejecute mediante un servidor web.</li>
+        </ul>
+      </div>
+    `;
+  }
+}
+
+/* =========================================================
+   MARCAR PÁGINA ACTIVA
+========================================================= */
+
+function markCurrentPage(){
+
+  document
+    .querySelectorAll(".module-pages li")
+    .forEach(item=>{
+
+      item.classList.toggle(
+        "active",
+        item.dataset.file === currentFile
+      );
+
+      if(item.dataset.file === currentFile){
+
+        const pagesList = item.closest(".module-pages");
+        const moduleHeader = pagesList.previousElementSibling;
+
+        pagesList.classList.add("open");
+        moduleHeader.classList.add("open");
+      }
+    });
+}
+
+/* =========================================================
+   BOTONES PARA COPIAR COMANDOS
+========================================================= */
+
+function addCopyButtons(){
+
+  document.querySelectorAll("pre").forEach(pre=>{
+
+    if(pre.querySelector(".copy-button")){
+      return;
+    }
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = "Copiar";
+    button.className = "copy-button";
+
+    button.addEventListener("click",async function(){
+
+      const codeElement = pre.querySelector("code");
+
+      const textToCopy = codeElement
+        ? codeElement.innerText
+        : pre.innerText.replace("Copiar","");
+
+      try{
+
+        await navigator.clipboard.writeText(textToCopy);
+
+        button.textContent = "Copiado ✓";
+
+        setTimeout(()=>{
+          button.textContent = "Copiar";
+        },1500);
+
+      }catch(error){
+
+        console.error("No se pudo copiar:",error);
+
+        button.textContent = "Error";
+
+        setTimeout(()=>{
+          button.textContent = "Copiar";
+        },1500);
+      }
+    });
+
+    pre.appendChild(button);
+  });
+}
+
+/* =========================================================
+   BÚSQUEDA
+========================================================= */
+
+function normalizeText(text){
+
+  return String(text)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .trim();
+}
+
+/* =========================================================
+   MENÚ MÓVIL
+========================================================= */
+
+function openMobileMenu(){
+  sidebar.classList.add("mobile-open");
+  sidebarOverlay.classList.add("visible");
+}
+
+function closeMobileMenu(){
+  sidebar.classList.remove("mobile-open");
+  sidebarOverlay.classList.remove("visible");
+}
+
+/* =========================================================
+   FUNCIONES AUXILIARES
+========================================================= */
+
+function getFirstPage(){
+
+  for(const module of modules){
+
+    if(module.pages && module.pages.length > 0){
+      return module.pages[0];
+    }
+  }
+
+  return null;
+}
+
+function escapeHtml(value){
+
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+</script>
+
+</body>
+</html>
