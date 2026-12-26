@@ -1,22 +1,8 @@
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-mode="admin" data-root="manual-2027/">
 <head>
-<meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<title>PowerShell - Automatización de Servidores y Bases de Datos</title>
-
-<!-- Librería para desencriptar los archivos -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-
-<!-- Librería para convertir Markdown a HTML -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>PowerShell DBA 2027 · SQL Server</title>
 <style>
 /* =========================================================
    CONFIGURACIÓN GENERAL
@@ -339,97 +325,6 @@ input[type="text"]:focus{
   text-overflow:ellipsis;
 }
 
-/* =========================================================
-   MENÚ POR MÓDULOS / CATEGORÍAS
-========================================================= */
-
-.menu-module{
-  border-bottom:1px solid #2f2f33;
-}
-
-.module-header{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:11px 14px;
-  border:0;
-  border-left:3px solid transparent;
-  background:#232326;
-  color:#e5e7eb;
-  font-family:"Segoe UI",Arial,sans-serif;
-  font-size:13px;
-  font-weight:700;
-  text-align:left;
-  cursor:pointer;
-  transition:background-color .15s,color .15s,border-color .15s;
-}
-
-.module-header:hover{
-  background:#2a2d2e;
-  color:#ffffff;
-}
-
-.module-header.open{
-  color:#38bdf8;
-  border-left-color:#0284c7;
-  background:#29292d;
-}
-
-.module-icon{
-  width:21px;
-  flex-shrink:0;
-  text-align:center;
-}
-
-.module-title{
-  flex:1;
-  min-width:0;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.module-count{
-  min-width:24px;
-  padding:2px 7px;
-  border-radius:999px;
-  background:#33343a;
-  color:#9ca3af;
-  font-size:11px;
-  font-weight:600;
-  text-align:center;
-}
-
-.module-arrow{
-  width:16px;
-  color:#9ca3af;
-  text-align:center;
-  transition:transform .18s ease;
-}
-
-.module-header.open .module-arrow{
-  transform:rotate(90deg);
-  color:#38bdf8;
-}
-
-.module-items{
-  display:none;
-  list-style:none;
-  margin:0;
-  padding:2px 0 5px;
-  background:#1e1e1e;
-}
-
-.module-items.open{
-  display:block;
-}
-
-.module-items li{
-  padding-left:32px !important;
-  font-size:13px !important;
-}
-
 .sidebar-footer{
   padding:10px 14px;
   background:#0284c7;
@@ -463,8 +358,8 @@ input[type="text"]:focus{
 #content-container h1{
   margin-top:0;
   padding-bottom:12px;
-  color:#075985;
-  border-bottom:2px solid #bae6fd;
+  color:#1f4f75;
+  border-bottom:2px solid #bfdbfe;
   font-size:32px;
 }
 
@@ -472,12 +367,12 @@ input[type="text"]:focus{
   margin-top:35px;
   padding-bottom:8px;
   color:#0369a1;
-  border-bottom:1px solid #bae6fd;
+  border-bottom:1px solid #bfdbfe;
 }
 
 #content-container h3{
   margin-top:28px;
-  color:#075985;
+  color:#0284c7;
 }
 
 #content-container h4{
@@ -498,7 +393,7 @@ input[type="text"]:focus{
 }
 
 #content-container a{
-  color:#0284c7;
+  color:#2563eb;
   text-decoration:none;
 }
 
@@ -510,7 +405,7 @@ input[type="text"]:focus{
   margin:20px 0;
   padding:12px 18px;
   border-left:5px solid #0284c7;
-  background:#f0f9ff;
+  background:#eff6ff;
   color:#334155;
 }
 
@@ -532,7 +427,7 @@ input[type="text"]:focus{
 
 #content-container th{
   color:#ffffff;
-  background:#075985;
+  background:#0284c7;
 }
 
 #content-container tr:nth-child(even){
@@ -610,8 +505,8 @@ code{
 
 .loading-message{
   padding:20px;
-  color:#075985;
-  background:#f0f9ff;
+  color:#1f4f75;
+  background:#eff6ff;
   border-left:5px solid #0284c7;
   border-radius:6px;
 }
@@ -627,14 +522,14 @@ code{
 
 .welcome-card{
   padding:30px;
-  background:linear-gradient(135deg,#f0f9ff,#ffffff);
-  border:1px solid #bae6fd;
+  background:linear-gradient(135deg,#eff6ff,#ffffff);
+  border:1px solid #bfdbfe;
   border-radius:12px;
   box-shadow:0 8px 25px rgba(15,23,42,.08);
 }
 
 .welcome-card h1{
-  color:#075985;
+  color:#1f4f75;
 }
 
 /* =========================================================
@@ -732,20 +627,73 @@ code{
     font-size:26px;
   }
 }
+
+/* Interfaz de biblioteca 2027; la pantalla inicial original se mantiene intacta. */
+[hidden]{display:none!important}
+#app.unlocked{display:flex}
+#app:not(.unlocked){display:none}
+#app #sidebar{min-width:320px;width:355px}
+#app .sidebar-header{display:flex;justify-content:space-between;align-items:center;gap:7px}
+#app .sidebar-header h2{font-size:18px}
+#app .sidebar-profile{padding:12px 15px}
+#app .sidebar-profile img{width:72px;height:72px}
+#search-box{margin:12px 12px 7px}
+#search-box input{padding:12px!important;background:#111827}
+#search-box label{font-size:12px;color:#cbd5e1;display:block;margin-bottom:5px}
+#menu{padding:4px 10px 20px}
+#menu details{margin:6px 0 10px;border:1px solid #374151;border-radius:8px;background:#252526}
+#menu summary{cursor:pointer;padding:13px 10px;font-size:14px;color:#93c5fd;font-weight:700}
+#menu button{width:100%;background:transparent;border:0;border-left:3px solid transparent;color:#d4d4d4;padding:11px 10px;text-align:left;font-size:14px;cursor:pointer;line-height:1.45}
+#menu button:hover,#menu button:focus-visible{background:#334155;color:white}
+#menu button.active{background:#334155;border-left-color:#38bdf8;color:white;font-weight:700}
+#menu button .num{display:inline-block;color:#93c5fd;font-variant-numeric:tabular-nums;margin-right:5px}
+#menu button span{white-space:normal}
+#search-result{font-size:12px;color:#cbd5e1;margin:0 15px 8px;min-height:16px}
+#app #content{padding:25px 35px 70px;scroll-behavior:smooth}
+#appbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid #dbeafe;padding-bottom:14px;max-width:1050px;margin:auto auto 24px}
+#appbar h2{font-size:16px;color:#1f4f75;margin:0}
+#controls{display:flex;gap:6px;flex-wrap:wrap}
+.ui-button{background:#0284c7;color:white;border:1px solid #0369a1;font-size:13px;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:bold}
+.ui-button.secondary{background:transparent;color:#1f4f75;border:1px solid #93c5fd}
+#app .sidebar-header .ui-button{background:#334155;color:#dbeafe;border-color:#475569}
+.ui-button:disabled{opacity:.45;cursor:not-allowed}
+#toc{margin:0 0 22px;padding:16px;background:#f8fafc;border:1px solid #dbeafe;border-radius:8px}
+#toc summary{cursor:pointer;font-weight:700;color:#1f4f75}
+#toc a{display:block;font-size:14px;margin:6px 0;text-decoration:none;color:#0369a1}
+#toc .depth-3{padding-left:15px}
+#article{overflow-wrap:anywhere}
+#article img{display:block;margin:22px auto}
+#article img[src^="data:image/"]{max-width:100%;max-height:720px}
+#article pre{white-space:pre;overflow-x:auto}
+#article table{display:block;max-width:100%;overflow:auto}
+#chapter-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0;border-top:1px solid #dbeafe;padding-top:16px}
+#chapter-nav button{flex:0 1 auto}
+#bookmode .book-chapter{border-top:2px solid #bfdbfe;padding-top:24px;margin-top:40px}
+.chapter-kicker{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:10px}
+#app.dark #content{background:#111827;color:#dbeafe}
+#app.dark #content-container h1,#app.dark #content-container h2,#app.dark #content-container h3,#app.dark #appbar h2,#app.dark #toc summary{color:#93c5fd}
+#app.dark #content-container h4{color:#cbd5e1}
+#app.dark #content-container table td{border-color:#334155}
+#app.dark #content-container table tr:nth-child(even){background:#1f2937}
+#app.dark #content-container blockquote{background:#1f2937;color:#dbeafe}
+#app.dark #content-container a,#app.dark #toc a{color:#93c5fd}
+#app.dark #toc{background:#1f2937;border-color:#334155}
+#app.dark #content-container code:not(pre code){background:#334155;color:#fda4af}
+#app.dark .ui-button.secondary{color:#dbeafe}
+#app.dark #appbar,#app.dark #chapter-nav{border-color:#334155}
+#app.dark .chapter-kicker{color:#cbd5e1}
+#app.dark #content-container img{background:#f8fafc;padding:5px}
+@media(max-width:900px){#app #sidebar{width:min(355px,88vw);min-width:0;left:-100%}#app #sidebar.open{left:0}#app #content{padding:75px 18px 40px}#appbar{align-items:flex-start}#appbar h2{max-width:100%}#appbar #controls{justify-content:flex-start}#chapter-nav{flex-wrap:wrap}#app #sidebar-overlay.visible{display:block}}
+@media print{#app #sidebar,#appbar,#chapter-nav,#toc,#mobile-menu-button,.copy-button{display:none!important}#app,#app #content{display:block;height:auto;overflow:visible;padding:0;background:white;color:black}#app #content-container{max-width:none;padding:0}pre{white-space:pre-wrap}#login{display:none!important}}
+
+#app .archive-link{display:inline-flex;align-items:center;text-decoration:none}
 </style>
-</head>
-
-<body>
-
-<!-- =======================================================
-     PANTALLA DE ACCESO
-======================================================= -->
-
+</head><body>
 <section id="login">
   <div class="login-box">
 
-    <h1>PowerShell</h1>
-    <h2>Automatización de Servidores y Bases de Datos</h2>
+    <h1>PowerShell DBA 2027</h1>
+    <h2>Automatización y Operación Preventiva de SQL Server</h2>
 
     <div class="profile">
       <img
@@ -760,12 +708,7 @@ code{
       </p>
     </div>
 
-    <p class="login-description">
-      Guía práctica de scripts PowerShell para automatizar
-      auditorías, reportes, administración de servidores,
-      operaciones SQL Server, Active Directory, discos,
-      backups, seguridad y alta disponibilidad.
-    </p>
+    <p class="login-description">Manual operativo para administración SQL Server, monitoreo preventivo, Always On, WSFC, almacenamiento, backups, diagnóstico y automatización PowerShell.</p>
 
     <div class="login-form">
 
@@ -798,727 +741,11 @@ code{
 
   </div>
 </section>
-
-<!-- =======================================================
-     APLICACIÓN PRINCIPAL
-======================================================= -->
-
-<div id="app">
-
-  <button
-    type="button"
-    id="mobile-menu-button"
-    aria-label="Abrir menú"
-    title="Abrir menú"
-  >
-    ☰
-  </button>
-
-  <div id="sidebar-overlay"></div>
-
-  <aside id="sidebar">
-
-    <div class="sidebar-header">
-      <h2>⚡ PowerShell Automation</h2>
-    </div>
-
-    <div class="sidebar-profile">
-      <img
-        src="https://avatars.githubusercontent.com/u/7384546?v=4"
-        alt="José Alejandro Jiménez Rosa"
-      >
-
-      <strong>José Alejandro Jiménez Rosa</strong><br>
-      Database Administrator<br>
-      SQL Server · PostgreSQL · MongoDB · Oracle
-
-      <div class="sidebar-profile-description">
-        Automatización, auditoría, reportes HTML,
-        Active Directory, SQL Server y administración
-        de infraestructura.
-      </div>
-    </div>
-
-    <div class="folder">
-      📂 PowerShell-Server-Database-Automation
-    </div>
-
-    <div class="menu-container">
-      <ul id="menu"></ul>
-    </div>
-
-    <div class="sidebar-footer">
-      PowerShell Automation Knowledge Base
-    </div>
-
-  </aside>
-
-  <main id="content">
-    <div id="content-container">
-
-      <div class="welcome-card">
-        <h1>Bienvenido</h1>
-
-        <p>
-          Seleccione una categoría del menú lateral para consultar
-          los scripts y documentos de automatización.
-        </p>
-
-        <ul>
-          <li>Auditoría de instancias SQL Server.</li>
-          <li>Reportes HTML de Active Directory.</li>
-          <li>Extracción y documentación de información técnica.</li>
-          <li>Envío automatizado de archivos por correo.</li>
-          <li>Monitoreo del espacio disponible en discos.</li>
-          <li>Movimiento y organización de archivos.</li>
-          <li>Administración de alta disponibilidad.</li>
-          <li>Seguridad, auditoría y limpieza de discos.</li>
-        </ul>
-      </div>
-
-    </div>
-  </main>
-
-</div>
-
-<script>
-/* =========================================================
-   LISTA DE DOCUMENTOS CIFRADOS ORGANIZADOS POR MÓDULOS
-========================================================= */
-
-const menuModules = [
-  {
-    id: "sqlserver-powershell",
-    category: "SQL Server con PowerShell",
-    icon: "🗄️",
-    items: [
-      {
-        title: "Auditoría SQL Server con PowerShell y reporte HTML",
-        icon: "🗄️",
-        file: "AuditoríaSQLServerPowerShell.enc.txt",
-        description: "Auditoría automatizada de instancias SQL Server mediante PowerShell con generación de reportes HTML."
-      },
-      {
-        title: "Extracción y documentación de SQL Server",
-        icon: "📑",
-        file: "ExtracciónyDocumentación.enc.txt",
-        description: "Automatización para extraer información técnica y generar documentación de SQL Server."
-      },
-      {
-        title: "Envío automatizado de backups SQL por correo",
-        icon: "📧",
-        file: "enviarlosarchivosdecarpetasporcorreo.enc.txt",
-        description: "Automatización para localizar backups de SQL Server y enviarlos o reportarlos mediante correo electrónico."
-      },
-      {
-        title: "Reportes e informes técnicos",
-        icon: "📊",
-        file: "ReporteseInformesTécnicos.enc.txt",
-        description: "Generación automatizada de reportes técnicos mediante PowerShell."
-      }
-    ]
-  },
-  {
-    id: "alta-disponibilidad",
-    category: "Alta Disponibilidad y Failover",
-    icon: "🔄",
-    items: [
-      {
-        title: "Administración de alta disponibilidad",
-        icon: "🧰",
-        file: "AdministracióndeAltaDisponibilidad.enc.txt",
-        description: "Scripts y procedimientos relacionados con SQL Server Always On y Windows Failover Cluster."
-      },
-      {
-        title: "Configurar HostRecordTTL del Listener",
-        icon: "🌐",
-        file: "hostrecordTTL.enc.txt",
-        description: "Configuración de HostRecordTTL y parámetros relacionados con el Listener de Availability Groups."
-      },
-      {
-        title: "Verificación de Failover y reporte HTML",
-        icon: "🔁",
-        file: "verificar_Failover_html.enc.txt",
-        description: "Validación de eventos de failover en SQL Server y generación automática de reportes HTML."
-      }
-    ]
-  },
-  {
-    id: "monitoreo-windows",
-    category: "Monitoreo de Windows",
-    icon: "🖥️",
-    items: [
-      {
-        title: "Monitoreo de actividades del sistema operativo",
-        icon: "📋",
-        file: "actividad_sistema_operativo.enc.txt",
-        description: "Consulta de eventos de Windows para investigar reinicios, errores, servicios, discos y eventos del sistema."
-      },
-      {
-        title: "Reporte HTML del espacio de discos por correo",
-        icon: "💽",
-        file: "reporteespaciodicscos.enc.txt",
-        description: "Monitoreo del espacio disponible en discos y generación de reportes HTML enviados por correo."
-      },
-      {
-        title: "Depuración y limpieza de discos",
-        icon: "🧹",
-        file: "depuraarchivos.enc.txt",
-        description: "Automatización para localizar y eliminar archivos antiguos o innecesarios."
-      }
-    ]
-  },
-  {
-    id: "active-directory",
-    category: "Active Directory",
-    icon: "👥",
-    items: [
-      {
-        title: "Reporte de Active Directory con PowerShell",
-        icon: "👥",
-        file: "powershellactivedirectory.enc.txt",
-        description: "Consulta y generación de información administrativa de Active Directory mediante PowerShell."
-      },
-      {
-        title: "PSHTML - Reporte de Active Directory",
-        icon: "📊",
-        file: "PSHTML-AD-Report.enc.txt",
-        description: "Generación de reportes HTML de Active Directory utilizando PowerShell y PSHTML."
-      }
-    ]
-  },
-  {
-    id: "archivos-automatizacion",
-    category: "Archivos y Automatización",
-    icon: "📁",
-    items: [
-      {
-        title: "Mover archivos y enviar reporte por correo",
-        icon: "📁",
-        file: "copiararchivosEnvviarcorreo.enc.txt",
-        description: "Automatización para mover o copiar archivos y enviar un reporte del proceso por correo electrónico."
-      }
-    ]
-  },
-  {
-    id: "seguridad-auditoria",
-    category: "Seguridad y Auditoría",
-    icon: "🔐",
-    items: [
-      {
-        title: "Seguridad y auditoría",
-        icon: "🔐",
-        file: "SeguridadyAuditoría.enc.txt",
-        description: "Scripts y procedimientos relacionados con seguridad, auditoría y controles administrativos."
-      }
-    ]
-  }
-];
-
-/*
-  Lista plana auxiliar.
-  Se mantiene porque el proceso de login necesita abrir el primer documento
-  para validar la contraseña antes de mostrar la aplicación.
-*/
-const files = menuModules.flatMap((module, moduleIndex) =>
-  module.items.map((item, itemIndex) => ({
-    ...item,
-    moduleId: module.id,
-    moduleIndex,
-    itemIndex
-  }))
-);
-
-/* =========================================================
-   REFERENCIAS DEL DOM
-========================================================= */
-
-const login = document.getElementById("login");
-const app = document.getElementById("app");
-
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebar-overlay");
-const mobileMenuButton = document.getElementById("mobile-menu-button");
-
-const menu = document.getElementById("menu");
-const content = document.getElementById("content-container");
-const contentArea = document.getElementById("content");
-
-const passwordInput = document.getElementById("password-input");
-const submitButton = document.getElementById("submit-button");
-const togglePasswordButton = document.getElementById("toggle-password");
-const errorMessage = document.getElementById("error-message");
-
-let password = "";
-let activeFile = null;
-
-/* =========================================================
-   CONFIGURACIÓN DE SHOWDOWN
-========================================================= */
-
-const converter = new showdown.Converter({
-  tables:true,
-  strikethrough:true,
-  tasklists:true,
-  ghCodeBlocks:true,
-  simplifiedAutoLink:true,
-  openLinksInNewWindow:true,
-  emoji:true
-});
-
-/* =========================================================
-   EVENTOS DE ACCESO
-========================================================= */
-
-submitButton.addEventListener("click",loginUser);
-
-passwordInput.addEventListener("keydown",function(event){
-  if(event.key === "Enter"){
-    loginUser();
-  }
-});
-
-passwordInput.addEventListener("input",function(){
-  errorMessage.textContent = "";
-});
-
-togglePasswordButton.addEventListener("click",function(){
-  const passwordIsHidden = passwordInput.type === "password";
-
-  passwordInput.type = passwordIsHidden
-    ? "text"
-    : "password";
-
-  togglePasswordButton.textContent = passwordIsHidden
-    ? "🙈"
-    : "👁";
-});
-
-/* =========================================================
-   EVENTOS DEL MENÚ MÓVIL
-========================================================= */
-
-mobileMenuButton.addEventListener("click",toggleMobileMenu);
-sidebarOverlay.addEventListener("click",closeMobileMenu);
-
-function toggleMobileMenu(){
-  sidebar.classList.toggle("open");
-  sidebarOverlay.classList.toggle("visible");
-}
-
-function closeMobileMenu(){
-  sidebar.classList.remove("open");
-  sidebarOverlay.classList.remove("visible");
-}
-
-/* =========================================================
-   INICIO DE SESIÓN
-========================================================= */
-
-async function loginUser(){
-  password = passwordInput.value.trim();
-
-  if(!password){
-    errorMessage.textContent = "Debe ingresar una clave.";
-    passwordInput.focus();
-    return;
-  }
-
-  if(files.length === 0){
-    errorMessage.textContent = "No existen documentos configurados.";
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Validando clave...";
-  errorMessage.textContent = "";
-
-  try{
-    /*
-      Se abre el primer archivo antes de mostrar la aplicación.
-      Esto permite validar la contraseña desde el inicio.
-    */
-
-    const firstMarkdown = await fetchAndDecrypt(
-      files[0].file,
-      password
-    );
-
-    login.style.display = "none";
-    app.style.display = "flex";
-
-    buildMenu();
-
-    renderMarkdown(
-      firstMarkdown,
-      files[0].title
-    );
-
-    setActiveMenuItem(0);
-    activeFile = files[0].file;
-  }
-  catch(error){
-    errorMessage.textContent = error.message;
-    passwordInput.select();
-  }
-  finally{
-    submitButton.disabled = false;
-    submitButton.textContent = "Ingresar a la documentación";
-  }
-}
-
-/* =========================================================
-   CREACIÓN DEL MENÚ
-========================================================= */
-
-function buildMenu(){
-  menu.innerHTML = "";
-
-  let globalIndex = 0;
-
-  menuModules.forEach((module,moduleIndex)=>{
-    const moduleContainer = document.createElement("li");
-    moduleContainer.className = "menu-module";
-    moduleContainer.style.display = "block";
-    moduleContainer.style.padding = "0";
-    moduleContainer.style.borderLeft = "0";
-
-    const header = document.createElement("button");
-    header.type = "button";
-    header.className = "module-header";
-    header.setAttribute("aria-expanded",moduleIndex === 0 ? "true" : "false");
-
-    header.innerHTML = `
-      <span class="module-icon">${module.icon}</span>
-      <span class="module-title">${escapeHtml(module.category)}</span>
-      <span class="module-count">${module.items.length}</span>
-      <span class="module-arrow">▶</span>
-    `;
-
-    const itemsList = document.createElement("ul");
-    itemsList.className = "module-items";
-
-    if(moduleIndex === 0){
-      header.classList.add("open");
-      itemsList.classList.add("open");
-    }
-
-    header.addEventListener("click",function(){
-      const isOpen = header.classList.toggle("open");
-      itemsList.classList.toggle("open",isOpen);
-      header.setAttribute("aria-expanded",String(isOpen));
-    });
-
-    module.items.forEach(item=>{
-      const currentIndex = globalIndex;
-      const li = document.createElement("li");
-
-      li.dataset.fileIndex = currentIndex;
-      li.title = item.description
-        ? `${item.title} — ${item.description}`
-        : item.title;
-
-      li.innerHTML = `
-        <span class="file-icon">${item.icon}</span>
-        <span class="file-name">${escapeHtml(item.title)}</span>
-      `;
-
-      li.addEventListener("click",async function(){
-        if(activeFile === item.file){
-          closeMobileMenu();
-          return;
-        }
-
-        await loadFile(item,currentIndex);
-        closeMobileMenu();
-      });
-
-      itemsList.appendChild(li);
-      globalIndex++;
-    });
-
-    moduleContainer.appendChild(header);
-    moduleContainer.appendChild(itemsList);
-    menu.appendChild(moduleContainer);
-  });
-}
-
-/* =========================================================
-   CARGA DEL DOCUMENTO
-========================================================= */
-
-async function loadFile(item,index){
-  content.innerHTML = `
-    <div class="loading-message">
-      <strong>Cargando:</strong>
-      ${escapeHtml(item.title)}
-    </div>
-  `;
-
-  try{
-    const markdown = await fetchAndDecrypt(
-      item.file,
-      password
-    );
-
-    renderMarkdown(markdown,item.title);
-    setActiveMenuItem(index);
-    activeFile = item.file;
-
-    contentArea.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-  }
-  catch(error){
-    content.innerHTML = `
-      <div class="error-box">
-        <h2>No se pudo cargar el documento</h2>
-
-        <p>
-          <strong>Documento:</strong>
-          ${escapeHtml(item.title)}
-        </p>
-
-        <p>
-          <strong>Archivo:</strong>
-          ${escapeHtml(item.file)}
-        </p>
-
-        <p>${escapeHtml(error.message)}</p>
-      </div>
-    `;
-  }
-}
-
-/* =========================================================
-   OBTENER Y DESENCRIPTAR ARCHIVOS
-========================================================= */
-
-async function fetchAndDecrypt(fileName,decryptionPassword){
-  let response;
-
-  try{
-    response = await fetch(fileName,{
-      cache:"no-store"
-    });
-  }
-  catch(error){
-    throw new Error(
-      "No fue posible comunicarse con el servidor."
-    );
-  }
-
-  if(!response.ok){
-    throw new Error(
-      `No se encontró el archivo ${fileName}.`
-    );
-  }
-
-  const encryptedText = (await response.text()).trim();
-
-  if(!encryptedText){
-    throw new Error(
-      `El archivo ${fileName} está vacío.`
-    );
-  }
-
-  let markdown;
-
-  try{
-    const bytes = CryptoJS.AES.decrypt(
-      encryptedText,
-      decryptionPassword
-    );
-
-    markdown = bytes.toString(
-      CryptoJS.enc.Utf8
-    );
-  }
-  catch(error){
-    throw new Error(
-      "No se pudo desencriptar el archivo."
-    );
-  }
-
-  if(!markdown || !markdown.trim()){
-    throw new Error(
-      "Clave incorrecta o archivo cifrado dañado."
-    );
-  }
-
-  return markdown;
-}
-
-/* =========================================================
-   MOSTRAR EL MARKDOWN
-========================================================= */
-
-function renderMarkdown(markdown,title){
-  const html = converter.makeHtml(markdown);
-
-  content.innerHTML = html;
-
-  /*
-    Si el documento no tiene un encabezado principal,
-    se agrega el título definido en el menú.
-  */
-
-  if(!content.querySelector("h1")){
-    const heading = document.createElement("h1");
-    heading.textContent = title;
-    content.prepend(heading);
-  }
-
-  addCopyButtons();
-  configureExternalLinks();
-}
-
-/* =========================================================
-   MARCAR LA OPCIÓN ACTIVA
-========================================================= */
-
-function setActiveMenuItem(index){
-  document
-    .querySelectorAll("#menu .module-items li")
-    .forEach(element=>{
-      element.classList.toggle(
-        "active",
-        Number(element.dataset.fileIndex) === index
-      );
-    });
-
-  const activeItem = document.querySelector(
-    `#menu .module-items li[data-file-index="${index}"]`
-  );
-
-  if(activeItem){
-    const itemsList = activeItem.closest(".module-items");
-    const moduleContainer = activeItem.closest(".menu-module");
-    const header = moduleContainer
-      ? moduleContainer.querySelector(".module-header")
-      : null;
-
-    if(itemsList && header){
-      itemsList.classList.add("open");
-      header.classList.add("open");
-      header.setAttribute("aria-expanded","true");
-    }
-  }
-}
-
-/* =========================================================
-   BOTONES PARA COPIAR CÓDIGO
-========================================================= */
-
-function addCopyButtons(){
-  document
-    .querySelectorAll("#content-container pre")
-    .forEach(pre=>{
-      if(pre.querySelector(".copy-button")){
-        return;
-      }
-
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.textContent = "Copiar";
-      button.className = "copy-button";
-
-      button.addEventListener("click",async function(){
-        const codeElement = pre.querySelector("code");
-
-        const textToCopy = codeElement
-          ? codeElement.innerText
-          : getPreTextWithoutButton(pre);
-
-        try{
-          await navigator.clipboard.writeText(textToCopy);
-          showCopiedState(button);
-        }
-        catch(error){
-          fallbackCopyText(textToCopy);
-          showCopiedState(button);
-        }
-      });
-
-      pre.appendChild(button);
-    });
-}
-
-function showCopiedState(button){
-  button.textContent = "Copiado";
-  button.classList.add("copied");
-
-  setTimeout(function(){
-    button.textContent = "Copiar";
-    button.classList.remove("copied");
-  },1500);
-}
-
-function getPreTextWithoutButton(pre){
-  const clone = pre.cloneNode(true);
-  const button = clone.querySelector(".copy-button");
-
-  if(button){
-    button.remove();
-  }
-
-  return clone.innerText;
-}
-
-function fallbackCopyText(text){
-  const textarea = document.createElement("textarea");
-
-  textarea.value = text;
-  textarea.style.position = "fixed";
-  textarea.style.opacity = "0";
-  textarea.style.pointerEvents = "none";
-
-  document.body.appendChild(textarea);
-
-  textarea.select();
-  document.execCommand("copy");
-
-  textarea.remove();
-}
-
-/* =========================================================
-   CONFIGURACIÓN DE ENLACES EXTERNOS
-========================================================= */
-
-function configureExternalLinks(){
-  document
-    .querySelectorAll("#content-container a")
-    .forEach(link=>{
-      const href = link.getAttribute("href");
-
-      if(
-        href &&
-        (
-          href.startsWith("http://") ||
-          href.startsWith("https://")
-        )
-      ){
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      }
-    });
-}
-
-/* =========================================================
-   SEGURIDAD BÁSICA PARA LOS TEXTOS DEL MENÚ
-========================================================= */
-
-function escapeHtml(value){
-  return String(value)
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-}
-</script>
-
-</body>
-</html>
+<div id="app" aria-label="Biblioteca PowerShell" hidden>
+<button id="mobile-menu-button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button><div id="sidebar-overlay"></div>
+<aside id="sidebar"><div class="sidebar-header"><h2>PowerShell DBA 2027</h2><button class="ui-button" id="lock">Bloquear</button></div>
+<div class="sidebar-profile"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa"><strong>José Alejandro Jiménez Rosa</strong><div class="sidebar-profile-description">Biblioteca técnica personal · Operación, laboratorio e incidentes</div></div>
+<div id="search-box"><label for="chapter-search">Buscar en la biblioteca</label><input id="chapter-search" type="search" placeholder="Buscar capítulo o término…" autocomplete="off"></div><p id="search-result" aria-live="polite"></p><nav class="menu-container" aria-label="Capítulos"><div id="menu"></div></nav><div class="sidebar-footer">Manual operativo y libro técnico</div></aside>
+<main id="content"><header id="appbar"><div><h2 id="mode-title">Manual operativo</h2><span id="chapter-position" class="chapter-kicker"></span></div><div id="controls"><button id="mode-toggle" class="ui-button secondary">Modo libro</button><button id="theme-toggle" class="ui-button secondary">Tema oscuro</button><button id="index-button" class="ui-button secondary">Índice</button><a class="ui-button secondary archive-link" href="archivo-powershell.html" target="_blank" rel="noopener noreferrer">Archivo histórico</a></div></header><div id="content-container"><details id="toc" open><summary>Contenido de la sección</summary><nav id="toc-links" aria-label="Índice de sección"></nav></details><div id="article"></div><nav id="chapter-nav"><button id="prev" class="ui-button">← Anterior</button><button id="next" class="ui-button">Siguiente →</button></nav></div></main></div>
+<script src="manual-2027/viewer.js" defer></script>
+</body></html>
