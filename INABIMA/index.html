@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="admin" data-root="manual-2027/">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>INABIMA · Biblioteca histórica</title>
+<style>
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+========================================================= */
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#1e1e1e;
+  color:#d4d4d4;
+}
+
+/* =========================================================
+   PANTALLA DE ACCESO
+========================================================= */
+
+#login{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px 20px;
+  text-align:center;
+  background:
+    radial-gradient(
+      circle at top,
+      #0f5b55 0%,
+      #102f3d 35%,
+      #111827 72%,
+      #080b12 100%
+    );
+}
+
+.login-box{
+  width:100%;
+  max-width:740px;
+  padding:40px;
+  background:#1f2937;
+  border:1px solid #315d60;
+  border-radius:16px;
+  box-shadow:
+    0 22px 55px rgba(0,0,0,.6),
+    0 0 0 1px rgba(255,255,255,.03);
+}
+
+.login-box h1{
+  margin:0 0 8px;
+  color:#ffffff;
+  font-size:34px;
+}
+
+.login-box h2{
+  margin:0 0 22px;
+  color:#5eead4;
+  font-size:20px;
+  font-weight:normal;
+}
+
+.login-description{
+  max-width:640px;
+  margin:20px auto;
+  color:#cbd5e1;
+  line-height:1.7;
+  font-size:15px;
+}
+
+.profile img{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:12px 0 16px;
+  border:4px solid #14b8a6;
+  box-shadow:0 8px 25px rgba(0,0,0,.45);
+}
+
+.profile p{
+  margin:0;
+  color:#e0f2fe;
+  line-height:1.6;
+}
+
+.profile strong{
+  color:#ffffff;
+  font-size:18px;
+}
+
+.login-form{
+  max-width:520px;
+  margin:28px auto 0;
+}
+
+.password-container{
+  position:relative;
+}
+
+input[type="password"],
+input[type="text"]{
+  width:100%;
+  padding:14px 48px 14px 15px;
+  border:1px solid #4b5563;
+  border-radius:9px;
+  outline:none;
+  background:#111827;
+  color:#ffffff;
+  font-size:15px;
+  transition:.2s;
+}
+
+input[type="password"]:focus,
+input[type="text"]:focus{
+  border-color:#5eead4;
+  box-shadow:0 0 0 3px rgba(56,189,248,.2);
+}
+
+.toggle-password{
+  position:absolute;
+  top:50%;
+  right:13px;
+  transform:translateY(-50%);
+  margin:0;
+  padding:4px;
+  border:none;
+  background:transparent;
+  color:#94a3b8;
+  font-size:19px;
+  cursor:pointer;
+}
+
+.toggle-password:hover{
+  color:#ffffff;
+  background:transparent;
+}
+
+#submit-button{
+  width:100%;
+  margin-top:14px;
+  padding:13px 24px;
+  border:none;
+  border-radius:9px;
+  background:#14b8a6;
+  color:#ffffff;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#submit-button:hover{
+  background:#0f766e;
+  transform:translateY(-1px);
+}
+
+#submit-button:active{
+  transform:translateY(0);
+}
+
+#submit-button:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+
+#error-message{
+  min-height:22px;
+  margin:13px 0 0;
+  color:#fca5a5;
+  font-weight:bold;
+  font-size:14px;
+}
+
+/* =========================================================
+   APLICACIÓN PRINCIPAL
+========================================================= */
+
+#app{
+  display:none;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* =========================================================
+   MENÚ LATERAL
+========================================================= */
+
+#sidebar{
+  width:390px;
+  min-width:390px;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#1e1e1e;
+  color:#d4d4d4;
+  border-right:1px solid #333333;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+.sidebar-header{
+  padding:15px 16px;
+  background:#252526;
+  border-bottom:1px solid #333333;
+}
+
+.sidebar-header h2{
+  margin:0;
+  color:#ffffff;
+  font-size:17px;
+}
+
+.sidebar-profile{
+  padding:18px 15px;
+  text-align:center;
+  background:#1e1e1e;
+  border-bottom:1px solid #333333;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.sidebar-profile img{
+  display:block;
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  margin:0 auto 10px;
+  border-radius:50%;
+  border:3px solid #14b8a6;
+}
+
+.sidebar-profile strong{
+  color:#ffffff;
+  font-size:14px;
+}
+
+.sidebar-profile-description{
+  margin-top:8px;
+  color:#9ca3af;
+  font-size:12px;
+}
+
+.folder{
+  padding:11px 15px;
+  background:#252526;
+  color:#5eead4;
+  font-weight:bold;
+  font-size:14px;
+  border-bottom:1px solid #333333;
+}
+
+.menu-container{
+  flex:1;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#555555 #1e1e1e;
+}
+
+.menu-container::-webkit-scrollbar{
+  width:10px;
+}
+
+.menu-container::-webkit-scrollbar-track{
+  background:#1e1e1e;
+}
+
+.menu-container::-webkit-scrollbar-thumb{
+  background:#4b4b4b;
+  border-radius:5px;
+}
+
+.menu-container::-webkit-scrollbar-thumb:hover{
+  background:#606060;
+}
+
+#menu{
+  list-style:none;
+  margin:0;
+  padding:4px 0 18px;
+}
+
+#menu li{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px 9px 20px;
+  cursor:pointer;
+  font-size:14px;
+  border-left:3px solid transparent;
+  transition:
+    background-color .15s,
+    color .15s,
+    border-color .15s;
+}
+
+#menu li:hover{
+  background:#2a2d2e;
+}
+
+#menu li.active{
+  color:#ffffff;
+  background:#37373d;
+  border-left-color:#14b8a6;
+}
+
+.file-icon{
+  width:20px;
+  flex-shrink:0;
+  text-align:center;
+}
+
+.file-name{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.sidebar-footer{
+  padding:10px 14px;
+  background:#14b8a6;
+  color:#ffffff;
+  font-size:12px;
+  text-align:center;
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+========================================================= */
+
+#content{
+  flex:1;
+  height:100vh;
+  overflow-y:auto;
+  background:#ffffff;
+  color:#1f2937;
+  padding:35px;
+  scrollbar-width:thin;
+}
+
+#content-container{
+  width:100%;
+  max-width:1050px;
+  margin:auto;
+  padding-bottom:70px;
+  line-height:1.75;
+}
+
+#content-container h1{
+  margin-top:0;
+  padding-bottom:12px;
+  color:#1f4f75;
+  border-bottom:2px solid #bfdbfe;
+  font-size:32px;
+}
+
+#content-container h2{
+  margin-top:35px;
+  padding-bottom:8px;
+  color:#0f766e;
+  border-bottom:1px solid #bfdbfe;
+}
+
+#content-container h3{
+  margin-top:28px;
+  color:#14b8a6;
+}
+
+#content-container h4{
+  color:#334155;
+}
+
+#content-container p{
+  margin:13px 0;
+}
+
+#content-container ul,
+#content-container ol{
+  padding-left:28px;
+}
+
+#content-container li{
+  margin:6px 0;
+}
+
+#content-container a{
+  color:#2563eb;
+  text-decoration:none;
+}
+
+#content-container a:hover{
+  text-decoration:underline;
+}
+
+#content-container blockquote{
+  margin:20px 0;
+  padding:12px 18px;
+  border-left:5px solid #14b8a6;
+  background:#eff6ff;
+  color:#334155;
+}
+
+#content-container table{
+  width:100%;
+  margin:20px 0;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:8px;
+  box-shadow:0 1px 4px rgba(15,23,42,.12);
+}
+
+#content-container th,
+#content-container td{
+  padding:11px 13px;
+  text-align:left;
+  border:1px solid #cbd5e1;
+}
+
+#content-container th{
+  color:#ffffff;
+  background:#14b8a6;
+}
+
+#content-container tr:nth-child(even){
+  background:#f8fafc;
+}
+
+#content-container img{
+  max-width:100%;
+  height:auto;
+  border-radius:8px;
+}
+
+/* =========================================================
+   BLOQUES DE CÓDIGO
+========================================================= */
+
+pre{
+  position:relative;
+  margin:22px 0;
+  padding:20px 15px 15px;
+  overflow-x:auto;
+  background:#0f172a;
+  color:#e2e8f0;
+  border:1px solid #1e293b;
+  border-radius:9px;
+  box-shadow:0 4px 12px rgba(15,23,42,.18);
+}
+
+pre code{
+  display:block;
+  padding-top:12px;
+  color:#e2e8f0;
+  background:transparent;
+  font-family:Consolas,Monaco,"Courier New",monospace;
+  font-size:13px;
+  line-height:1.6;
+}
+
+code{
+  padding:2px 5px;
+  color:#be123c;
+  background:#f1f5f9;
+  border-radius:4px;
+  font-family:Consolas,Monaco,"Courier New",monospace;
+}
+
+.copy-button{
+  position:absolute;
+  top:8px;
+  right:8px;
+  margin:0;
+  padding:6px 11px;
+  border:1px solid #475569;
+  border-radius:5px;
+  background:#1e293b;
+  color:#ffffff;
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.copy-button:hover{
+  background:#14b8a6;
+  border-color:#14b8a6;
+}
+
+.copy-button.copied{
+  background:#15803d;
+  border-color:#15803d;
+}
+
+/* =========================================================
+   MENSAJES DE ESTADO
+========================================================= */
+
+.loading-message{
+  padding:20px;
+  color:#1f4f75;
+  background:#eff6ff;
+  border-left:5px solid #14b8a6;
+  border-radius:6px;
+}
+
+.error-box{
+  padding:20px;
+  color:#991b1b;
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  border-left:5px solid #dc2626;
+  border-radius:7px;
+}
+
+.welcome-card{
+  padding:30px;
+  background:linear-gradient(135deg,#eff6ff,#ffffff);
+  border:1px solid #bfdbfe;
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(15,23,42,.08);
+}
+
+.welcome-card h1{
+  color:#1f4f75;
+}
+
+/* =========================================================
+   BOTÓN PARA MOSTRAR EL MENÚ EN MÓVILES
+========================================================= */
+
+#mobile-menu-button{
+  display:none;
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:1001;
+  width:44px;
+  height:44px;
+  margin:0;
+  padding:0;
+  border:none;
+  border-radius:8px;
+  background:#14b8a6;
+  color:#ffffff;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+
+#sidebar-overlay{
+  display:none;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVO
+========================================================= */
+
+@media(max-width:900px){
+  #mobile-menu-button{
+    display:block;
+  }
+
+  #sidebar{
+    position:fixed;
+    top:0;
+    left:-390px;
+    z-index:1000;
+    transition:left .25s ease;
+    box-shadow:8px 0 25px rgba(0,0,0,.4);
+  }
+
+  #sidebar.open{
+    left:0;
+  }
+
+  #sidebar-overlay{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    background:rgba(0,0,0,.55);
+  }
+
+  #sidebar-overlay.visible{
+    display:block;
+  }
+
+  #content{
+    width:100%;
+    padding:75px 22px 30px;
+  }
+}
+
+@media(max-width:500px){
+  .login-box{
+    padding:28px 18px;
+  }
+
+  .login-box h1{
+    font-size:26px;
+  }
+
+  .profile img{
+    width:145px;
+    height:145px;
+  }
+
+  #sidebar{
+    width:88%;
+    min-width:0;
+    left:-100%;
+  }
+
+  #content{
+    padding-left:15px;
+    padding-right:15px;
+  }
+
+  #content-container h1{
+    font-size:26px;
+  }
+}
+
+/* Interfaz de biblioteca 2027; la pantalla inicial original se mantiene intacta. */
+[hidden]{display:none!important}
+#app.unlocked{display:flex}
+#app:not(.unlocked){display:none}
+#app #sidebar{min-width:320px;width:355px}
+#app .sidebar-header{display:flex;justify-content:space-between;align-items:center;gap:7px}
+#app .sidebar-header h2{font-size:18px}
+#app .sidebar-profile{padding:12px 15px}
+#app .sidebar-profile img{width:72px;height:72px}
+#search-box{margin:12px 12px 7px}
+#search-box input{padding:12px!important;background:#111827}
+#search-box label{font-size:12px;color:#cbd5e1;display:block;margin-bottom:5px}
+#menu{padding:4px 10px 20px}
+#menu details{margin:6px 0 10px;border:1px solid #374151;border-radius:8px;background:#252526}
+#menu summary{cursor:pointer;padding:13px 10px;font-size:14px;color:#93c5fd;font-weight:700}
+#menu button{width:100%;background:transparent;border:0;border-left:3px solid transparent;color:#d4d4d4;padding:11px 10px;text-align:left;font-size:14px;cursor:pointer;line-height:1.45}
+#menu button:hover,#menu button:focus-visible{background:#334155;color:white}
+#menu button.active{background:#334155;border-left-color:#5eead4;color:white;font-weight:700}
+#menu button .num{display:inline-block;color:#93c5fd;font-variant-numeric:tabular-nums;margin-right:5px}
+#menu button span{white-space:normal}
+#search-result{font-size:12px;color:#cbd5e1;margin:0 15px 8px;min-height:16px}
+#app #content{padding:25px 35px 70px;scroll-behavior:smooth}
+#appbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid #dbeafe;padding-bottom:14px;max-width:1050px;margin:auto auto 24px}
+#appbar h2{font-size:16px;color:#1f4f75;margin:0}
+#controls{display:flex;gap:6px;flex-wrap:wrap}
+.ui-button{background:#14b8a6;color:white;border:1px solid #0f766e;font-size:13px;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:bold}
+.ui-button.secondary{background:transparent;color:#1f4f75;border:1px solid #93c5fd}
+#app .sidebar-header .ui-button{background:#334155;color:#dbeafe;border-color:#475569}
+.ui-button:disabled{opacity:.45;cursor:not-allowed}
+#toc{margin:0 0 22px;padding:16px;background:#f8fafc;border:1px solid #dbeafe;border-radius:8px}
+#toc summary{cursor:pointer;font-weight:700;color:#1f4f75}
+#toc a{display:block;font-size:14px;margin:6px 0;text-decoration:none;color:#0f766e}
+#toc .depth-3{padding-left:15px}
+#article{overflow-wrap:anywhere}
+#article img{display:block;margin:22px auto}
+#article img[src^="data:image/"]{max-width:100%;max-height:720px}
+#article pre{white-space:pre;overflow-x:auto}
+#article table{display:block;max-width:100%;overflow:auto}
+#chapter-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0;border-top:1px solid #dbeafe;padding-top:16px}
+#chapter-nav button{flex:0 1 auto}
+#bookmode .book-chapter{border-top:2px solid #bfdbfe;padding-top:24px;margin-top:40px}
+.chapter-kicker{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:10px}
+#app.dark #content{background:#111827;color:#dbeafe}
+#app.dark #content-container h1,#app.dark #content-container h2,#app.dark #content-container h3,#app.dark #appbar h2,#app.dark #toc summary{color:#93c5fd}
+#app.dark #content-container h4{color:#cbd5e1}
+#app.dark #content-container table td{border-color:#334155}
+#app.dark #content-container table tr:nth-child(even){background:#1f2937}
+#app.dark #content-container blockquote{background:#1f2937;color:#dbeafe}
+#app.dark #content-container a,#app.dark #toc a{color:#93c5fd}
+#app.dark #toc{background:#1f2937;border-color:#334155}
+#app.dark #content-container code:not(pre code){background:#334155;color:#fda4af}
+#app.dark .ui-button.secondary{color:#dbeafe}
+#app.dark #appbar,#app.dark #chapter-nav{border-color:#334155}
+#app.dark .chapter-kicker{color:#cbd5e1}
+#app.dark #content-container img{background:#f8fafc;padding:5px}
+@media(max-width:900px){#app #sidebar{width:min(355px,88vw);min-width:0;left:-100%}#app #sidebar.open{left:0}#app #content{padding:75px 18px 40px}#appbar{align-items:flex-start}#appbar h2{max-width:100%}#appbar #controls{justify-content:flex-start}#chapter-nav{flex-wrap:wrap}#app #sidebar-overlay.visible{display:block}}
+@media print{#app #sidebar,#appbar,#chapter-nav,#toc,#mobile-menu-button,.copy-button{display:none!important}#app,#app #content{display:block;height:auto;overflow:visible;padding:0;background:white;color:black}#app #content-container{max-width:none;padding:0}pre{white-space:pre-wrap}#login{display:none!important}}
+
+#app .archive-link{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+</head><body>
+<section id="login">
+  <div class="login-box">
+
+    <h1>INABIMA · Biblioteca histórica</h1>
+    <h2>Experiencia profesional · DBA y desarrollo</h2>
+
+    <div class="profile">
+      <img
+        src="https://avatars.githubusercontent.com/u/7384546?v=4"
+        alt="José Alejandro Jiménez Rosa"
+      >
+
+      <p>
+        <strong>José Alejandro Jiménez Rosa</strong><br>
+        Database Administrator y docente universitario<br>
+        SQL Server · PostgreSQL · MongoDB · Oracle
+      </p>
+    </div>
+
+    <p class="login-description">Biblioteca personal de referencia: administración SQL Server, análisis de datos, gestión documental y desarrollo de aplicaciones móviles.</p>
+
+    <div class="login-form">
+
+      <div class="password-container">
+        <input
+          type="password"
+          id="password-input"
+          placeholder="Ingrese la clave de desencriptación"
+          autocomplete="current-password"
+        >
+
+        <button
+          type="button"
+          id="toggle-password"
+          class="toggle-password"
+          aria-label="Mostrar u ocultar contraseña"
+          title="Mostrar u ocultar contraseña"
+        >
+          👁
+        </button>
+      </div>
+
+      <button type="button" id="submit-button">
+        Ingresar a la documentación
+      </button>
+
+      <p id="error-message"></p>
+
+    </div>
+
+  </div>
+</section>
+<div id="app" aria-label="Biblioteca INABIMA" hidden>
+<button id="mobile-menu-button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button><div id="sidebar-overlay"></div>
+<aside id="sidebar"><div class="sidebar-header"><h2>INABIMA · Biblioteca histórica</h2><button class="ui-button" id="lock">Bloquear</button></div>
+<div class="sidebar-profile"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa"><strong>José Alejandro Jiménez Rosa</strong><div class="sidebar-profile-description">Biblioteca técnica personal · Operación, laboratorio e incidentes</div></div>
+<div id="search-box"><label for="chapter-search">Buscar en la biblioteca</label><input id="chapter-search" type="search" placeholder="Buscar capítulo o término…" autocomplete="off"></div><p id="search-result" aria-live="polite"></p><nav class="menu-container" aria-label="Capítulos"><div id="menu"></div></nav><div class="sidebar-footer">Manual operativo y libro técnico</div></aside>
+<main id="content"><header id="appbar"><div><h2 id="mode-title">Manual operativo</h2><span id="chapter-position" class="chapter-kicker"></span></div><div id="controls"><button id="mode-toggle" class="ui-button secondary">Modo libro</button><button id="theme-toggle" class="ui-button secondary">Tema oscuro</button><button id="index-button" class="ui-button secondary">Índice</button></div></header><div id="content-container"><details id="toc" open><summary>Contenido de la sección</summary><nav id="toc-links" aria-label="Índice de sección"></nav></details><div id="article"></div><nav id="chapter-nav"><button id="prev" class="ui-button">← Anterior</button><button id="next" class="ui-button">Siguiente →</button></nav></div></main></div>
+<script src="manual-2027/viewer.js" defer></script>
+</body></html>
+
