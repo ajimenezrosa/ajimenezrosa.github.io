@@ -1,1336 +1,224 @@
-```html
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<title>Oracle - Resolución de Problemas</title>
-
-<!-- Librería para desencriptar los archivos -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-
-<!-- Librería para convertir Markdown a HTML -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
-
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oracle Database · Manual operativo DBA 2027</title>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
 <style>
-/* =========================================================
-   CONFIGURACIÓN GENERAL
-========================================================= */
-
-*{
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#1e1e1e;
-  color:#d4d4d4;
-}
-
-/* =========================================================
-   PANTALLA DE ACCESO
-========================================================= */
-
-#login{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:30px 20px;
-  text-align:center;
-  background:
-    radial-gradient(
-      circle at top,
-      #7f1d1d 0%,
-      #3f1217 35%,
-      #111827 72%,
-      #080b12 100%
-    );
-}
-
-.login-box{
-  width:100%;
-  max-width:730px;
-  padding:40px;
-  background:#1f2937;
-  border:1px solid #4b2a2a;
-  border-radius:16px;
-  box-shadow:
-    0 22px 55px rgba(0,0,0,.6),
-    0 0 0 1px rgba(255,255,255,.03);
-}
-
-.login-box h1{
-  margin:0 0 8px;
-  color:#ffffff;
-  font-size:34px;
-}
-
-.login-box h2{
-  margin:0 0 22px;
-  color:#f87171;
-  font-size:20px;
-  font-weight:normal;
-}
-
-.login-description{
-  max-width:620px;
-  margin:20px auto;
-  color:#cbd5e1;
-  line-height:1.7;
-  font-size:15px;
-}
-
-.profile img{
-  width:180px;
-  height:180px;
-  object-fit:cover;
-  border-radius:50%;
-  margin:12px 0 16px;
-  border:4px solid #dc2626;
-  box-shadow:0 8px 25px rgba(0,0,0,.45);
-}
-
-.profile p{
-  margin:0;
-  color:#fee2e2;
-  line-height:1.6;
-}
-
-.profile strong{
-  color:#ffffff;
-  font-size:18px;
-}
-
-.login-form{
-  max-width:520px;
-  margin:28px auto 0;
-}
-
-.password-container{
-  position:relative;
-}
-
-input[type="password"],
-input[type="text"]{
-  width:100%;
-  padding:14px 48px 14px 15px;
-  border:1px solid #4b5563;
-  border-radius:9px;
-  outline:none;
-  background:#111827;
-  color:#ffffff;
-  font-size:15px;
-  transition:.2s;
-}
-
-input[type="password"]:focus,
-input[type="text"]:focus{
-  border-color:#ef4444;
-  box-shadow:0 0 0 3px rgba(239,68,68,.2);
-}
-
-.toggle-password{
-  position:absolute;
-  top:50%;
-  right:13px;
-  transform:translateY(-50%);
-  margin:0;
-  padding:4px;
-  border:none;
-  background:transparent;
-  color:#94a3b8;
-  font-size:19px;
-  cursor:pointer;
-}
-
-.toggle-password:hover{
-  color:#ffffff;
-  background:transparent;
-}
-
-#submit-button{
-  width:100%;
-  margin-top:14px;
-  padding:13px 24px;
-  border:none;
-  border-radius:9px;
-  background:#b91c1c;
-  color:#ffffff;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
-}
-
-#submit-button:hover{
-  background:#991b1b;
-  transform:translateY(-1px);
-}
-
-#submit-button:active{
-  transform:translateY(0);
-}
-
-#submit-button:disabled{
-  opacity:.7;
-  cursor:not-allowed;
-}
-
-#error-message{
-  min-height:22px;
-  margin:13px 0 0;
-  color:#fca5a5;
-  font-weight:bold;
-  font-size:14px;
-}
-
-/* =========================================================
-   APLICACIÓN PRINCIPAL
-========================================================= */
-
-#app{
-  display:none;
-  width:100%;
-  height:100vh;
-  overflow:hidden;
-}
-
-/* =========================================================
-   MENÚ LATERAL
-========================================================= */
-
-#sidebar{
-  width:390px;
-  min-width:390px;
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-  background:#1e1e1e;
-  color:#d4d4d4;
-  border-right:1px solid #333333;
-  font-family:"Segoe UI",Arial,sans-serif;
-}
-
-.sidebar-header{
-  padding:15px 16px;
-  background:#252526;
-  border-bottom:1px solid #333333;
-}
-
-.sidebar-header h2{
-  margin:0;
-  color:#ffffff;
-  font-size:17px;
-}
-
-.sidebar-profile{
-  padding:18px 15px;
-  text-align:center;
-  background:#1e1e1e;
-  border-bottom:1px solid #333333;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.sidebar-profile img{
-  display:block;
-  width:90px;
-  height:90px;
-  object-fit:cover;
-  margin:0 auto 10px;
-  border-radius:50%;
-  border:3px solid #dc2626;
-}
-
-.sidebar-profile strong{
-  color:#ffffff;
-  font-size:14px;
-}
-
-.sidebar-profile-description{
-  margin-top:8px;
-  color:#9ca3af;
-  font-size:12px;
-}
-
-.folder{
-  padding:11px 15px;
-  background:#252526;
-  color:#f87171;
-  font-weight:bold;
-  font-size:14px;
-  border-bottom:1px solid #333333;
-}
-
-.menu-container{
-  flex:1;
-  overflow-y:auto;
-  scrollbar-width:thin;
-  scrollbar-color:#555555 #1e1e1e;
-}
-
-.menu-container::-webkit-scrollbar{
-  width:10px;
-}
-
-.menu-container::-webkit-scrollbar-track{
-  background:#1e1e1e;
-}
-
-.menu-container::-webkit-scrollbar-thumb{
-  background:#4b4b4b;
-  border-radius:5px;
-}
-
-.menu-container::-webkit-scrollbar-thumb:hover{
-  background:#606060;
-}
-
-#menu{
-  list-style:none;
-  margin:0;
-  padding:4px 0 18px;
-}
-
-#menu li{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 12px 9px 20px;
-  cursor:pointer;
-  font-size:14px;
-  border-left:3px solid transparent;
-  transition:
-    background-color .15s,
-    color .15s,
-    border-color .15s;
-}
-
-#menu li:hover{
-  background:#2a2d2e;
-}
-
-#menu li.active{
-  color:#ffffff;
-  background:#37373d;
-  border-left-color:#dc2626;
-}
-
-.file-icon{
-  width:20px;
-  flex-shrink:0;
-  text-align:center;
-}
-
-.file-name{
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.sidebar-footer{
-  padding:10px 14px;
-  background:#b91c1c;
-  color:#ffffff;
-  font-size:12px;
-  text-align:center;
-}
-
-/* =========================================================
-   CONTENIDO PRINCIPAL
-========================================================= */
-
-#content{
-  flex:1;
-  height:100vh;
-  overflow-y:auto;
-  background:#ffffff;
-  color:#1f2937;
-  padding:35px;
-  scrollbar-width:thin;
-}
-
-#content-container{
-  width:100%;
-  max-width:1050px;
-  margin:auto;
-  padding-bottom:70px;
-  line-height:1.75;
-}
-
-#content-container h1{
-  margin-top:0;
-  padding-bottom:12px;
-  color:#7f1d1d;
-  border-bottom:2px solid #fecaca;
-  font-size:32px;
-}
-
-#content-container h2{
-  margin-top:35px;
-  padding-bottom:8px;
-  color:#b91c1c;
-  border-bottom:1px solid #fecaca;
-}
-
-#content-container h3{
-  margin-top:28px;
-  color:#991b1b;
-}
-
-#content-container h4{
-  color:#4b5563;
-}
-
-#content-container p{
-  margin:13px 0;
-}
-
-#content-container a{
-  color:#b91c1c;
-  text-decoration:none;
-}
-
-#content-container a:hover{
-  text-decoration:underline;
-}
-
-#content-container ul,
-#content-container ol{
-  padding-left:28px;
-}
-
-#content-container li{
-  margin:6px 0;
-}
-
-#content-container blockquote{
-  margin:20px 0;
-  padding:12px 18px;
-  border-left:5px solid #dc2626;
-  background:#fef2f2;
-  color:#4b5563;
-}
-
-#content-container table{
-  width:100%;
-  margin:20px 0;
-  border-collapse:collapse;
-  overflow:hidden;
-  border-radius:8px;
-  box-shadow:0 1px 4px rgba(15,23,42,.12);
-}
-
-#content-container th,
-#content-container td{
-  padding:11px 13px;
-  text-align:left;
-  border:1px solid #d1d5db;
-}
-
-#content-container th{
-  color:#ffffff;
-  background:#991b1b;
-}
-
-#content-container tr:nth-child(even){
-  background:#f9fafb;
-}
-
-#content-container img{
-  max-width:100%;
-  height:auto;
-  border-radius:8px;
-}
-
-/* =========================================================
-   BLOQUES DE CÓDIGO
-========================================================= */
-
-pre{
-  position:relative;
-  margin:22px 0;
-  padding:20px 15px 15px;
-  overflow-x:auto;
-  background:#111827;
-  color:#e5e7eb;
-  border:1px solid #374151;
-  border-radius:9px;
-  box-shadow:0 4px 12px rgba(15,23,42,.18);
-}
-
-pre code{
-  display:block;
-  padding-top:12px;
-  color:#e5e7eb;
-  background:transparent;
-  font-family:Consolas,Monaco,"Courier New",monospace;
-  font-size:13px;
-  line-height:1.6;
-}
-
-code{
-  padding:2px 5px;
-  color:#be123c;
-  background:#f1f5f9;
-  border-radius:4px;
-  font-family:Consolas,Monaco,"Courier New",monospace;
-}
-
-.copy-button{
-  position:absolute;
-  top:8px;
-  right:8px;
-  margin:0;
-  padding:6px 11px;
-  border:1px solid #4b5563;
-  border-radius:5px;
-  background:#1f2937;
-  color:#ffffff;
-  font-size:12px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.copy-button:hover{
-  background:#b91c1c;
-  border-color:#b91c1c;
-}
-
-.copy-button.copied{
-  background:#15803d;
-  border-color:#15803d;
-}
-
-/* =========================================================
-   MENSAJES DE ESTADO
-========================================================= */
-
-.loading-message{
-  padding:20px;
-  color:#991b1b;
-  background:#fef2f2;
-  border-left:5px solid #dc2626;
-  border-radius:6px;
-}
-
-.error-box{
-  padding:20px;
-  color:#991b1b;
-  background:#fef2f2;
-  border:1px solid #fecaca;
-  border-left:5px solid #dc2626;
-  border-radius:7px;
-}
-
-.welcome-card{
-  padding:30px;
-  background:linear-gradient(135deg,#fef2f2,#ffffff);
-  border:1px solid #fecaca;
-  border-radius:12px;
-  box-shadow:0 8px 25px rgba(15,23,42,.08);
-}
-
-.welcome-card h1{
-  color:#7f1d1d;
-}
-
-/* =========================================================
-   BOTÓN PARA MOSTRAR EL MENÚ EN MÓVILES
-========================================================= */
-
-#mobile-menu-button{
-  display:none;
-  position:fixed;
-  top:12px;
-  left:12px;
-  z-index:1001;
-  width:44px;
-  height:44px;
-  margin:0;
-  padding:0;
-  border:none;
-  border-radius:8px;
-  background:#b91c1c;
-  color:#ffffff;
-  font-size:22px;
-  cursor:pointer;
-  box-shadow:0 4px 12px rgba(0,0,0,.3);
-}
-
-#sidebar-overlay{
-  display:none;
-}
-
-/* =========================================================
-   DISEÑO RESPONSIVO
-========================================================= */
-
-@media(max-width:900px){
-  #mobile-menu-button{
-    display:block;
-  }
-
-  #sidebar{
-    position:fixed;
-    top:0;
-    left:-390px;
-    z-index:1000;
-    transition:left .25s ease;
-    box-shadow:8px 0 25px rgba(0,0,0,.4);
-  }
-
-  #sidebar.open{
-    left:0;
-  }
-
-  #sidebar-overlay{
-    position:fixed;
-    inset:0;
-    z-index:999;
-    background:rgba(0,0,0,.55);
-  }
-
-  #sidebar-overlay.visible{
-    display:block;
-  }
-
-  #content{
-    width:100%;
-    padding:75px 22px 30px;
-  }
-}
-
-@media(max-width:500px){
-  .login-box{
-    padding:28px 18px;
-  }
-
-  .login-box h1{
-    font-size:26px;
-  }
-
-  .profile img{
-    width:145px;
-    height:145px;
-  }
-
-  #sidebar{
-    width:88%;
-    min-width:0;
-    left:-100%;
-  }
-
-  #content{
-    padding-left:15px;
-    padding-right:15px;
-  }
-
-  #content-container h1{
-    font-size:26px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- =======================================================
-     PANTALLA DE ACCESO
-======================================================= -->
-
-<section id="login">
-  <div class="login-box">
-
-    <h1>Oracle Database</h1>
-    <h2>Resolución de Problemas y Administración</h2>
-
-    <div class="profile">
-      <img
-        src="https://avatars.githubusercontent.com/u/7384546?v=4"
-        alt="José Alejandro Jiménez Rosa"
-      >
-
-      <p>
-        <strong>José Alejandro Jiménez Rosa</strong><br>
-        Database Administrator y docente universitario<br>
-        SQL Server · PostgreSQL · MongoDB · Oracle
-      </p>
-    </div>
-
-    <p class="login-description">
-      Guía técnica para la instalación, administración,
-      respaldo, recuperación, seguridad, monitoreo,
-      optimización y alta disponibilidad de Oracle Database.
-    </p>
-
-    <div class="login-form">
-
-      <div class="password-container">
-        <input
-          type="password"
-          id="password-input"
-          placeholder="Ingrese la clave de desencriptación"
-          autocomplete="current-password"
-        >
-
-        <button
-          type="button"
-          id="toggle-password"
-          class="toggle-password"
-          aria-label="Mostrar u ocultar contraseña"
-          title="Mostrar u ocultar contraseña"
-        >
-          👁
-        </button>
-      </div>
-
-      <button type="button" id="submit-button">
-        Ingresar a la documentación
-      </button>
-
-      <p id="error-message"></p>
-
-    </div>
-
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--edge:#2c3b51;--text:#e3edf9;--muted:#a8bed5;--accent:#49d7cf;--blue:#89a8ff;--warn:#f4cc80}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+button,input{font:inherit}button{cursor:pointer;color:var(--text);background:#1b3048;border:1px solid #3b536c;border-radius:9px;padding:8px 12px}button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(--accent)}a{color:#91c6ff}
+header{padding:18px 25px;background:#101c2d;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:13px;align-items:center}.badge{flex:none;border-radius:14px;width:47px;height:47px;display:grid;place-items:center;background:linear-gradient(145deg,#3152c9,#007b82);color:white;font-weight:850;font-size:16px}
+h1.brandtitle{font-size:19px;margin:0;line-height:1.2}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+#shell{display:grid;grid-template-columns:minmax(265px,335px) minmax(0,1fr);min-height:calc(100vh - 84px)}
+aside{border-right:1px solid var(--edge);background:#101a2a;padding:16px;position:sticky;top:0;height:100vh;overflow:auto}
+.search{width:100%;background:#08121e;color:var(--text);border:1px solid #3b5066;border-radius:9px;padding:10px}
+.controls{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.controls button{font-size:12px;padding:5px 8px}
+details.group{border:1px solid var(--edge);background:#17243a;border-radius:9px;margin:8px 0}
+details.group summary{padding:11px 10px;cursor:pointer;font-weight:650;color:#dce8fc;font-size:13px}
+details.group button{display:block;text-align:left;width:100%;border:0;background:transparent;padding:8px 11px;font-size:13px;border-radius:0;color:#bdd0e7;border-top:1px solid #2a3b50}
+details.group button.active{color:white;background:#27466a;border-left:3px solid var(--accent)}
+details.group button:hover{background:#20374d}.done{color:var(--accent)}.historico{color:#c5ad81}.count{color:var(--muted);font-size:12px}progress{width:100%;height:10px;accent-color:var(--accent)}
+main{padding:24px clamp(18px,4vw,55px);min-width:0;max-width:1250px;width:100%;margin:auto;align-self:start}
+#status{font-size:13px;color:var(--muted);margin-bottom:8px}#article{min-height:240px}#article h1{font-size:clamp(23px,3.3vw,35px);line-height:1.25;margin:.6em 0 .8em}#article h2{margin:1.65em 0 .5em;padding-bottom:7px;border-bottom:1px solid var(--edge);font-size:24px;line-height:1.3}#article h3{font-size:18px;margin:1.3em 0 .5em;color:#add0fe}
+#article img{display:block;max-width:100%;height:auto;margin:16px auto;border:1px solid var(--edge);border-radius:12px}
+#article li{margin:5px 0}#article table{border-collapse:collapse;width:100%;font-size:14px}#article th,#article td{border:1px solid var(--edge);padding:9px;vertical-align:top}#article th{background:#223853;color:#e4efff;text-align:left}.table-scroll{overflow:auto;margin:14px 0}
+#article pre{background:#070e19;border:1px solid #33475c;border-radius:10px;padding:18px;white-space:pre;overflow:auto;line-height:1.5;tab-size:4;margin-top:5px}code{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b2e8dd}#article blockquote{border-left:4px solid var(--warn);padding:8px 13px;margin:12px 0;background:#27251f}
+.copyrow{display:flex;justify-content:flex-end;margin-top:14px}.copyrow button{font-size:12px;padding:5px 9px}#toc{background:#15263a;border:1px solid var(--edge);padding:12px 15px;border-radius:12px;margin:12px 0;max-height:260px;overflow:auto}#toc a{display:block;font-size:13px}
+.notice{border:1px solid #705731;background:#2b271e;color:#f4ddb4;padding:12px 15px;border-radius:10px;margin:12px 0}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.bar button{font-size:13px}.bar .spacer{flex:1}
+#gate{max-width:560px;margin:12vh auto;padding:28px;background:#131f31;border:1px solid var(--edge);border-radius:18px}.gatewrap{padding:20px}#gate h2{font-size:26px;margin-top:0}#gate label{display:block;color:var(--muted)}#pass{width:100%;padding:12px;margin:6px 0 10px;background:#091420;border:1px solid #3d546b;color:white;border-radius:9px}#error{min-height:25px;color:#ffad9f}.hide{display:none!important}
+@media(max-width:800px){header{padding:12px}.brandtitle{font-size:17px}#shell{display:block}aside{position:relative;height:auto;max-height:53vh;border-right:0;border-bottom:1px solid var(--edge)}main{padding:15px}#gate{margin:5vh auto}}
+@media print{header,aside,#toc,.bar,#status,.copyrow,.notice,#navtoggle{display:none!important}#shell{display:block}body,main,#article{background:white;color:black}#article pre{background:#f4f4f4;color:black;white-space:pre-wrap}code,a{color:black}#article th{background:#eee;color:black}}
+
+
+/* Identidad visual personal: misma portada y retrato del portal original. */
+body.locked{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1a2f4b 0%,#152032 51%,#101622 100%)}
+body.locked>header{display:none}
+body.locked .gatewrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+#gate{width:100%;max-width:480px;margin:0;padding:26px 35px 24px;border:1px solid #354354;border-radius:12px;background:#1e2836;box-shadow:0 14px 36px rgba(0,0,0,.28);text-align:center}
+#gate h2{font-size:22px;line-height:1.35;color:#fff;margin:0 0 1px;font-weight:750}
+#gate .gate-subtitle{margin:0 0 21px;color:#69aafc;font-size:13px}
+.gate-profile img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:2px solid #2e6df1;display:block;margin:0 auto 8px;box-shadow:0 7px 18px rgba(0,0,0,.25)}
+.gate-profile strong{display:block;font-size:13px;line-height:1.5;color:#f6f8fd}
+.gate-profile .credentials{font-size:11px;font-weight:400;color:#dde7f5;line-height:1.55}
+#gate .gate-description{font-size:11px;color:#c4d0df;line-height:1.65;margin:15px 0 19px}
+#gate #unlock{max-width:346px;margin:0 auto}
+.password-field{position:relative;width:100%}
+#gate #pass{width:100%;height:33px;color:#132033;background:#e8effc;border:1px solid #788ba8;border-radius:6px;padding:6px 35px 6px 10px;font-size:12px;margin:0;outline-color:#6fa1ff;color-scheme:light}
+#gate #showpass{position:absolute;right:2px;top:1px;width:33px;height:31px;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:transparent;color:#586b80;font-size:15px}
+#gate #enter{display:block;width:100%;margin-top:10px;background:#245deb;border:1px solid #3878ff;color:white;border-radius:6px;padding:7px 10px;font-weight:700;font-size:11px;min-height:30px}
+#gate #enter:hover{background:#3470f9}
+#gate #error{margin:5px 0 0;min-height:18px;font-size:11px}
+#gate .gate-footer{font-size:10px;line-height:1.5;color:#aebdd0;margin-top:4px}
+#gate .gate-footer a{color:#8fbdff}
+.sidebar-author{display:flex;align-items:center;gap:10px;margin:0 0 15px;padding:11px 10px;border:1px solid #31445c;border-radius:10px;background:#162439}
+.sidebar-author img{width:49px;height:49px;object-fit:cover;border-radius:50%;border:2px solid #448bfd;flex:none}
+.sidebar-author strong{display:block;color:#f0f6ff;font-size:12px;line-height:1.45}
+.sidebar-author small{display:block;font-size:10px;color:#b6cde6;line-height:1.45}
+@media(max-width:500px){body.locked .gatewrap{padding:14px}#gate{padding:25px 19px 19px}.gate-profile img{width:112px;height:112px}}
+
+
+#article .checkrow{list-style:none;margin:6px 0}#article .runcheck{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle;margin-right:7px}#article figure{margin:15px 0}#article article>header,#article article>footer{font-size:12px;color:var(--muted);display:block;padding:7px 0;background:transparent;border:0}#article input[type="text"],#article input[type="password"]{display:none}
+
+/* Lectura clara similar al visor original, con modo nocturno opcional. */
+main.reader-light{background:#f7faff;color:#25354b;border-radius:0 0 15px 15px;box-shadow:0 7px 24px #07111e40}
+main.reader-light #status,main.reader-light .count{color:#51647d}
+main.reader-light #article h1{color:#15366b} main.reader-light #article h2{color:#1d4b86;border-bottom-color:#d7e4f3} main.reader-light #article h3{color:#265994}
+main.reader-light #article a{color:#195cba} main.reader-light #article td,main.reader-light #article th{border-color:#d4e2f1} main.reader-light #article th{background:#e3edf9;color:#173e72}
+main.reader-light #article code:not(pre code){color:#185b65;background:#e6f2f3;padding:1px 3px;border-radius:3px}
+main.reader-light #article article>header,main.reader-light #article article>footer{color:#58708d}
+main.reader-light #toc{background:#eaf3ff;border-color:#cadcf3;color:#284e79} main.reader-light #toc a{color:#1d5cae}
+main.reader-light .notice{background:#fff7e5;border-color:#e5bd70;color:#754c08}
+#article .visual-reference{margin:20px 0;padding:14px;border:1px solid #32546e;background:#14283d;border-radius:11px}
+#article .visual-reference h3{margin:0 0 8px}
+#article .visual-note{font-size:13px;color:#afc8de}
+#article .lab-figure{margin:14px 0;padding:13px;border:1px solid #3a536a;background:#101e30;border-radius:11px}
+#article .lab-figure img{max-width:100%;max-height:650px;object-fit:contain;margin:0 auto 12px;background:#fff;border:1px solid #dce3ed;border-radius:6px}
+#article .lab-figure figcaption{display:grid;gap:5px;font-size:14px;line-height:1.55}
+#article .lab-figure small{font-size:12px;color:#a9c1d8}
+#article .atlas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+#article .atlas-grid .lab-figure{margin:0}
+#article .atlas-grid .lab-figure img{width:100%;height:200px;object-fit:contain}
+main.reader-light #article .visual-reference{background:#ebf4ff;border-color:#c6daef}
+main.reader-light #article .visual-note{color:#4d6883}
+main.reader-light #article .lab-figure{background:#fff;border-color:#ccdbea}
+main.reader-light #article .lab-figure small{color:#526e8a}
+#article img[role=button]{cursor:zoom-in}
+#article img[role=button]:focus-visible{outline:3px solid #2995e2;outline-offset:3px}
+#imageZoom{max-width:min(96vw,1200px);width:fit-content;max-height:94vh;padding:14px;border:1px solid #477198;border-radius:14px;background:#101c2b;color:#e7f2ff}
+#imageZoom::backdrop{background:#06101deb}
+#imageZoom .zoom-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px}
+#imageZoom .zoom-bar strong{font-size:14px}
+#zoomImg{display:block;max-width:100%;max-height:77vh;object-fit:contain;background:#fff;margin:auto;border-radius:8px}
+#zoomCaption{font-size:13px;line-height:1.5;max-width:1000px;color:#c1d5e9}
+@media print{main.reader-light{box-shadow:none}#imageZoom{display:none!important}#article .lab-figure{break-inside:avoid}}
+
+
+/* Identidad Oracle: reproducir dimensiones, tipografía y colores de la portada original. */
+:root{--bg:#111827;--panel:#1f2937;--edge:#3b3f49;--text:#e5e7eb;--muted:#cbd5e1;--accent:#f87171;--blue:#fca5a5;--warn:#fbbf24}
+body{font-family:Arial,sans-serif;font-size:17px;line-height:1.65}
+body.locked{background:#080b12}
+body.locked .gatewrap{min-height:100vh;background:radial-gradient(circle at top,#7f1d1d 0%,#3f1217 35%,#111827 72%,#080b12 100%);padding:30px 20px}
+#gate{width:100%;max-width:730px;padding:40px;background:#1f2937;border:1px solid #4b2a2a;border-radius:16px;box-shadow:0 22px 55px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);margin:0}
+#gate h2{margin:0 0 8px;color:#fff;font-size:34px;line-height:1.2;font-weight:700}
+#gate .gate-subtitle{margin:0 0 22px;color:#f87171;font-size:20px;line-height:1.35;font-weight:normal}
+.gate-profile img{display:block;width:180px;height:180px;object-fit:cover;border-radius:50%;margin:12px auto 16px;border:4px solid #dc2626;box-shadow:0 8px 25px rgba(0,0,0,.45)}
+.gate-profile strong{color:#fff;font-size:18px;line-height:1.6}
+.gate-profile .credentials{color:#fee2e2;line-height:1.6;font-size:16px}
+#gate .gate-description{max-width:620px;margin:20px auto;color:#cbd5e1;line-height:1.7;font-size:15px}
+#gate #unlock{max-width:520px;margin:28px auto 0}
+#gate #pass{width:100%;height:auto;min-height:49px;padding:14px 48px 14px 15px;border:1px solid #4b5563;border-radius:9px;background:#111827;color:#fff;font-size:15px;outline:none;color-scheme:dark}
+#gate #pass:focus{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}
+#gate #showpass{right:13px;top:50%;transform:translateY(-50%);height:35px;width:35px;border:0;background:transparent;color:#94a3b8}
+#gate #showpass:hover{color:white;background:transparent}
+#gate #enter{width:100%;margin-top:14px;padding:13px 24px;border:0;border-radius:9px;background:#b91c1c;color:white;font-size:15px;font-weight:bold;min-height:46px;transition:.2s}
+#gate #enter:hover{background:#991b1b;transform:translateY(-1px)}
+#gate #enter:disabled{opacity:.7;cursor:not-allowed}
+#gate #error{min-height:22px;margin:13px 0 0;color:#fca5a5;font-weight:bold;font-size:14px}
+#gate .gate-footer{font-size:12px;color:#cbd5e1;line-height:1.5}
+header{background:#1f2937}.badge{background:linear-gradient(145deg,#b91c1c,#7f1d1d);font-size:15px}
+h1.brandtitle{font-size:25px}.sub{font-size:14px;color:#cbd5e1}
+#shell{grid-template-columns:minmax(285px,350px) minmax(0,1fr)}
+aside{background:#111827;padding:18px}
+.search{font-size:15px;background:#0b1220;border-color:#4b5563}
+button{background:#303a48;border-color:#4b5563}
+details.group{background:#1f2937;border-color:#4b5563}
+details.group summary{font-size:15px;color:#fecaca}
+details.group button{font-size:14px;color:#e5e7eb;border-top-color:#374151}
+details.group button.active{background:#7f1d1d;border-left:3px solid #f87171}
+details.group button:hover{background:#374151}
+.sidebar-author{background:#1f2937;border-color:#4b2a2a}
+.sidebar-author img{width:66px;height:66px;border-color:#dc2626}
+.sidebar-author strong{font-size:14px}.sidebar-author small{font-size:12px;color:#d1d5db}
+main{max-width:1550px;padding:32px clamp(20px,3vw,48px)}
+main.reader-light{background:#fff;color:#273244}
+main.reader-light #article h1,main.reader-light #article h2{color:#7f1d1d}
+main.reader-light #article h2{border-color:#f3d4d4}
+main.reader-light #article h3{color:#991b1b}
+main.reader-light #article a{color:#9f1239;text-decoration:underline}
+main.reader-light #article th{background:#fef2f2;color:#7f1d1d}
+main.reader-light #article td,main.reader-light #article th{border-color:#e5d9d9}
+main.reader-light #article code:not(pre code){color:#9f1239;background:#fef2f2}
+main.reader-light #article blockquote{background:#fff7ed;color:#78350f}
+main.reader-light #toc{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+main.reader-light #toc a{color:#9f1239}
+#article{font-size:17px}#article h1{font-size:clamp(27px,3.5vw,39px);color:#fecaca}
+#article h2{font-size:28px}#article h3{font-size:22px;color:#fca5a5}
+#article table{font-size:15px}#article code{font-size:15px}
+#article .lab-figure img{width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;cursor:zoom-in}
+#article .lab-figure figcaption{font-size:15px;text-align:center}
+#imageZoom{max-width:min(96vw,1600px)}
+#toc a,#status,.bar button{font-size:15px}
+@media(max-width:800px){#shell{display:block}header{padding:12px}h1.brandtitle{font-size:19px}main{padding:17px}#article{font-size:16px}#gate{padding:28px 20px}#gate h2{font-size:28px}#gate .gate-subtitle{font-size:18px}.gate-profile img{width:145px;height:145px}}
+
+</style></head><body class="locked">
+<header><div class="brand"><div class="badge">ORA</div><div><h1 class="brandtitle">Oracle Database · Manual operativo DBA 2027</h1><div class="sub">Biblioteca técnica personal · José Alejandro Jiménez Rosa</div></div></div><button id="navtoggle" class="hide" type="button">Índice</button><button id="lock" class="hide" type="button">Bloquear</button></header>
+<div class="gatewrap" id="gatewrap">
+<section id="gate" aria-labelledby="gate-title">
+  <h2 id="gate-title">Oracle Database</h2>
+  <p class="gate-subtitle">Resolución de Problemas y Administración</p>
+  <div class="gate-profile">
+    <img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="180" height="180" referrerpolicy="no-referrer">
+    <strong>José Alejandro Jiménez Rosa</strong>
+    <div class="credentials">Database Administrator y docente universitario<br>SQL Server · PostgreSQL · MongoDB · Oracle</div>
   </div>
-</section>
-
-<!-- =======================================================
-     APLICACIÓN PRINCIPAL
-======================================================= -->
-
-<div id="app">
-
-  <button
-    type="button"
-    id="mobile-menu-button"
-    aria-label="Abrir menú"
-    title="Abrir menú"
-  >
-    ☰
-  </button>
-
-  <div id="sidebar-overlay"></div>
-
-  <aside id="sidebar">
-
-    <div class="sidebar-header">
-      <h2>🔴 Oracle Database</h2>
-    </div>
-
-    <div class="sidebar-profile">
-      <img
-        src="https://avatars.githubusercontent.com/u/7384546?v=4"
-        alt="José Alejandro Jiménez Rosa"
-      >
-
-      <strong>José Alejandro Jiménez Rosa</strong><br>
-      Database Administrator<br>
-      SQL Server · PostgreSQL · MongoDB · Oracle
-
-      <div class="sidebar-profile-description">
-        Instalación, administración, RMAN, Data Pump,
-        rendimiento, seguridad, RAC y Linux para Oracle.
-      </div>
-    </div>
-
-    <div class="folder">
-      📂 Oracle-Resolucion-Problemas
-    </div>
-
-    <div class="menu-container">
-      <ul id="menu"></ul>
-    </div>
-
-    <div class="sidebar-footer">
-      Oracle Database Knowledge Base
-    </div>
-
-  </aside>
-
-  <main id="content">
-    <div id="content-container">
-
-      <div class="welcome-card">
-        <h1>Bienvenido</h1>
-
-        <p>
-          Seleccione una categoría del menú lateral para consultar
-          la documentación técnica de Oracle Database.
-        </p>
-
-        <ul>
-          <li>Instalación de Oracle Database en Linux y Docker.</li>
-          <li>Administración de usuarios, roles y privilegios.</li>
-          <li>Tablespaces, datafiles y almacenamiento.</li>
-          <li>Backup y recuperación mediante RMAN.</li>
-          <li>Exportación e importación con Data Pump.</li>
-          <li>Performance, índices y optimización.</li>
-          <li>Oracle RAC y alta disponibilidad.</li>
-          <li>Consultas de administración con vistas dinámicas.</li>
-        </ul>
-      </div>
-
-    </div>
-  </main>
-
-</div>
-
+  <p class="gate-description">Guía técnica para la instalación, administración, respaldo, recuperación, seguridad, monitoreo, optimización y alta disponibilidad de Oracle Database.</p>
+  <form id="unlock">
+    <div class="password-field"><input id="pass" type="password" aria-label="Clave de desencriptación" placeholder="Ingrese la clave de desencriptación" autocomplete="current-password" required><button type="button" id="showpass" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <button type="submit" id="enter">Ingresar a la documentación</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <div class="gate-footer">Oracle DBA 2027 · Biblioteca técnica personal<br>Cifrado local: no sustituye permisos de servidor.</div>
+</section></div>
+<div id="shell" class="hide"><aside id="sidebar"><div class="sidebar-author"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa" width="66" height="66" referrerpolicy="no-referrer"><div><strong>José Alejandro Jiménez Rosa</strong><small>Database Administrator y docente universitario</small><small>SQL Server · PostgreSQL · MongoDB · Oracle</small></div></div><label for="search" class="count">Buscar en títulos y temas</label><input id="search" class="search" type="search" placeholder="Ej. ORA-12514, RMAN, FRA, ASM…"><div class="controls"><button id="expand">Expandir</button><button id="collapse">Contraer</button><button id="home">Inicio</button></div><div id="progressLabel" class="count"></div><progress id="progress" value="0" max="27"></progress><nav id="nav" aria-label="Índice"></nav><div class="sub">Avance local de los 27 capítulos. No acredita ejecución de tareas. Los checks operativos duran solo la sesión.</div></aside>
+<main class="reader-light" id="reader"><div id="status" role="status"></div><div class="bar"><button id="prev">← Anterior</button><button id="next">Siguiente →</button><span class="spacer"></span><button id="complete">Marcar leído</button><button id="resetChecks" type="button" class="hide">Reiniciar checks</button><button id="theme" type="button" aria-pressed="false">Vista oscura</button><button id="print">Imprimir</button></div><div id="warning" class="notice hide"></div><details id="toc" class="hide"><summary>Índice del documento</summary><div id="tocItems"></div></details><article id="article" aria-live="polite"></article><div class="bar"><button id="top">↑ Volver arriba</button></div></main></div>
+<dialog id="imageZoom" aria-labelledby="zoomTitle"><div class="zoom-bar"><strong id="zoomTitle">Vista ampliada</strong><button id="closeZoom" type="button">Cerrar ×</button></div><img id="zoomImg" alt=""><p id="zoomCaption"></p></dialog>
 <script>
-/* =========================================================
-   LISTA DE DOCUMENTOS CIFRADOS
-========================================================= */
-
-const files = [
-  {
-    title: "Introducción a Oracle",
-    icon: "📘",
-    file: "01_IntroduccionOracle.enc.txt"
-  },
-  {
-    title: "Oracle Database 21c XE en Oracle Linux y Azure",
-    icon: "☁️",
-    file: "01_instalarlinuxazure.enc.txt"
-  },
-  {
-    title: "Instalación del Servidor Oracle",
-    icon: "🖥️",
-    file: "02_InstalacionServidor.enc.txt"
-  },
-  {
-    title: "Oracle Database 18c XE en CentOS 7",
-    icon: "🖥️",
-    file: "02_Guía de Instalación de Oracle Database 18c XE en CentOS 7.enc.txt"
-  },
-  {
-    title: "Oracle Database 23ai en Fedora",
-    icon: "🖥️",
-    file: "02_instalacionOracle23aienfedora32.enc.txt"
-  },
-  {
-    title: "Instalación de Oracle en Docker",
-    icon: "🐳",
-    file: "01_instalarlinuxazure.enc.txt"
-  },
-    {
-    title: "Instalación de Oracle en Dockerlab",
-    icon: "🐳",
-    file: "Oracle_Fedora_Podman_Lab_Documentation.enc.txt"
-  },
-  {
-    title: "Backup y Recuperación",
-    icon: "💾",
-    file: "03_BackupyRecuperacion.enc.txt"
-  },
-  {
-    title: "Administración de Usuarios y Roles",
-    icon: "👥",
-    file: "04_AdministracionUsuariosRoles.enc.txt"
-  },
-  {
-    title: "Tablespaces y Datafiles",
-    icon: "📂",
-    file: "05_TablespacesDatafiles.enc.txt"
-  },
-  {
-    title: "Seguimiento de Performance",
-    icon: "📊",
-    file: "06_SeguimientoPerformance.enc.txt"
-  },
-  {
-    title: "Índices y Optimización",
-    icon: "⚙️",
-    file: "07_IndicesyOptimizacion.enc.txt"
-  },
-  {
-    title: "Exportación e Importación con Data Pump",
-    icon: "🧰",
-    file: "08_ExportImportDatapump.enc.txt"
-  },
-  {
-    title: "RMAN y Backups Avanzados",
-    icon: "🛡️",
-    file: "09_RMANBackup.enc.txt"
-  },
-  {
-    title: "Oracle RAC y Alta Disponibilidad",
-    icon: "🌐",
-    file: "10_OracleRACyAltaDisponibilidad.enc.txt"
-  },
-  {
-    title: "Consultas SQL Útiles",
-    icon: "📑",
-    file: "11_ConsultasSQLUtiles.enc.txt"
-  },
-  {
-    title: "Más Consultas SQL Útiles",
-    icon: "📑",
-    file: "11_ConsultasSQLUtiles2.enc.txt"
-  },
-  {
-    title: "Recursos Externos y Manuales",
-    icon: "📚",
-    file: "12_RecursosExternosOracle.enc.txt"
-  },
-  {
-    title: "Administración de Linux para Oracle",
-    icon: "🐧",
-    file: "13_administracionLInuxOracle.enc.txt"
-  },
-  {
-    title: "Administración con Vistas Dinámicas V$",
-    icon: "📚",
-    file: "14_Manual de Administración de Oracle con Vistas Dinámicas (V$)').enc.txt"
-  },
-   {
-    title: "Instalacion de ORACLE RAC",
-    icon: "📚",
-    file: "oraclerac.enc.txt"
-  }
- 
-
-];
-
-/* =========================================================
-   REFERENCIAS DEL DOM
-========================================================= */
-
-const login = document.getElementById("login");
-const app = document.getElementById("app");
-
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebar-overlay");
-const mobileMenuButton = document.getElementById("mobile-menu-button");
-
-const menu = document.getElementById("menu");
-const content = document.getElementById("content-container");
-const contentArea = document.getElementById("content");
-
-const passwordInput = document.getElementById("password-input");
-const submitButton = document.getElementById("submit-button");
-const togglePasswordButton = document.getElementById("toggle-password");
-const errorMessage = document.getElementById("error-message");
-
-let password = "";
-let activeFile = null;
-
-/* =========================================================
-   CONFIGURACIÓN DE SHOWDOWN
-========================================================= */
-
-const converter = new showdown.Converter({
-  tables: true,
-  strikethrough: true,
-  tasklists: true,
-  ghCodeBlocks: true,
-  simplifiedAutoLink: true,
-  openLinksInNewWindow: true,
-  emoji: true
+"use strict";
+window.addEventListener("DOMContentLoaded",()=>{
+const GROUPS=[{"name":"Inicio","items":[{"title":"Índice maestro · Seleccionar procedimiento","file":"ORA_00_Indice.md","kind":"index"}]},{"name":"Fundamentos","items":[{"title":"01 · Arquitectura, versiones y multitenant","file":"ORA_01_Arquitectura.md","kind":"manual","note":"Comprender instancia, base de datos y servicios antes de intervenir."}]},{"name":"Instalación","items":[{"title":"02 · Instalación soportada en Linux: Oracle 19c","file":"ORA_02_Instalacion_Linux.md","kind":"manual","note":"De un host limpio a una CDB accesible, sin atajos de instalación no soportados."},{"title":"03 · Laboratorio Oracle Free en Fedora o Linux con Podman","file":"ORA_03_Free_Podman.md","kind":"manual","note":"Practicar localmente sin tarjetas ni forzar RPM de otra distribución."}]},{"name":"Administración diaria","items":[{"title":"04 · Operación de CDB/PDB y postinstalación","file":"ORA_04_CDB_PDB.md","kind":"manual","note":"Abrir, cerrar, administrar y comprobar contenedores sin confundir el contexto."},{"title":"05 · Listener, servicios, TNS y conectividad","file":"ORA_05_Listener_Red.md","kind":"manual","note":"Diagnosticar desde el host hasta el servicio, sin reiniciar a ciegas."},{"title":"06 · Usuarios, roles, auditoría y cifrado","file":"ORA_06_Seguridad.md","kind":"manual","note":"Crear accesos mínimos y revocables, proteger secretos y verificar auditoría."},{"title":"07 · Tablespaces, datafiles y capacidad","file":"ORA_07_Tablespaces_Storage.md","kind":"manual","note":"Distinguir espacio lógico, autoextend, espacio físico e índices/segmentos."},{"title":"08 · Redo, ARCHIVELOG, FRA, UNDO y TEMP","file":"ORA_08_Redo_Undo_TEMP.md","kind":"manual","note":"Evitar ORA-00257, ORA-01555, ORA-01652 y crecimiento descontrolado."},{"title":"09 · Checklist diario y consultas de salud","file":"ORA_09_Health_Check.md","kind":"manual","note":"Una revisión repetible en 10–15 minutos, con seguimiento de excepciones."}]},{"name":"Rendimiento","items":[{"title":"10 · Diagnóstico de rendimiento, CPU, I/O y waits","file":"ORA_10_Performance.md","kind":"manual","note":"Localizar el cuello real a partir de síntomas y deltas, antes de modificar parámetros."},{"title":"11 · Índices, estadísticas y planes de ejecución","file":"ORA_11_Indices_Estadisticas.md","kind":"manual","note":"Optimizar por evidencia y no por reglas fijas de fragmentación."}]},{"name":"Backup y recuperación","items":[{"title":"12 · RMAN: estrategia, backups e integridad","file":"ORA_12_RMAN_Backup.md","kind":"manual","note":"Definir respaldo recuperable con retención y pruebas, no solo jobs exitosos."},{"title":"13 · Restore, recover, PITR y pruebas de recuperación","file":"ORA_13_Restore_PITR.md","kind":"manual","note":"Recuperar al punto adecuado sin destruir la única copia ni abrir otra primaria."},{"title":"14 · Exportación, importación y migración lógica (Data Pump)","file":"ORA_14_Data_Pump.md","kind":"manual","note":"Transferir esquemas, tablas y metadatos con una prueba antes del cambio."}]},{"name":"Alta disponibilidad","items":[{"title":"15 · Data Guard físico: configuración, lag y roles","file":"ORA_15_Data_Guard.md","kind":"manual","note":"Crear y operar standby sin confundir replicación, backup y clúster."},{"title":"16 · RAC, Grid Infrastructure, ASM y Oracle Restart","file":"ORA_16_RAC_ASM.md","kind":"manual","note":"Instalar y diagnosticar HA local sin manipular recursos o discos a ciegas."}]},{"name":"Mantenimiento","items":[{"title":"17 · RU, OPatch, datapatch y upgrade de versión","file":"ORA_17_Parches_Upgrade.md","kind":"manual","note":"Planificar actualización sin perder posibilidad de retorno ni omitir el diccionario."},{"title":"18 · Linux, ADR, logs y servicios de Oracle","file":"ORA_18_Linux_ADR.md","kind":"manual","note":"Encontrar fallas de SO y registro sin deshabilitar controles ni perder evidencias."},{"title":"23 · Scheduler, automatización y reportes DBA","file":"ORA_23_Jobs_Automatizacion.md","kind":"manual","note":"Programar tareas seguras, revisar fallas y mantener evidencia."},{"title":"24 · Migración, clonación, cutover y retorno","file":"ORA_24_Migracion.md","kind":"manual","note":"Migrar datos y servicios con control de cambios, comparación y retorno comprobables."}]},{"name":"Solución de problemas","items":[{"title":"19 · Runbook: ORA-12514, 12541, 12154, 01017 y 28000","file":"ORA_19_Conexion_Incidentes.md","kind":"manual","note":"Resolver conectividad y autenticación con árbol de decisiones."},{"title":"20 · Runbook: ORA-00257, 19809, 01653, 01652 y 01555","file":"ORA_20_Espacio_Incidentes.md","kind":"manual","note":"Tomar acción según hueco lógico, FRA, filesystem o UNDO."},{"title":"21 · Runbook: ORA-01157, 01578, 00600, 07445 y base que no abre","file":"ORA_21_Recovery_Incidentes.md","kind":"manual","note":"Preservar datos y evidencias antes de cualquier recuperación."},{"title":"22 · Runbook: bloqueos, deadlocks y sesiones problemáticas","file":"ORA_22_Bloqueos.md","kind":"manual","note":"Identificar el bloqueador raíz y el impacto antes de cancelar o matar una sesión."},{"title":"25 · Respuesta a incidentes, mapa de errores y RCA","file":"ORA_25_Respuesta_Incidentes.md","kind":"manual","note":"Un punto de entrada rápido para pasar del síntoma al procedimiento."}]},{"name":"Referencias","items":[{"title":"26 · Matriz de revisión de los documentos originales","file":"ORA_26_Fuentes_Revision.md","kind":"manual","note":"Conservar las fuentes pero usar procedimientos actualizados de forma segura."},{"title":"27 · Atlas visual Oracle DBA","file":"ORA_27_Atlas_Visual.md","kind":"manual","note":"Consulta gráfica de arquitecturas, operación y decisiones."}]}];
+const MISSING_ORIGINAL_IMAGES=new Set();
+const all=GROUPS.flatMap(g=>g.items), core=all.filter(x=>x.kind==="manual"), map=new Map(all.map(x=>[x.file,x]));
+const $=id=>document.getElementById(id);
+let sessionChecks=new Map(),zoomOrigin=null;let secret="",current=null,requestId=0,complete=new Set(),buttons=new Map(),sections=[];
+try{complete=new Set(JSON.parse(localStorage.getItem("oracle-dba-2027-read")||"[]").filter(f=>map.get(f)?.kind==="manual"));}catch{}
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const encrypted=f=>f.replace(/\.md$/i,".enc.txt");
+const encode=f=>encodeURIComponent(f);
+const allowedFile=f=>map.has(f)&&!f.includes("/")&&!f.includes("\\");
+function updateProgress(){let count=core.filter(x=>complete.has(x.file)).length;$("progress").max=core.length;$("progress").value=count;$("progressLabel").textContent=count+" de "+core.length+" capítulos leídos · "+Math.round(count/core.length*100)+"%";if(current){$("complete").disabled=current.kind!=="manual";$("complete").textContent=complete.has(current.file)?"Desmarcar leído":"Marcar leído"}for(const [f,b] of buttons){const x=map.get(f);b.textContent=(complete.has(f)?"✓ ":"")+x.title;b.classList.toggle("done",complete.has(f));b.classList.toggle("active",current?.file===f);b.setAttribute("aria-current",current?.file===f?"page":"false");}}
+function buildNav(){const nav=$("nav");nav.replaceChildren();buttons.clear();sections=[];for(const g of GROUPS){const d=document.createElement("details");d.className="group";d.open=!g.name.startsWith("Histórico");const summary=document.createElement("summary");summary.textContent=g.name+" · "+g.items.length;d.append(summary);for(const it of g.items){const b=document.createElement("button");b.type="button";b.textContent=it.title;b.classList.toggle("historico",it.kind==="historico");b.addEventListener("click",()=>openFile(it.file));d.append(b);buttons.set(it.file,b);}nav.append(d);sections.push({d,g});}updateProgress();}
+function filter(){const q=norm($("search").value.trim());for(const {d,g} of sections){let visible=0;for(const it of g.items){const b=buttons.get(it.file),ok=norm(it.title+" "+it.file+" "+(it.note||"")+" "+g.name).includes(q);b.classList.toggle("hide",!ok);if(ok)visible++;}d.classList.toggle("hide",!visible);if(q&&visible)d.open=true;}}
+async function decrypt(file,key){if(!allowedFile(file))throw Error("Documento no reconocido.");const res=await fetch(encode(encrypted(file)),{cache:"no-store",credentials:"same-origin"});if(!res.ok)throw Error("No se encontró "+encrypted(file)+" (HTTP "+res.status+"). Comprueba que lo cifraste y publicaste en esta carpeta.");const cipher=(await res.text()).trim();let clear;try{clear=CryptoJS.AES.decrypt(cipher,key).toString(CryptoJS.enc.Utf8);}catch{throw Error("No se pudo descifrar. Verifica la clave o el archivo.");}if(!clear||!clear.trim())throw Error("Documento vacío o clave incorrecta.");return clear;}
+function setReaderTheme(dark){$("reader").classList.toggle("reader-light",!dark);$("theme").textContent=dark?"Vista clara":"Vista oscura";$("theme").setAttribute("aria-pressed",String(dark));try{localStorage.setItem("oracle-dba-reader-theme",dark?"dark":"light")}catch{}}
+try{setReaderTheme(localStorage.getItem("oracle-dba-reader-theme")==="dark")}catch{setReaderTheme(false)}
+$("theme").onclick=()=>setReaderTheme($("reader").classList.contains("reader-light"));
+function closeImage(){const d=$("imageZoom");if(d.open){if(typeof d.close==="function")d.close();else d.removeAttribute("open");}$("zoomImg").removeAttribute("src");$("zoomCaption").textContent="";if(zoomOrigin?.isConnected)zoomOrigin.focus();zoomOrigin=null;}
+$("closeZoom").onclick=closeImage;$("imageZoom").addEventListener("cancel",e=>{e.preventDefault();closeImage()});$("imageZoom").addEventListener("click",e=>{if(e.target===$("imageZoom"))closeImage()});
+function magnify(im){zoomOrigin=im;$("zoomImg").src=im.src;$("zoomImg").alt=im.alt||"Captura ampliada";$("zoomCaption").textContent=im.closest("figure")?.querySelector("figcaption")?.textContent||im.alt||"";const d=$("imageZoom");if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");$("closeZoom").focus();}
+function safeRender(documentMarkdown){if(!window.DOMPurify||!window.showdown)throw Error("No se cargaron las bibliotecas de lectura segura. Verifica conexión.");const converter=new showdown.Converter({tables:true,tasklists:true,ghCompatibleHeaderId:true,openLinksInNewWindow:false,simplifiedAutoLink:true,strikethrough:true});const raw=converter.makeHtml(documentMarkdown);const frag=DOMPurify.sanitize(raw,{RETURN_DOM_FRAGMENT:true,USE_PROFILES:{html:true},FORBID_TAGS:["style","script","iframe","form","video","audio","object","embed","link","meta"],FORBID_ATTR:["style","srcset","ping"],ALLOW_DATA_ATTR:false});const article=$("article");
+for(const im of frag.querySelectorAll("img")){try{const resolved=new URL(im.getAttribute("src")||"",location.href);const base=new URL("./",location.href);if(resolved.origin===base.origin&&resolved.pathname.startsWith(base.pathname)&&MISSING_ORIGINAL_IMAGES.has(decodeURIComponent(resolved.pathname.slice(base.pathname.length)))){const note=document.createElement("span");note.className="notice";note.textContent="Captura original no disponible en el repositorio. Consulta el runbook ilustrado actual.";im.replaceWith(note);continue;}if(resolved.origin!==base.origin||!resolved.pathname.startsWith(base.pathname)||!(/\.(svg|png|jpe?g|gif|webp)$/i.test(resolved.pathname)))im.replaceWith(document.createTextNode(im.alt||"[Imagen externa omitida]"));else{im.loading="lazy";im.referrerPolicy="no-referrer";}}catch{im.remove();}}
+article.replaceChildren(frag);
+for(const box of article.querySelectorAll('input[type="checkbox"]')){box.classList.add("runcheck");box.disabled=false;box.checked=false;box.closest("li")?.classList.add("checkrow");}
+for(const im of article.querySelectorAll("img")){if(!im.closest("figure")){const fig=document.createElement("figure");fig.className="lab-figure";const cap=document.createElement("figcaption");cap.textContent=im.alt||"Ilustración conceptual";im.before(fig);fig.append(im,cap);}}
+for(const im of article.querySelectorAll("img")){im.tabIndex=0;im.setAttribute("role","button");im.title="Ampliar imagen";im.addEventListener("click",()=>magnify(im));im.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();magnify(im)}});}
+for(const link of article.querySelectorAll("a[href]")){const h=link.getAttribute("href");if(h.startsWith("#")){link.addEventListener("click",e=>{e.preventDefault();let id=h.slice(1);try{id=decodeURIComponent(id);}catch{}const target=[...article.querySelectorAll("[id],[name]")].find(n=>n.id===id||n.getAttribute("name")===id);target?.scrollIntoView({behavior:"smooth"});});continue;}let f="",anchor="";try{const parts=h.split("#");f=decodeURIComponent(parts[0]).replace(/^\.\//,"");anchor=parts[1]||"";}catch{}if(map.has(f)){link.href="#";link.addEventListener("click",e=>{e.preventDefault();openFile(f,anchor);});continue;}if(/^https:\/\//i.test(h)){link.target="_blank";link.rel="noopener noreferrer";}else{link.removeAttribute("href");link.title="Referencia local no disponible en el portal cifrado";}}
+for(const table of article.querySelectorAll("table")){const wrap=document.createElement("div");wrap.className="table-scroll";table.before(wrap);wrap.append(table);}
+for(const p of article.querySelectorAll("pre")){const row=document.createElement("div");row.className="copyrow";const b=document.createElement("button");b.textContent="Copiar código";b.type="button";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar código",1200);}catch{b.textContent="Selecciona el código manualmente";}});row.append(b);p.before(row);}
+const heads=[...article.querySelectorAll("h2,h3")],tc=$("tocItems");tc.replaceChildren();heads.forEach((h,i)=>{const a=document.createElement("a");a.href="#";a.textContent=h.textContent;a.style.paddingLeft=h.tagName==="H3"?"16px":"0";a.addEventListener("click",e=>{e.preventDefault();h.scrollIntoView({behavior:"smooth"});});tc.append(a);});$("toc").classList.toggle("hide",!heads.length);
+}
+function showWarning(it){const w=$("warning");w.replaceChildren();w.classList.toggle("hide",it.kind!=="historico");if(it.kind==="historico"){w.append(document.createTextNode("Laboratorio histórico: no ejecutar directamente en producción. "+it.note+" "));const a=document.createElement("button");a.textContent="Abrir capítulo operativo actual";a.addEventListener("click",()=>openFile(it.current));w.append(a);}}
+async function openFile(f,anchor="",key=secret){if(!map.has(f)||!key)return;const it=map.get(f);const rid=++requestId;$("status").textContent="Cargando "+it.title+"…";try{const md=await decrypt(f,key);if(rid!==requestId)return;safeRender(md);current=it;applyChecks(it);showWarning(it);$("status").textContent=it.title;updateProgress();const seq=it.kind==="historico"?all:all.filter(x=>x.kind!=="historico");const i=seq.indexOf(it);$("prev").disabled=i<=0;$("next").disabled=i>=seq.length-1;const u=new URL(location.href);u.searchParams.set("doc",f);history.replaceState(null,"",u);buttons.get(f)?.closest("details")?.setAttribute("open","");if(anchor){let id=anchor;try{id=decodeURIComponent(id);}catch{}[...$("article").querySelectorAll("[id],[name]")].find(n=>n.id===id||n.getAttribute("name")===id)?.scrollIntoView();}else window.scrollTo({top:0,behavior:"instant"});}catch(e){if(rid!==requestId)return;$("status").textContent=e.message;$("article").replaceChildren();$("toc").classList.add("hide");$("warning").classList.add("hide");current=null;updateProgress();$("complete").disabled=true;$("prev").disabled=true;$("next").disabled=true;}}
+$("unlock").addEventListener("submit",async e=>{e.preventDefault();$("error").textContent="";$("enter").disabled=true;const key=$("pass").value;try{if(!window.CryptoJS||!window.DOMPurify||!window.showdown)throw Error("No se cargaron las bibliotecas de cifrado/lectura. Recarga la página.");const home=await decrypt("ORA_00_Indice.md",key);if(!home.includes("Oracle DBA 2027")||!home.includes("ORACLE_DBA_2027_INDEX"))throw Error("La clave o el índice no coincide. Genera ORA_00_Indice.enc.txt desde la nueva biblioteca.");secret=key;document.body.classList.remove("locked");$("sidebar").classList.remove("hide");$("pass").value="";$("gatewrap").classList.add("hide");$("shell").classList.remove("hide");$("lock").classList.remove("hide");if(matchMedia("(max-width:800px)").matches)$("navtoggle").classList.remove("hide");buildNav();const asked=new URL(location.href).searchParams.get("doc");await openFile(map.has(asked)?asked:"ORA_00_Indice.md");}catch(err){$("error").textContent=err.message;}finally{$("enter").disabled=false;}});
+$("showpass").onclick=()=>{const p=$("pass");p.type=p.type==="password"?"text":"password";const label=p.type==="password"?"Mostrar contraseña":"Ocultar contraseña";$("showpass").setAttribute("aria-label",label);$("showpass").title=label;};
+function applyChecks(it){const checks=Array.from($("article").querySelectorAll('input.runcheck[type="checkbox"]'));$("resetChecks").classList.toggle("hide",!checks.length);if(!checks.length)return;const set=sessionChecks.get(it.file)||new Set();sessionChecks.set(it.file,set);checks.forEach((c,i)=>{c.checked=set.has(i);c.addEventListener("change",()=>{if(c.checked)set.add(i);else set.delete(i);});});}
+$("resetChecks").onclick=()=>{if(current){sessionChecks.delete(current.file);for(const c of $("article").querySelectorAll('input.runcheck[type="checkbox"]')){c.checked=false;}const it=current;openFile(it.file);}};
+$("search").oninput=filter;$("expand").onclick=()=>sections.forEach(({d})=>d.open=true);$("collapse").onclick=()=>sections.forEach(({d})=>d.open=false);$("home").onclick=()=>openFile("ORA_00_Indice.md");
+function step(n){if(!current)return;const seq=current.kind==="historico"?all:all.filter(x=>x.kind!=="historico");const it=seq[seq.indexOf(current)+n];if(it)openFile(it.file);}
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("top").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});$("print").onclick=()=>window.print();
+$("complete").onclick=()=>{if(current?.kind!=="manual")return;if(complete.has(current.file))complete.delete(current.file);else complete.add(current.file);try{localStorage.setItem("oracle-dba-2027-read",JSON.stringify([...complete]));}catch{}updateProgress();};
+$("navtoggle").onclick=()=>$("sidebar").classList.toggle("hide");
+$("lock").onclick=()=>{closeImage();secret="";sessionChecks.clear();document.body.classList.add("locked");requestId++;current=null;$("article").replaceChildren();$("tocItems").replaceChildren();$("warning").replaceChildren();$("status").textContent="";$("shell").classList.add("hide");$("lock").classList.add("hide");$("navtoggle").classList.add("hide");$("gatewrap").classList.remove("hide");$("pass").type="password";$("pass").focus();};
 });
-
-/* =========================================================
-   EVENTOS DE ACCESO
-========================================================= */
-
-submitButton.addEventListener("click", loginUser);
-
-passwordInput.addEventListener("keydown", function(event){
-  if(event.key === "Enter"){
-    loginUser();
-  }
-});
-
-passwordInput.addEventListener("input", function(){
-  errorMessage.textContent = "";
-});
-
-togglePasswordButton.addEventListener("click", function(){
-  const passwordIsHidden = passwordInput.type === "password";
-
-  passwordInput.type = passwordIsHidden
-    ? "text"
-    : "password";
-
-  togglePasswordButton.textContent = passwordIsHidden
-    ? "🙈"
-    : "👁";
-});
-
-/* =========================================================
-   EVENTOS DEL MENÚ MÓVIL
-========================================================= */
-
-mobileMenuButton.addEventListener("click", toggleMobileMenu);
-sidebarOverlay.addEventListener("click", closeMobileMenu);
-
-function toggleMobileMenu(){
-  sidebar.classList.toggle("open");
-  sidebarOverlay.classList.toggle("visible");
-}
-
-function closeMobileMenu(){
-  sidebar.classList.remove("open");
-  sidebarOverlay.classList.remove("visible");
-}
-
-/* =========================================================
-   INICIO DE SESIÓN
-========================================================= */
-
-async function loginUser(){
-  password = passwordInput.value.trim();
-
-  if(!password){
-    errorMessage.textContent = "Debe ingresar una clave.";
-    passwordInput.focus();
-    return;
-  }
-
-  if(files.length === 0){
-    errorMessage.textContent = "No existen documentos configurados.";
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Validando clave...";
-  errorMessage.textContent = "";
-
-  try{
-    /*
-      Se intenta abrir el primer archivo antes de mostrar
-      la aplicación. Así se verifica que la contraseña sea válida.
-    */
-
-    const firstMarkdown = await fetchAndDecrypt(
-      files[0].file,
-      password
-    );
-
-    login.style.display = "none";
-    app.style.display = "flex";
-
-    buildMenu();
-
-    renderMarkdown(
-      firstMarkdown,
-      files[0].title
-    );
-
-    setActiveMenuItem(0);
-    activeFile = files[0].file;
-  }
-  catch(error){
-    errorMessage.textContent = error.message;
-    passwordInput.select();
-  }
-  finally{
-    submitButton.disabled = false;
-    submitButton.textContent = "Ingresar a la documentación";
-  }
-}
-
-/* =========================================================
-   CREACIÓN DEL MENÚ
-========================================================= */
-
-function buildMenu(){
-  menu.innerHTML = "";
-
-  files.forEach((item,index)=>{
-    const li = document.createElement("li");
-
-    li.title = item.title;
-
-    li.innerHTML = `
-      <span class="file-icon">${item.icon}</span>
-      <span class="file-name">${escapeHtml(item.title)}</span>
-    `;
-
-    li.addEventListener("click", async function(){
-      if(activeFile === item.file){
-        closeMobileMenu();
-        return;
-      }
-
-      await loadFile(item,index);
-      closeMobileMenu();
-    });
-
-    menu.appendChild(li);
-  });
-}
-
-/* =========================================================
-   CARGA DEL DOCUMENTO
-========================================================= */
-
-async function loadFile(item,index){
-  content.innerHTML = `
-    <div class="loading-message">
-      <strong>Cargando:</strong>
-      ${escapeHtml(item.title)}
-    </div>
-  `;
-
-  try{
-    const markdown = await fetchAndDecrypt(
-      item.file,
-      password
-    );
-
-    renderMarkdown(markdown,item.title);
-    setActiveMenuItem(index);
-    activeFile = item.file;
-
-    contentArea.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-  }
-  catch(error){
-    content.innerHTML = `
-      <div class="error-box">
-        <h2>No se pudo cargar el documento</h2>
-
-        <p>
-          <strong>Documento:</strong>
-          ${escapeHtml(item.title)}
-        </p>
-
-        <p>
-          <strong>Archivo:</strong>
-          ${escapeHtml(item.file)}
-        </p>
-
-        <p>${escapeHtml(error.message)}</p>
-      </div>
-    `;
-  }
-}
-
-/* =========================================================
-   OBTENER Y DESENCRIPTAR ARCHIVOS
-========================================================= */
-
-async function fetchAndDecrypt(fileName,decryptionPassword){
-  let response;
-
-  try{
-    response = await fetch(fileName,{
-      cache:"no-store"
-    });
-  }
-  catch(error){
-    throw new Error(
-      "No fue posible comunicarse con el servidor."
-    );
-  }
-
-  if(!response.ok){
-    throw new Error(
-      `No se encontró el archivo ${fileName}.`
-    );
-  }
-
-  const encryptedText = (await response.text()).trim();
-
-  if(!encryptedText){
-    throw new Error(
-      `El archivo ${fileName} está vacío.`
-    );
-  }
-
-  let markdown;
-
-  try{
-    const bytes = CryptoJS.AES.decrypt(
-      encryptedText,
-      decryptionPassword
-    );
-
-    markdown = bytes.toString(
-      CryptoJS.enc.Utf8
-    );
-  }
-  catch(error){
-    throw new Error(
-      "No se pudo desencriptar el archivo."
-    );
-  }
-
-  if(!markdown || !markdown.trim()){
-    throw new Error(
-      "Clave incorrecta o archivo cifrado dañado."
-    );
-  }
-
-  return markdown;
-}
-
-/* =========================================================
-   MOSTRAR EL MARKDOWN
-========================================================= */
-
-function renderMarkdown(markdown,title){
-  const html = converter.makeHtml(markdown);
-
-  content.innerHTML = html;
-
-  /*
-    Si el documento no tiene un encabezado H1,
-    se agrega automáticamente el título del menú.
-  */
-
-  if(!content.querySelector("h1")){
-    const heading = document.createElement("h1");
-    heading.textContent = title;
-    content.prepend(heading);
-  }
-
-  addCopyButtons();
-  configureExternalLinks();
-}
-
-/* =========================================================
-   MARCAR LA OPCIÓN ACTIVA
-========================================================= */
-
-function setActiveMenuItem(index){
-  document
-    .querySelectorAll("#menu li")
-    .forEach((element,itemIndex)=>{
-      element.classList.toggle(
-        "active",
-        itemIndex === index
-      );
-    });
-}
-
-/* =========================================================
-   BOTONES PARA COPIAR CÓDIGO
-========================================================= */
-
-function addCopyButtons(){
-  document
-    .querySelectorAll("#content-container pre")
-    .forEach(pre=>{
-      if(pre.querySelector(".copy-button")){
-        return;
-      }
-
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.textContent = "Copiar";
-      button.className = "copy-button";
-
-      button.addEventListener("click", async function(){
-        const codeElement = pre.querySelector("code");
-
-        const textToCopy = codeElement
-          ? codeElement.innerText
-          : getPreTextWithoutButton(pre);
-
-        try{
-          await navigator.clipboard.writeText(textToCopy);
-          showCopiedState(button);
-        }
-        catch(error){
-          fallbackCopyText(textToCopy);
-          showCopiedState(button);
-        }
-      });
-
-      pre.appendChild(button);
-    });
-}
-
-function showCopiedState(button){
-  button.textContent = "Copiado";
-  button.classList.add("copied");
-
-  setTimeout(function(){
-    button.textContent = "Copiar";
-    button.classList.remove("copied");
-  },1500);
-}
-
-function getPreTextWithoutButton(pre){
-  const clone = pre.cloneNode(true);
-  const button = clone.querySelector(".copy-button");
-
-  if(button){
-    button.remove();
-  }
-
-  return clone.innerText;
-}
-
-function fallbackCopyText(text){
-  const textarea = document.createElement("textarea");
-
-  textarea.value = text;
-  textarea.style.position = "fixed";
-  textarea.style.opacity = "0";
-  textarea.style.pointerEvents = "none";
-
-  document.body.appendChild(textarea);
-
-  textarea.select();
-  document.execCommand("copy");
-
-  textarea.remove();
-}
-
-/* =========================================================
-   CONFIGURACIÓN DE ENLACES EXTERNOS
-========================================================= */
-
-function configureExternalLinks(){
-  document
-    .querySelectorAll("#content-container a")
-    .forEach(link=>{
-      const href = link.getAttribute("href");
-
-      if(
-        href &&
-        (
-          href.startsWith("http://") ||
-          href.startsWith("https://")
-        )
-      ){
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      }
-    });
-}
-
-/* =========================================================
-   SEGURIDAD BÁSICA PARA LOS TEXTOS DEL MENÚ
-========================================================= */
-
-function escapeHtml(value){
-  return String(value)
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-}
-</script>
-
-</body>
-</html>
-```
+</script></body></html>
