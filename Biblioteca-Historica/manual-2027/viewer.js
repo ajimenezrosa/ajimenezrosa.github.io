@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const root = document.documentElement.dataset.root;
 const defaultBook = document.documentElement.dataset.mode === 'book';
-const expected = 'inabima-biblioteca-2027-v1';
+const expected = 'biblioteca-historica-2027-v1';
 const state = { chapters: [], index: 0, book: defaultBook, renderedBook: false, unlocked:false, epoch:0 };
 let busy = false;
 function bytes(value) { if(typeof value !== 'string' || value.length > 40000000) throw new Error('Formato inválido'); return Uint8Array.from(atob(value), c => c.charCodeAt(0)); }
