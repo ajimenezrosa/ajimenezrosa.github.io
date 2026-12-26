@@ -1,159 +1,698 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-mode="admin" data-root="manual-2027/">
 <head>
-  <meta charset="UTF-8">
-  <title>Modelado de Datos en MongoDB</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>MongoDB DBA 2027</title>
+<style>
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+========================================================= */
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.1/showdown.min.js"></script>
+*{
+  box-sizing:border-box;
+}
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      color: #1f2937;
-    }
+html{
+  scroll-behavior:smooth;
+}
 
-    #login {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#1e1e1e;
+  color:#d4d4d4;
+}
 
-    .login-box {
-      background: white;
-      padding: 35px;
-      border-radius: 14px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-      max-width: 700px;
-    }
+/* =========================================================
+   PANTALLA DE ACCESO
+========================================================= */
 
-    .profile img {
-      border-radius: 50%;
-      margin: 15px 0;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
+#login{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px 20px;
+  text-align:center;
+  background:
+    radial-gradient(
+      circle at top,
+      #1e3a5f 0%,
+      #132b43 36%,
+      #111827 72%,
+      #080b12 100%
+    );
+}
 
-    input[type="password"] {
-      padding: 12px;
-      width: 80%;
-      margin-top: 20px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-    }
+.login-box{
+  width:100%;
+  max-width:740px;
+  padding:40px;
+  background:#1f2937;
+  border:1px solid #29465b;
+  border-radius:16px;
+  box-shadow:
+    0 22px 55px rgba(0,0,0,.6),
+    0 0 0 1px rgba(255,255,255,.03);
+}
 
-    button {
-      margin-top: 12px;
-      padding: 12px 24px;
-      border: none;
-      border-radius: 8px;
-      background: #16a34a;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.login-box h1{
+  margin:0 0 8px;
+  color:#ffffff;
+  font-size:34px;
+}
 
-    button:hover {
-      background: #15803d;
-    }
+.login-box h2{
+  margin:0 0 22px;
+  color:#60a5fa;
+  font-size:20px;
+  font-weight:normal;
+}
 
-    #app {
-      display: none;
-      height: 100vh;
-    }
+.login-description{
+  max-width:640px;
+  margin:20px auto;
+  color:#cbd5e1;
+  line-height:1.7;
+  font-size:15px;
+}
 
-    #sidebar {
-      width: 330px;
-      background: #0f172a;
-      color: white;
-      overflow-y: auto;
-      padding: 20px;
-      box-sizing: border-box;
-    }
+.profile img{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:12px 0 16px;
+  border:4px solid #336791;
+  box-shadow:0 8px 25px rgba(0,0,0,.45);
+}
 
-    #sidebar h2 {
-      color: #22c55e;
-      margin-top: 0;
-    }
+.profile p{
+  margin:0;
+  color:#dbeafe;
+  line-height:1.6;
+}
 
-    #sidebar ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
+.profile strong{
+  color:#ffffff;
+  font-size:18px;
+}
 
-    #sidebar li {
-      padding: 10px;
-      margin-bottom: 6px;
-      background: #1e293b;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 14px;
-    }
+.login-form{
+  max-width:520px;
+  margin:28px auto 0;
+}
 
-    #sidebar li:hover {
-      background: #334155;
-    }
+.password-container{
+  position:relative;
+}
 
-    #sidebar li.active {
-      background: #16a34a;
-      color: white;
-      font-weight: bold;
-    }
+input[type="password"],
+input[type="text"]{
+  width:100%;
+  padding:14px 48px 14px 15px;
+  border:1px solid #4b5563;
+  border-radius:9px;
+  outline:none;
+  background:#111827;
+  color:#ffffff;
+  font-size:15px;
+  transition:.2s;
+}
 
-    #content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 35px;
-      background: #ffffff;
-    }
+input[type="password"]:focus,
+input[type="text"]:focus{
+  border-color:#60a5fa;
+  box-shadow:0 0 0 3px rgba(96,165,250,.2);
+}
 
-    #content-container {
-      max-width: 1000px;
-      margin: auto;
-      line-height: 1.7;
-    }
+.toggle-password{
+  position:absolute;
+  top:50%;
+  right:13px;
+  transform:translateY(-50%);
+  margin:0;
+  padding:4px;
+  border:none;
+  background:transparent;
+  color:#94a3b8;
+  font-size:19px;
+  cursor:pointer;
+}
 
-    pre {
-      background: #f1f5f9;
-      padding: 15px;
-      border-radius: 8px;
-      overflow-x: auto;
-      position: relative;
-    }
+.toggle-password:hover{
+  color:#ffffff;
+  background:transparent;
+}
 
-    code {
-      font-family: Consolas, monospace;
-    }
+#submit-button{
+  width:100%;
+  margin-top:14px;
+  padding:13px 24px;
+  border:none;
+  border-radius:9px;
+  background:#336791;
+  color:#ffffff;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
 
-    .copy-button {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: #16a34a;
-      color: white;
-      border: none;
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
+#submit-button:hover{
+  background:#28557a;
+  transform:translateY(-1px);
+}
 
-    #error-message {
-      color: red;
-      font-weight: bold;
-    }
-  </style>
-</head>
+#submit-button:active{
+  transform:translateY(0);
+}
 
-<body>
+#submit-button:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
 
+#error-message{
+  min-height:22px;
+  margin:13px 0 0;
+  color:#fca5a5;
+  font-weight:bold;
+  font-size:14px;
+}
+
+/* =========================================================
+   APLICACIÓN PRINCIPAL
+========================================================= */
+
+#app{
+  display:none;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* =========================================================
+   MENÚ LATERAL
+========================================================= */
+
+#sidebar{
+  width:390px;
+  min-width:390px;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#1e1e1e;
+  color:#d4d4d4;
+  border-right:1px solid #333333;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+.sidebar-header{
+  padding:15px 16px;
+  background:#252526;
+  border-bottom:1px solid #333333;
+}
+
+.sidebar-header h2{
+  margin:0;
+  color:#ffffff;
+  font-size:17px;
+}
+
+.sidebar-profile{
+  padding:18px 15px;
+  text-align:center;
+  background:#1e1e1e;
+  border-bottom:1px solid #333333;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.sidebar-profile img{
+  display:block;
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  margin:0 auto 10px;
+  border-radius:50%;
+  border:3px solid #336791;
+}
+
+.sidebar-profile strong{
+  color:#ffffff;
+  font-size:14px;
+}
+
+.sidebar-profile-description{
+  margin-top:8px;
+  color:#9ca3af;
+  font-size:12px;
+}
+
+.folder{
+  padding:11px 15px;
+  background:#252526;
+  color:#60a5fa;
+  font-weight:bold;
+  font-size:14px;
+  border-bottom:1px solid #333333;
+}
+
+.menu-container{
+  flex:1;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#555555 #1e1e1e;
+}
+
+.menu-container::-webkit-scrollbar{
+  width:10px;
+}
+
+.menu-container::-webkit-scrollbar-track{
+  background:#1e1e1e;
+}
+
+.menu-container::-webkit-scrollbar-thumb{
+  background:#4b4b4b;
+  border-radius:5px;
+}
+
+.menu-container::-webkit-scrollbar-thumb:hover{
+  background:#606060;
+}
+
+#menu{
+  list-style:none;
+  margin:0;
+  padding:4px 0 18px;
+}
+
+#menu li{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px 9px 20px;
+  cursor:pointer;
+  font-size:14px;
+  border-left:3px solid transparent;
+  transition:
+    background-color .15s,
+    color .15s,
+    border-color .15s;
+}
+
+#menu li:hover{
+  background:#2a2d2e;
+}
+
+#menu li.active{
+  color:#ffffff;
+  background:#37373d;
+  border-left-color:#336791;
+}
+
+.file-icon{
+  width:20px;
+  flex-shrink:0;
+  text-align:center;
+}
+
+.file-name{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.sidebar-footer{
+  padding:10px 14px;
+  background:#336791;
+  color:#ffffff;
+  font-size:12px;
+  text-align:center;
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+========================================================= */
+
+#content{
+  flex:1;
+  height:100vh;
+  overflow-y:auto;
+  background:#ffffff;
+  color:#1f2937;
+  padding:35px;
+  scrollbar-width:thin;
+}
+
+#content-container{
+  width:100%;
+  max-width:1050px;
+  margin:auto;
+  padding-bottom:70px;
+  line-height:1.75;
+}
+
+#content-container h1{
+  margin-top:0;
+  padding-bottom:12px;
+  color:#1f4f75;
+  border-bottom:2px solid #bfdbfe;
+  font-size:32px;
+}
+
+#content-container h2{
+  margin-top:35px;
+  padding-bottom:8px;
+  color:#28557a;
+  border-bottom:1px solid #bfdbfe;
+}
+
+#content-container h3{
+  margin-top:28px;
+  color:#336791;
+}
+
+#content-container h4{
+  color:#334155;
+}
+
+#content-container p{
+  margin:13px 0;
+}
+
+#content-container ul,
+#content-container ol{
+  padding-left:28px;
+}
+
+#content-container li{
+  margin:6px 0;
+}
+
+#content-container a{
+  color:#2563eb;
+  text-decoration:none;
+}
+
+#content-container a:hover{
+  text-decoration:underline;
+}
+
+#content-container blockquote{
+  margin:20px 0;
+  padding:12px 18px;
+  border-left:5px solid #336791;
+  background:#eff6ff;
+  color:#334155;
+}
+
+#content-container table{
+  width:100%;
+  margin:20px 0;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:8px;
+  box-shadow:0 1px 4px rgba(15,23,42,.12);
+}
+
+#content-container th,
+#content-container td{
+  padding:11px 13px;
+  text-align:left;
+  border:1px solid #cbd5e1;
+}
+
+#content-container th{
+  color:#ffffff;
+  background:#336791;
+}
+
+#content-container tr:nth-child(even){
+  background:#f8fafc;
+}
+
+#content-container img{
+  max-width:100%;
+  height:auto;
+  border-radius:8px;
+}
+
+/* =========================================================
+   BLOQUES DE CÓDIGO
+========================================================= */
+
+pre{
+  position:relative;
+  margin:22px 0;
+  padding:20px 15px 15px;
+  overflow-x:auto;
+  background:#0f172a;
+  color:#e2e8f0;
+  border:1px solid #1e293b;
+  border-radius:9px;
+  box-shadow:0 4px 12px rgba(15,23,42,.18);
+}
+
+pre code{
+  display:block;
+  padding-top:12px;
+  color:#e2e8f0;
+  background:transparent;
+  font-family:Consolas,Monaco,"Courier New",monospace;
+  font-size:13px;
+  line-height:1.6;
+}
+
+code{
+  padding:2px 5px;
+  color:#be123c;
+  background:#f1f5f9;
+  border-radius:4px;
+  font-family:Consolas,Monaco,"Courier New",monospace;
+}
+
+.copy-button{
+  position:absolute;
+  top:8px;
+  right:8px;
+  margin:0;
+  padding:6px 11px;
+  border:1px solid #475569;
+  border-radius:5px;
+  background:#1e293b;
+  color:#ffffff;
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.copy-button:hover{
+  background:#336791;
+  border-color:#336791;
+}
+
+.copy-button.copied{
+  background:#15803d;
+  border-color:#15803d;
+}
+
+/* =========================================================
+   MENSAJES DE ESTADO
+========================================================= */
+
+.loading-message{
+  padding:20px;
+  color:#1f4f75;
+  background:#eff6ff;
+  border-left:5px solid #336791;
+  border-radius:6px;
+}
+
+.error-box{
+  padding:20px;
+  color:#991b1b;
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  border-left:5px solid #dc2626;
+  border-radius:7px;
+}
+
+.welcome-card{
+  padding:30px;
+  background:linear-gradient(135deg,#eff6ff,#ffffff);
+  border:1px solid #bfdbfe;
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(15,23,42,.08);
+}
+
+.welcome-card h1{
+  color:#1f4f75;
+}
+
+/* =========================================================
+   BOTÓN PARA MOSTRAR EL MENÚ EN MÓVILES
+========================================================= */
+
+#mobile-menu-button{
+  display:none;
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:1001;
+  width:44px;
+  height:44px;
+  margin:0;
+  padding:0;
+  border:none;
+  border-radius:8px;
+  background:#336791;
+  color:#ffffff;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+
+#sidebar-overlay{
+  display:none;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVO
+========================================================= */
+
+@media(max-width:900px){
+  #mobile-menu-button{
+    display:block;
+  }
+
+  #sidebar{
+    position:fixed;
+    top:0;
+    left:-390px;
+    z-index:1000;
+    transition:left .25s ease;
+    box-shadow:8px 0 25px rgba(0,0,0,.4);
+  }
+
+  #sidebar.open{
+    left:0;
+  }
+
+  #sidebar-overlay{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    background:rgba(0,0,0,.55);
+  }
+
+  #sidebar-overlay.visible{
+    display:block;
+  }
+
+  #content{
+    width:100%;
+    padding:75px 22px 30px;
+  }
+}
+
+@media(max-width:500px){
+  .login-box{
+    padding:28px 18px;
+  }
+
+  .login-box h1{
+    font-size:26px;
+  }
+
+  .profile img{
+    width:145px;
+    height:145px;
+  }
+
+  #sidebar{
+    width:88%;
+    min-width:0;
+    left:-100%;
+  }
+
+  #content{
+    padding-left:15px;
+    padding-right:15px;
+  }
+
+  #content-container h1{
+    font-size:26px;
+  }
+}
+
+/* Interfaz de biblioteca 2027; la pantalla inicial original se mantiene intacta. */
+[hidden]{display:none!important}
+#app.unlocked{display:flex}
+#app:not(.unlocked){display:none}
+#app #sidebar{min-width:320px;width:355px}
+#app .sidebar-header{display:flex;justify-content:space-between;align-items:center;gap:7px}
+#app .sidebar-header h2{font-size:18px}
+#app .sidebar-profile{padding:12px 15px}
+#app .sidebar-profile img{width:72px;height:72px}
+#search-box{margin:12px 12px 7px}
+#search-box input{padding:12px!important;background:#111827}
+#search-box label{font-size:12px;color:#cbd5e1;display:block;margin-bottom:5px}
+#menu{padding:4px 10px 20px}
+#menu details{margin:6px 0 10px;border:1px solid #374151;border-radius:8px;background:#252526}
+#menu summary{cursor:pointer;padding:13px 10px;font-size:14px;color:#93c5fd;font-weight:700}
+#menu button{width:100%;background:transparent;border:0;border-left:3px solid transparent;color:#d4d4d4;padding:11px 10px;text-align:left;font-size:14px;cursor:pointer;line-height:1.45}
+#menu button:hover,#menu button:focus-visible{background:#334155;color:white}
+#menu button.active{background:#334155;border-left-color:#60a5fa;color:white;font-weight:700}
+#menu button .num{display:inline-block;color:#93c5fd;font-variant-numeric:tabular-nums;margin-right:5px}
+#menu button span{white-space:normal}
+#search-result{font-size:12px;color:#cbd5e1;margin:0 15px 8px;min-height:16px}
+#app #content{padding:25px 35px 70px;scroll-behavior:smooth}
+#appbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid #dbeafe;padding-bottom:14px;max-width:1050px;margin:auto auto 24px}
+#appbar h2{font-size:16px;color:#1f4f75;margin:0}
+#controls{display:flex;gap:6px;flex-wrap:wrap}
+.ui-button{background:#336791;color:white;border:1px solid #28557a;font-size:13px;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:bold}
+.ui-button.secondary{background:transparent;color:#1f4f75;border:1px solid #93c5fd}
+#app .sidebar-header .ui-button{background:#334155;color:#dbeafe;border-color:#475569}
+.ui-button:disabled{opacity:.45;cursor:not-allowed}
+#toc{margin:0 0 22px;padding:16px;background:#f8fafc;border:1px solid #dbeafe;border-radius:8px}
+#toc summary{cursor:pointer;font-weight:700;color:#1f4f75}
+#toc a{display:block;font-size:14px;margin:6px 0;text-decoration:none;color:#28557a}
+#toc .depth-3{padding-left:15px}
+#article{overflow-wrap:anywhere}
+#article img{display:block;margin:22px auto}
+#article img[src^="data:image/"]{max-width:100%;max-height:720px}
+#article pre{white-space:pre;overflow-x:auto}
+#article table{display:block;max-width:100%;overflow:auto}
+#chapter-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0;border-top:1px solid #dbeafe;padding-top:16px}
+#chapter-nav button{flex:0 1 auto}
+#bookmode .book-chapter{border-top:2px solid #bfdbfe;padding-top:24px;margin-top:40px}
+.chapter-kicker{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:10px}
+#app.dark #content{background:#111827;color:#dbeafe}
+#app.dark #content-container h1,#app.dark #content-container h2,#app.dark #content-container h3,#app.dark #appbar h2,#app.dark #toc summary{color:#93c5fd}
+#app.dark #content-container h4{color:#cbd5e1}
+#app.dark #content-container table td{border-color:#334155}
+#app.dark #content-container table tr:nth-child(even){background:#1f2937}
+#app.dark #content-container blockquote{background:#1f2937;color:#dbeafe}
+#app.dark #content-container a,#app.dark #toc a{color:#93c5fd}
+#app.dark #toc{background:#1f2937;border-color:#334155}
+#app.dark #content-container code:not(pre code){background:#334155;color:#fda4af}
+#app.dark .ui-button.secondary{color:#dbeafe}
+#app.dark #appbar,#app.dark #chapter-nav{border-color:#334155}
+#app.dark .chapter-kicker{color:#cbd5e1}
+#app.dark #content-container img{background:#f8fafc;padding:5px}
+@media(max-width:900px){#app #sidebar{width:min(355px,88vw);min-width:0;left:-100%}#app #sidebar.open{left:0}#app #content{padding:75px 18px 40px}#appbar{align-items:flex-start}#appbar h2{max-width:100%}#appbar #controls{justify-content:flex-start}#chapter-nav{flex-wrap:wrap}#app #sidebar-overlay.visible{display:block}}
+@media print{#app #sidebar,#appbar,#chapter-nav,#toc,#mobile-menu-button,.copy-button{display:none!important}#app,#app #content{display:block;height:auto;overflow:visible;padding:0;background:white;color:black}#app #content-container{max-width:none;padding:0}pre{white-space:pre-wrap}#login{display:none!important}}
+
+/* Acceso: conserva paleta, dimensiones y avatar originales */
+#login{min-height:100vh;padding:0;display:flex;align-items:center;justify-content:center;background:#f4f6f8;color:#1f2937;text-align:center}#login .login-box{box-sizing:content-box;width:auto;max-width:700px;padding:35px;border:0;border-radius:14px;background:white;box-shadow:0 4px 15px rgba(0,0,0,.15)}#login h1{font-size:2em;margin:.67em 0;color:inherit}#login h2{font-size:1.5em;font-weight:bold;margin:.83em 0;color:inherit}#login .profile img{width:200px;height:auto;border:0;border-radius:50%;margin:15px 0;box-shadow:0 4px 10px rgba(0,0,0,.2)}#login .profile p{margin:1em 0;line-height:normal;color:inherit}#login .profile strong{font-size:inherit;color:inherit}#login input[type=password]{box-sizing:content-box;width:80%;padding:12px;margin-top:20px;border-radius:8px;border:1px solid #ccc;background:white;color:#1f2937;font-size:13.3333px}#login #submit-button{width:auto;margin-top:12px;padding:12px 24px;border:0;border-radius:8px;background:#16a34a;color:white;font-weight:bold;font-size:13.3333px}#login #submit-button:hover{background:#15803d}#login #error-message{color:red;font-weight:bold;margin:1em 0;min-height:0}#app .ui-button:hover,#app #menu button.active{background:#166534;color:white}#app .sidebar-header h2{color:#86efac}#app .chapter-kicker{color:#15803d}@media(max-width:800px){#login .login-box{max-width:calc(100% - 64px);padding:22px}#login .profile img{max-width:45vw}#login h1{font-size:1.6rem}}
+</style>
+</head><body>
 <div id="login">
   <div class="login-box">
-    <h1>Modelado de Datos en MongoDB</h1>
+    <h1>MongoDB DBA 2027</h1>
     <h2>by Alejandro Jiménez</h2>
 
     <div class="profile">
@@ -165,239 +704,21 @@
       </p>
     </div>
 
-    <p>
-      Guía práctica para aprender modelado de datos en MongoDB,
-      relaciones documentales, validaciones, workloads, patrones de diseño
-      y optimización avanzada.
-    </p>
+    <p>Manual operativo MongoDB: instalación, administración, alta disponibilidad, modelado, seguridad y solución de incidentes.</p>
 
     <input type="password" id="password-input" placeholder="Ingrese la clave de desencriptación">
     <br>
-    <button id="submit-button">Ingresar</button>
+    <button id="toggle-password" type="button" hidden>Mostrar clave</button><button id="submit-button">Ingresar</button>
     <p id="error-message"></p>
   </div>
 </div>
 
-<div id="app">
-  <aside id="sidebar">
-    <h2>MongoDB</h2>
-<!-- ****************** -->
 
-    <h3>Modelado de Datos en MongoDB</h3>
-    <!-- <h2>by Alejandro Jiménez</h2> -->
-
-    <div class="profile">
-      <img src="https://avatars.githubusercontent.com/u/7384546?v=4" width="200" alt="Jose Alejandro Jimenez Rosa">
-      <p>
-        <strong>Jose Alejandro Jimenez Rosa</strong><br>
-                 Database Administrator<br>
-        SQL Server · PostgreSQL · MongoDB · Oracle
-      </p>
-    </div>
-
-    <p>
-      Guía práctica para aprender modelado de datos en MongoDB,
-      relaciones documentales, validaciones, workloads, patrones de diseño
-      y optimización avanzada.
-    </p>
-
-<!-- *************************** -->
-
-    <ul id="menu"></ul>
-  </aside>
-
-  <main id="content">
-    <div id="content-container">
-      <h1>Bienvenido al curso de MongoDB</h1>
-      <p>Seleccione una clase del menú lateral.</p>
-    </div>
-  </main>
-</div>
-
-<script>
-  const files = [
-    {
-      title: "Clase 1: Modelado de datos en MongoDB desde cero",
-      file: "Clase 1:Modelado de datos en MongoDB desde cero.enc.txt"
-    },
-    {
-      title: "Clase 2: JSON y Diagrama Entidad-Relación ERD",
-      file: "Clase 2: Modelado de Datos en MongoDB: Uso de JSON y Diagrama Entidad-Relación (ERD).enc.txt"
-    },
-    {
-      title: "Clase 3: Metodología para Modelar Datos",
-      file: "Clase 3: Metodología para Modelar Datos en MongoDB.enc.txt"
-    },
-    {
-      title: "Clase 4: Creación de Clúster y Bases de Datos",
-      file: "Clase 4: Creación de Clúster y Bases de Datos en MongoDB Atlas.enc.txt"
-    },
-    {
-      title: "Clase 5: Modelado de Workloads",
-      file: "Clase 5: Modelado de Workloads en Bases de Datos con MongoDB.enc.txt"
-    },
-    {
-      title: "Clase 6: Conexión con VSCode",
-      file: "Clase 6: Configuración de Entorno y Conexión a MongoDB con VSCode.enc.txt"
-    },
-    {
-      title: "Clase 7: Validación de strings",
-      file: "Clase 7:  Validación de strings con JSON Schema en MongoDB.enc.txt"
-    },
-    {
-      title: "Clase 8: Validación de números, booleanos y enums",
-      file: "Clase 8:  Validación de números, booleanos y enums en MongoDB.enc.txt"
-    },
-    {
-      title: "Clase 9: Validar arrays y subdocumentos",
-      file: "Clase 9: Validar arrays y subdocumentos en MongoDB.enc.txt"
-    },
-    {
-      title: "Clase 10: Validar contraseñas con regex",
-      file: "Clase 10:  Validar contraseñas en MongoDB con regex.enc.txt"
-    },
-    {
-      title: "Clase 11: JSON Schema y Actualizaciones",
-      file: "Clase 11: Validación de Datos en MongoDB: JSON Schema y Actualizaciones.enc.txt"
-    },
-    {
-      title: "Clase 12: Relaciones embebidas y referenciales",
-      file: "Clase 12: Relaciones en Bases de Datos NoSQL: Embebidas y Referenciales.enc.txt"
-    },
-    {
-      title: "Clase 13: Relaciones 1 a 1 embebidas",
-      file: "Clase 13:  Relaciones uno a uno embebidas en MongoDB.enc.txt"
-    },
-    {
-      title: "Clase 14: Relaciones 1 a 1 con $lookup",
-      file: "Clase 14: Relaciones uno a uno con $lookup en MongoDB.enc.txt"
-    },
-    {
-      title: "Clase 15: Relaciones 1 a muchos embebidas y referenciadas",
-      file: "Clase 15: Relaciones Uno a Muchos: Embebidas y Referenciadas en Bases de Datos.enc.txt"
-    },
-    {
-      title: "Clase 16: Relaciones 1 a muchos con referencias",
-      file: "Clase 16: Relaciones Uno a Muchos con Referencias en Bases de Datos.enc.txt"
-    },
-    {
-      title: "Clase 17: Muchos a muchos: tiendas y productos",
-      file: "Clase 17:  Relaciones Muchos a Muchos en Bases de Datos: Tiendas y Productos.enc.txt"
-    },
-    {
-      title: "Clase 18: Muchos a muchos documentales",
-      file: "Clase 18: Relaciones Muchos a Muchos en Bases de Datos Documentales.enc.txt"
-    },
-    {
-      title: "Clase 19: Desnormalización",
-      file: "Clase 19: Desnormalización en Bases de Datos Documentales: Optimización Avanzada.enc.txt"
-    },
-    {
-      title: "Clase 20: Computed pattern",
-      file: "Clase 20 : Computed pattern en MongoDB para totales.enc.txt"
-    },
-    {
-      title: "README",
-      file: "README.enc.txt"
-    }
-  ];
-
-  const login = document.getElementById("login");
-  const app = document.getElementById("app");
-  const menu = document.getElementById("menu");
-  const content = document.getElementById("content-container");
-  const passwordInput = document.getElementById("password-input");
-  const submitButton = document.getElementById("submit-button");
-  const errorMessage = document.getElementById("error-message");
-
-  let password = "";
-  const converter = new showdown.Converter({
-    tables: true,
-    strikethrough: true,
-    tasklists: true
-  });
-
-  submitButton.addEventListener("click", () => {
-    password = passwordInput.value;
-
-    if (!password) {
-      errorMessage.textContent = "Debe ingresar una clave.";
-      return;
-    }
-
-    login.style.display = "none";
-    app.style.display = "flex";
-
-    buildMenu();
-    loadFile(files[0].file, files[0].title);
-  });
-
-  function buildMenu() {
-    menu.innerHTML = "";
-
-    files.forEach((item, index) => {
-      const li = document.createElement("li");
-      li.textContent = item.title;
-
-      li.addEventListener("click", () => {
-        document.querySelectorAll("#sidebar li").forEach(el => el.classList.remove("active"));
-        li.classList.add("active");
-        loadFile(item.file, item.title);
-      });
-
-      if (index === 0) li.classList.add("active");
-
-      menu.appendChild(li);
-    });
-  }
-
-  function loadFile(fileName, title) {
-    content.innerHTML = `<h2>Cargando: ${title}</h2>`;
-
-    fetch(fileName)
-      .then(res => {
-        if (!res.ok) {
-          throw new Error("No se pudo cargar el archivo: " + fileName);
-        }
-        return res.text();
-      })
-      .then(encrypted => {
-        const bytes = CryptoJS.AES.decrypt(encrypted, password);
-        const markdown = bytes.toString(CryptoJS.enc.Utf8);
-
-        if (!markdown) {
-          throw new Error("Clave incorrecta o archivo dañado.");
-        }
-
-        const html = converter.makeHtml(markdown);
-        content.innerHTML = html;
-
-        addCopyButtons();
-      })
-      .catch(error => {
-        content.innerHTML = `
-          <h2>Error</h2>
-          <p style="color:red;">${error.message}</p>
-        `;
-      });
-  }
-
-  function addCopyButtons() {
-    document.querySelectorAll("pre").forEach(pre => {
-      const button = document.createElement("button");
-      button.textContent = "Copiar";
-      button.className = "copy-button";
-
-      button.addEventListener("click", () => {
-        navigator.clipboard.writeText(pre.innerText);
-        button.textContent = "Copiado";
-        setTimeout(() => button.textContent = "Copiar", 1500);
-      });
-
-      pre.appendChild(button);
-    });
-  }
-</script>
-
-</body>
-</html>
+<div id="app" aria-label="Biblioteca MongoDB" hidden>
+<button id="mobile-menu-button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button><div id="sidebar-overlay"></div>
+<aside id="sidebar"><div class="sidebar-header"><h2>MongoDB DBA 2027</h2><button class="ui-button" id="lock">Bloquear</button></div>
+<div class="sidebar-profile"><img src="https://avatars.githubusercontent.com/u/7384546?v=4" alt="José Alejandro Jiménez Rosa"><strong>José Alejandro Jiménez Rosa</strong><div class="sidebar-profile-description">Biblioteca técnica personal · Operación, laboratorio e incidentes</div></div>
+<div id="search-box"><label for="chapter-search">Buscar en la biblioteca</label><input id="chapter-search" type="search" placeholder="Buscar capítulo o término…" autocomplete="off"></div><p id="search-result" aria-live="polite"></p><nav class="menu-container" aria-label="Capítulos"><div id="menu"></div></nav><div class="sidebar-footer">Manual operativo y libro técnico</div></aside>
+<main id="content"><header id="appbar"><div><h2 id="mode-title">Manual operativo</h2><span id="chapter-position" class="chapter-kicker"></span></div><div id="controls"><button id="mode-toggle" class="ui-button secondary">Modo libro</button><button id="theme-toggle" class="ui-button secondary">Tema oscuro</button><button id="index-button" class="ui-button secondary">Índice</button></div></header><div id="content-container"><details id="toc" open><summary>Contenido de la sección</summary><nav id="toc-links" aria-label="Índice de sección"></nav></details><div id="article"></div><nav id="chapter-nav"><button id="prev" class="ui-button">← Anterior</button><button id="next" class="ui-button">Siguiente →</button></nav></div></main></div>
+<script src="manual-2027/viewer.js" defer></script>
+</body></html>
