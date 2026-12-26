@@ -30,6 +30,143 @@ main{padding:24px clamp(18px,4vw,55px);min-width:0;max-width:1250px;width:100%;m
 @media(max-width:800px){header{padding:12px}.brandtitle{font-size:17px}#shell{display:block}aside{position:relative;height:auto;max-height:53vh;border-right:0;border-bottom:1px solid var(--edge)}main{padding:15px}#gate{margin:5vh auto}}
 @media print{header,aside,#toc,.bar,#status,.copyrow,.notice,#navtoggle{display:none!important}#shell{display:block}body,main,#article{background:white;color:black}#article pre{background:#f4f4f4;color:black;white-space:pre-wrap}code,a{color:black}#article th{background:#eee;color:black}}
 
+/* ------------- */
+/* ===== PORTADA ORIGINAL DBA ===== */
+
+body.locked {
+    background: #f4f6f8;
+    font-family: Arial, sans-serif;
+    color-scheme: light;
+}
+
+body.locked .gatewrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#gate {
+    width: 100%;
+    max-width: 770px;
+    padding: 35px;
+    margin: 0;
+    background: #ffffff;
+    color: #1f2937;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+    text-align: center;
+}
+
+#gate h2 {
+    font-size: 32px;
+    color: #1f2937;
+    margin: 18px 0 20px;
+    line-height: 1.2;
+}
+
+#gate .gate-subtitle {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1f2937;
+    margin: 0 0 20px;
+}
+
+#gate .gate-profile img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
+    margin: 15px auto 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.2);
+}
+
+#gate .gate-profile strong {
+    font-size: 16px;
+    color: #1f2937;
+}
+
+#gate .credentials {
+    font-size: 16px;
+    color: #1f2937;
+    line-height: 1.3;
+}
+
+#gate .gate-description {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #1f2937;
+    margin: 17px 0 32px;
+}
+
+#gate #unlock {
+    width: 84%;
+    max-width: none;
+    margin: auto;
+}
+
+#gate #pass {
+    height: 42px;
+    padding: 12px 40px 12px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #e8effc;
+    color: #1f2937;
+}
+
+#gate #showpass {
+    height: 40px;
+}
+
+#gate #enter {
+    display: inline-block;
+    width: auto;
+    padding: 12px 24px;
+    margin-top: 12px;
+    font-size: 14px;
+    background: #16a34a;
+    border: none;
+    border-radius: 8px;
+}
+
+#gate #enter:hover {
+    background: #15803d;
+}
+
+#gate .gate-footer {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+#gate .gate-footer a {
+    color: #15803d;
+}
+
+#gate #error {
+    color: #b91c1c;
+}
+
+#gate #error:empty {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    #gate { padding: 25px 20px; }
+    #gate h2 { font-size: 26px; }
+    #gate .gate-subtitle { font-size: 18px; }
+    #gate .gate-profile img {
+        width: 150px;
+        height: 150px;
+    }
+    #gate #unlock { width: 100%; }
+}
+
+/* *------** */
 
 /* Identidad visual personal: misma portada y retrato del portal original. */
 body.locked{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1a2f4b 0%,#152032 51%,#101622 100%)}
