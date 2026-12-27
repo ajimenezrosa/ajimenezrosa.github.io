@@ -165,6 +165,8 @@ font-size:20px;
 .ruta-avance .avance-btn:disabled{opacity:.5;cursor:not-allowed}
 
 </style>
+<script src="progreso-publico.js"></script>
+<script src="progreso-cliente.js"></script>
 </head>
 
 <body>
@@ -192,6 +194,21 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 </section>
 
 <input class="search" id="search" placeholder="Buscar cursos...">
+<details class="roadmap-header" id="publicar-avances" style="padding:16px;margin-bottom:22px">
+  <summary style="cursor:pointer;font-weight:700;color:var(--brand2)">🌐 Publicar mis avances</summary>
+  <p>Los visitantes ven los porcentajes publicados en GitHub. Tus cambios desde las fichas son personales hasta que los publiques.</p>
+  <p>1. Actualiza tus niveles y porcentajes. 2. Prepara y copia el archivo. 3. Ábrelo en GitHub, reemplaza el contenido y guarda el commit con tu cuenta.</p>
+  <div class="course-actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button id="publicar-preparar" class="btn" type="button" style="border:0;cursor:pointer">Preparar archivo de avances</button>
+    <a class="btn" href="https://github.com/ajimenezrosa/ajimenezrosa.github.io/edit/main/Entrenamiento/progreso-publico.js" target="_blank" rel="noopener noreferrer">Editar avance público en GitHub ↗</a>
+  </div>
+  <div id="publicar-output" hidden>
+    <label for="publicar-texto" style="display:block;margin:12px 0 5px">Contenido para publicar (solo niveles y porcentajes)</label>
+    <textarea id="publicar-texto" readonly rows="13" style="box-sizing:border-box;width:100%;border-radius:10px;background:#0b1220;color:var(--text);border:1px solid var(--line);padding:12px;font:13px monospace"></textarea>
+    <button id="publicar-copiar" class="btn" type="button" style="border:0;cursor:pointer">Copiar contenido</button>
+  </div>
+  <p role="status" id="publicar-status" style="font-size:13px"></p>
+</details>
 
 
 <!-- IDIOMAS 2027 -->
@@ -321,7 +338,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         </label>
       </fieldset>
     </div>
-    <p class="i27-note" id="i27-save-status" role="status">El nivel se guarda solo en este navegador.</p>
+    <p class="i27-note" id="i27-save-status" role="status">El nivel personal se guarda en este navegador; usa Publicar mis avances para actualizar la versión pública.</p>
   </div>
 </section>
 
@@ -336,7 +353,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
   const readAcademy = () => { try { const obj=JSON.parse(localStorage.getItem(academyKey)||"{}"); return obj && typeof obj==="object"&&!Array.isArray(obj)?obj:{}; } catch { return {}; } };
   const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
   const notice = root.querySelector("#i27-save-status");
-  const localNote = "El nivel se guarda solo en este navegador.";
+  const localNote = "El cambio es local hasta publicarlo en GitHub.";
   let saved = {};
   let storageAvailable = true;
   try {
@@ -367,8 +384,8 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       summary.textContent = done + (academyIds.has(id) ? " % de ruta estimada · Nivel " : " % completado · Nivel ") + (cefr || "sin evaluar");
     };
     const syncAcademy = () => {
-      const entry = readAcademy()[id];
-      const cefr = levels.includes(entry?.level) ? entry.level : levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
+      const entry = window.DBAProgress?.getLanguage(id) || readAcademy()[id];
+      const cefr = entry?.level === "" ? "" : levels.includes(entry?.level) ? entry.level : levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
       level.value = cefr;
       percent.value = routeProgress(cefr, entry?.pct?.[cefr]);
     };
@@ -379,16 +396,17 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
     update();
 
     const save = () => {
-      if (academyIds.has(id) && levels.includes(level.value)) {
+      if (academyIds.has(id)) {
         try {
-          const all = readAcademy();
-          all[id] = {...(all[id] || {}), level:level.value, pct:all[id]?.pct || {}, done:all[id]?.done || []};
-          localStorage.setItem(academyKey,JSON.stringify(all));
+          const entry = window.DBAProgress?.getLanguage(id) || readAcademy()[id] || {};
+          const next = {...entry, level:level.value, pct:entry.pct || {}, done:entry.done || []};
+          if (window.DBAProgress) {
+            if(!window.DBAProgress.saveLanguage(id,next))throw Error("storage");
+          } else {
+            const all=readAcademy();all[id]=next;localStorage.setItem(academyKey,JSON.stringify(all));
+          }
+          percent.value = routeProgress(level.value,next.pct[level.value]);
         } catch { notice.textContent = "No se pudo guardar el nivel."; }
-        percent.value = routeProgress(level.value, readAcademy()[id]?.pct?.[level.value]);
-      } else if (academyIds.has(id) && !level.value) {
-        try { const all=readAcademy(); if(all[id]) { all[id].level=""; localStorage.setItem(academyKey,JSON.stringify(all)); } } catch {}
-        percent.value=0;
       }
       readFields();
       saved[id] = { ...state[id] };
@@ -447,7 +465,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
     <h2 id="ruta-dba-title">Especialización DBA Multiplataforma &amp; Cloud</h2>
     <p>Ruta avanzada para fortalecer la administración de bases de datos de producción, alta disponibilidad (HA), recuperación ante desastres (DR), seguridad, rendimiento, migraciones, capacidad y automatización.</p>
     <div class="badges"><span class="badge">15 cursos Udemy</span><span class="badge">4 motores de bases de datos</span><span class="badge">Certificación DP-300</span><span class="badge">Laboratorios prácticos</span></div>
-    <p class="i27-note" style="font-size:13px">Usa <strong>Actualizar avance</strong> en cualquier curso para modificar su porcentaje (0–100). Tu avance se guarda en este navegador; los cursos agrupados calculan el promedio de sus partes.</p>
+    <p class="i27-note" style="font-size:13px">Usa <strong>Actualizar avance</strong> en cualquier curso para modificar su porcentaje (0–100). Tu avance personal se guarda en este navegador; usa Publicar mis avances para compartirlo. Los cursos agrupados calculan el promedio de sus partes.</p>
     <a class="btn" href="https://bancopopulardo.udemy.com/home/my-courses/learning/" target="_blank" rel="noopener noreferrer">Abrir Udemy Business · Banco Popular ↗</a>
   </header>
   <h2 class="section-title"><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>01 · MySQL — Administración de producción</h2>
@@ -1572,19 +1590,16 @@ c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
 <script>
 (() => {
   "use strict";
-  const KEY = "ruta-dba:cursos:progreso:v1";
+  const KEY = "ruta-dba:cursos:progreso:v2";
+  const LEGACY = "ruta-dba:cursos:progreso:v1";
   const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value)||0)));
-  function readSaved() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
-      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
-    } catch { return {}; }
-  }
-  let saved = readSaved();
-  const initial = node => clamp(node.dataset.completado);
+  const transient = new Map();
+  const legacyRead=()=>{try{return JSON.parse(localStorage.getItem(LEGACY)||"{}")||{}}catch{return {}}};
   const read = node => {
-    const id = node.dataset.courseProgressId;
-    return Object.prototype.hasOwnProperty.call(saved,id) && typeof saved[id] === "number" && Number.isFinite(saved[id]) ? clamp(saved[id]) : initial(node);
+    const id=node.dataset.courseProgressId;
+    if(transient.has(id))return transient.get(id);
+    if(window.DBAProgress)return window.DBAProgress.getCourse(id,node.dataset.completado);
+    const cached=legacyRead()[id];return typeof cached==="number"?clamp(cached):clamp(node.dataset.completado);
   };
   const status = value => value === 100 ? "Completado" : value === 0 ? "Pendiente" : "En progreso";
   const items = [];
@@ -1627,14 +1642,13 @@ c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
       group.meter.update(values.every(v=>v===100)?100:Math.min(99,Math.round(avg)));
     }
   }
-  function saveValue(id,value) {
-    saved={...readSaved(),...saved,[id]:value};
-    try {
-      // Read again to keep advances stored by other tabs.
-      saved={...saved,...readSaved(),[id]:value};
-      localStorage.setItem(KEY,JSON.stringify(saved));
-      return true;
-    } catch { return false; }
+  function saveValue(node,value) {
+    const id=node.dataset.courseProgressId;
+    let ok=false;
+    if(window.DBAProgress)ok=window.DBAProgress.saveCourse(id,value,node.dataset.completado);
+    else {try {const all=legacyRead();all[id]=value;localStorage.setItem(LEGACY,JSON.stringify(all));ok=true;}catch{}}
+    if(ok)transient.delete(id);else transient.set(id,value);
+    return ok;
   }
   function editable(node,title,mark) {
     const id=node.dataset.courseProgressId;
@@ -1681,7 +1695,7 @@ c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
     const commit=()=>{
       if(input.value.trim()===""||!Number.isFinite(Number(input.value))) {notice.textContent="Introduce un número entre 0 y 100.";input.focus();return;}
       const amount=clamp(input.value);
-      const persisted=saveValue(id,amount);
+      const persisted=saveValue(node,amount);
       setOpen(false);
       refresh();
       notice.textContent=persisted?"Avance guardado: "+amount+" %.":"Avance actualizado temporalmente; el navegador no permitió guardarlo.";
@@ -1720,8 +1734,24 @@ c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
       if(action)action.before(item.meter.wrap);else card.append(item.meter.wrap);
     }
   }
-  window.addEventListener("storage",event=>{if(event.key===KEY){saved=readSaved();refresh();}});
+  window.addEventListener("storage",event=>{if(event.key===KEY||event.key===LEGACY){transient.clear();refresh();}});
   refresh();
+})();
+</script>
+<script>
+(() => {
+  const prepare=document.getElementById("publicar-preparar"),output=document.getElementById("publicar-output"),field=document.getElementById("publicar-texto"),notice=document.getElementById("publicar-status"),copy=document.getElementById("publicar-copiar");
+  prepare.addEventListener("click",()=>{
+    if(!window.DBAProgress){notice.textContent="No se cargó el sistema de progreso público; recarga la página.";return;}
+    field.value=window.DBAProgress.buildPublic(document.querySelectorAll("[data-course-progress-id][data-completado]"));
+    output.hidden=false;
+    notice.textContent="Archivo preparado. Cópialo y guarda el cambio en GitHub para que lo vean todos.";
+  });
+  copy.addEventListener("click",async()=>{
+    if(!field.value)return;
+    try{await navigator.clipboard.writeText(field.value);notice.textContent="Contenido copiado. Abre y edita el archivo en GitHub.";}
+    catch{field.focus();field.select();notice.textContent="Seleccioné el contenido. Usa Ctrl+C o Copiar y pégalo en GitHub.";}
+  });
 })();
 </script>
 
