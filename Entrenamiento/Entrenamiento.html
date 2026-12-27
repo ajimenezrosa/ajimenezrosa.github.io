@@ -176,6 +176,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 </section>
 
 <input class="search" id="search" placeholder="Buscar cursos...">
+<a class="btn" style="margin:0 0 20px 8px" href="#idiomas-2027">🌐 Mi academia de idiomas</a>
 
 
 <!-- Cada curso usa data-completado="0": cambia solo el número (0–100). Los grupos calculan el promedio de sus partes. -->
@@ -1319,6 +1320,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 <!-- IDIOMAS 2027 -->
 <section id="idiomas-2027" aria-labelledby="idiomas-2027-title">
   <h2 id="idiomas-2027-title" class="section-title">🌐 Idiomas · Plan 2027</h2>
+  <p class="i27-note">Academia personal de inglés, alemán e italiano · Ruta A1–C2, unidades, ejemplos, ejercicios y progreso editable. Los recursos externos y el curso de ruso se conservan.</p>
   <div class="i27-tabs" role="tablist" aria-label="Idiomas 2027">
     <button type="button" id="i27-tab-cursos" role="tab" aria-selected="true" aria-controls="i27-cursos">Cursos</button>
     <button type="button" id="i27-tab-progreso" role="tab" aria-selected="false" aria-controls="i27-progreso" tabindex="-1">Mi progreso</button>
@@ -1349,7 +1351,9 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
           <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
         </div>
         <div class="course-actions">
-          <a class="btn" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="btn" href="Idiomas/Aleman.html">Abrir academia A1–C2 →</a>
+          
+          <a class="secondary-link" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
         </div>
       </article>
       <article class="card study-course" data-i27-card="it" data-completado="0">
@@ -1362,7 +1366,9 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
           <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
         </div>
         <div class="course-actions">
-          <a class="btn" href="https://www.raiscuola.rai.it/percorsi/corsoditalianoperstranieri" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="btn" href="Idiomas/Italiano.html">Abrir academia A1–C2 →</a>
+          
+          <a class="secondary-link" href="https://www.raiscuola.rai.it/percorsi/corsoditalianoperstranieri" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
         </div>
       </article>
       <article class="card study-course" data-i27-card="en" data-completado="0">
@@ -1375,13 +1381,15 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
           <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
         </div>
         <div class="course-actions">
-          <a class="btn" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="btn" href="Idiomas/Ingles.html">Abrir academia A1–C2 →</a>
+          
+          <a class="secondary-link" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
         </div>
       </article>
     </div>
   </div>
   <div id="i27-progreso" role="tabpanel" aria-labelledby="i27-tab-progreso" tabindex="0" hidden>
-    <p class="i27-note">El porcentaje se cambia en el HTML (data-completado). El nivel A1–C2 es tu autoevaluación, no una certificación.</p>
+    <p class="i27-note">Para inglés, alemán e italiano, el nivel y el porcentaje dentro del nivel se editan en cada academia. Aquí se muestra el progreso estimado de la ruta A1–C2 y puedes cambiar el nivel actual. Ruso conserva el porcentaje definido en el HTML. El nivel es una autoevaluación, no una certificación.</p>
     <div class="cards">
       <fieldset class="i27-row" data-i27-row="ru">
         <legend>Ruso</legend>
@@ -1398,7 +1406,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       </fieldset>
       <fieldset class="i27-row" data-i27-row="de">
         <legend>Alemán</legend>
-        <label>Curso completado (%)
+        <label>Avance de la ruta (%)
           <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
         </label>
         <label>Nivel estimado
@@ -1411,7 +1419,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       </fieldset>
       <fieldset class="i27-row" data-i27-row="it">
         <legend>Italiano</legend>
-        <label>Curso completado (%)
+        <label>Avance de la ruta (%)
           <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
         </label>
         <label>Nivel estimado
@@ -1424,7 +1432,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       </fieldset>
       <fieldset class="i27-row" data-i27-row="en">
         <legend>Inglés</legend>
-        <label>Curso completado (%)
+        <label>Avance de la ruta (%)
           <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
         </label>
         <label>Nivel estimado
@@ -1446,6 +1454,9 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
   "use strict";
   const root = document.getElementById("idiomas-2027");
   const key = "ruta-dba:idiomas:2027:v1";
+  const academyKey = "ruta-dba:academia:idiomas:v1";
+  const academyIds = new Set(["de","it","en"]);
+  const readAcademy = () => { try { const obj=JSON.parse(localStorage.getItem(academyKey)||"{}"); return obj && typeof obj==="object"&&!Array.isArray(obj)?obj:{}; } catch { return {}; } };
   const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
   const notice = root.querySelector("#i27-save-status");
   const localNote = "El nivel se guarda solo en este navegador.";
@@ -1459,6 +1470,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
   }
 
   const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+  const routeProgress = (level, pct) => { const idx=levels.indexOf(level); return idx<0 ? 0 : idx===5&&clamp(pct)===100 ? 100 : Math.min(99,Math.round((idx*100+clamp(pct))/6)); };
   const cards = new Map(Array.from(root.querySelectorAll("[data-i27-card]"), card => [card.dataset.i27Card, card]));
   const state = {};
   for (const row of root.querySelectorAll("[data-i27-row]")) {
@@ -1475,16 +1487,34 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       const status = done === 100 ? "Completado" : done > 0 ? "En progreso" : "Pendiente";
       marker.textContent = courseId + " · " + status;
       bar.value = done;
-      summary.textContent = done + " % completado · Nivel " + (cefr || "sin evaluar");
+      summary.textContent = done + (academyIds.has(id) ? " % de ruta estimada · Nivel " : " % completado · Nivel ") + (cefr || "sin evaluar");
     };
-    percent.value = clamp(card.dataset.completado);
-    level.value = levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
+    const syncAcademy = () => {
+      const entry = readAcademy()[id];
+      const cefr = levels.includes(entry?.level) ? entry.level : levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
+      level.value = cefr;
+      percent.value = routeProgress(cefr, entry?.pct?.[cefr]);
+    };
+    if (academyIds.has(id)) syncAcademy();
+    else { percent.value = clamp(card.dataset.completado); level.value = levels.includes(saved[id]?.cefr) ? saved[id].cefr : ""; }
     const readFields = () => { state[id] = { done: clamp(percent.value), cefr: level.value }; };
     readFields();
     update();
 
     const save = () => {
+      if (academyIds.has(id) && levels.includes(level.value)) {
+        try {
+          const all = readAcademy();
+          all[id] = {...(all[id] || {}), level:level.value, pct:all[id]?.pct || {}, done:all[id]?.done || []};
+          localStorage.setItem(academyKey,JSON.stringify(all));
+        } catch { notice.textContent = "No se pudo guardar el nivel."; }
+        percent.value = routeProgress(level.value, readAcademy()[id]?.pct?.[level.value]);
+      } else if (academyIds.has(id) && !level.value) {
+        try { const all=readAcademy(); if(all[id]) { all[id].level=""; localStorage.setItem(academyKey,JSON.stringify(all)); } } catch {}
+        percent.value=0;
+      }
       readFields();
+      saved[id] = { ...state[id] };
       percent.value = state[id].done;
       update();
       try {
@@ -1495,6 +1525,13 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       }
     };
     level.addEventListener("change", save);
+    if (academyIds.has(id)) {
+      // Las páginas comparten almacenamiento del mismo origen.
+      const refresh = () => { syncAcademy(); readFields(); update(); };
+      window.addEventListener("storage", event => { if(event.key===academyKey) refresh(); });
+      window.addEventListener("pageshow", refresh);
+      window.addEventListener("focus", refresh);
+    }
   }
   if (!storageAvailable) notice.textContent = "El almacenamiento local no está disponible en este navegador.";
 
