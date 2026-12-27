@@ -176,8 +176,252 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 </section>
 
 <input class="search" id="search" placeholder="Buscar cursos...">
-<a class="btn" style="margin:0 0 20px 8px" href="#idiomas-2027">🌐 Mi academia de idiomas</a>
 
+
+<!-- IDIOMAS 2027 -->
+<section id="idiomas-2027" aria-labelledby="idiomas-2027-title">
+  <h2 id="idiomas-2027-title" class="section-title">🌐 Idiomas · Plan 2027</h2>
+  <p class="i27-note">Academia personal de inglés, alemán e italiano · Ruta A1–C2, unidades, ejemplos, ejercicios y progreso editable. Los recursos externos y el curso de ruso se conservan.</p>
+  <div class="i27-tabs" role="tablist" aria-label="Idiomas 2027">
+    <button type="button" id="i27-tab-cursos" role="tab" aria-selected="true" aria-controls="i27-cursos">Cursos</button>
+    <button type="button" id="i27-tab-progreso" role="tab" aria-selected="false" aria-controls="i27-progreso" tabindex="-1">Mi progreso</button>
+  </div>
+  <div id="i27-cursos" role="tabpanel" aria-labelledby="i27-tab-cursos" tabindex="0">
+    <div class="cards">
+      <article class="card study-course" data-i27-card="ru" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-01 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">RU</span>Ruso</h3>
+        <p class="course-meta">Instituto Pushkin · A1 · Gratis</p>
+        <p>Alfabeto cirílico, pronunciación y frases cotidianas.<br>Meta: leer palabras sencillas y presentarte en ruso.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Ruso"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="https://www.pushkininstitute.ru/beginner" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="secondary-link" href="https://rusoconnina.com/courses/ruso-desde-cero/ruso-desde-cero/" target="_blank" rel="noopener noreferrer">Empezar en español ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="de" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-02 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">DE</span>Alemán</h3>
+        <p class="course-meta">Deutsche Welle · Nicos Weg · A1–B1 · Gratis</p>
+        <p>Videos, vocabulario y ejercicios. Empieza por A1.<br>Meta inicial: saludar, presentarte y pedir indicaciones.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Alemán"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="Idiomas/Aleman.html">Abrir academia A1–C2 →</a>
+          
+          <a class="secondary-link" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="it" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-03 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">IT</span>Italiano</h3>
+        <p class="course-meta">Rai Scuola · Italiano para extranjeros · Gratis</p>
+        <p>Videolecciones y vocabulario de situaciones cotidianas.<br>Meta: presentarte y pedir algo en un café.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Italiano"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="Idiomas/Italiano.html">Abrir academia A1–C2 →</a>
+          
+          <a class="secondary-link" href="https://www.raiscuola.rai.it/percorsi/corsoditalianoperstranieri" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+      <article class="card study-course" data-i27-card="en" data-completado="0">
+        <span class="course-status" data-i27-status>IDI-04 · Pendiente</span>
+        <h3><span class="study-icon" aria-hidden="true">EN</span>Inglés</h3>
+        <p class="course-meta">British Council · Comprensión oral B1 · Gratis</p>
+        <p>Audios y ejercicios de llamadas, reuniones y entrevistas.<br>Meta: resumir una reunión y explicar una tarea de DBA.</p>
+        <div class="i27-meter">
+          <progress max="100" value="0" aria-label="Avance de Inglés"></progress>
+          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
+        </div>
+        <div class="course-actions">
+          <a class="btn" href="Idiomas/Ingles.html">Abrir academia A1–C2 →</a>
+          
+          <a class="secondary-link" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div id="i27-progreso" role="tabpanel" aria-labelledby="i27-tab-progreso" tabindex="0" hidden>
+    <p class="i27-note">Para inglés, alemán e italiano, el nivel y el porcentaje dentro del nivel se editan en cada academia. Aquí se muestra el progreso estimado de la ruta A1–C2 y puedes cambiar el nivel actual. Ruso conserva el porcentaje definido en el HTML. El nivel es una autoevaluación, no una certificación.</p>
+    <div class="cards">
+      <fieldset class="i27-row" data-i27-row="ru">
+        <legend>Ruso</legend>
+        <label>Curso completado (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="de">
+        <legend>Alemán</legend>
+        <label>Avance de la ruta (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="it">
+        <legend>Italiano</legend>
+        <label>Avance de la ruta (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="i27-row" data-i27-row="en">
+        <legend>Inglés</legend>
+        <label>Avance de la ruta (%)
+          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
+        </label>
+        <label>Nivel estimado
+          <select data-i27-level>
+            <option value="">Sin evaluar</option>
+            <option>A1</option><option>A2</option><option>B1</option>
+            <option>B2</option><option>C1</option><option>C2</option>
+          </select>
+        </label>
+      </fieldset>
+    </div>
+    <p class="i27-note" id="i27-save-status" role="status">El nivel se guarda solo en este navegador.</p>
+  </div>
+</section>
+
+
+<script>
+(() => {
+  "use strict";
+  const root = document.getElementById("idiomas-2027");
+  const key = "ruta-dba:idiomas:2027:v1";
+  const academyKey = "ruta-dba:academia:idiomas:v1";
+  const academyIds = new Set(["de","it","en"]);
+  const readAcademy = () => { try { const obj=JSON.parse(localStorage.getItem(academyKey)||"{}"); return obj && typeof obj==="object"&&!Array.isArray(obj)?obj:{}; } catch { return {}; } };
+  const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const notice = root.querySelector("#i27-save-status");
+  const localNote = "El nivel se guarda solo en este navegador.";
+  let saved = {};
+  let storageAvailable = true;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
+  } catch {
+    try { localStorage.getItem(key); } catch { storageAvailable = false; }
+  }
+
+  const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+  const routeProgress = (level, pct) => { const idx=levels.indexOf(level); return idx<0 ? 0 : idx===5&&clamp(pct)===100 ? 100 : Math.min(99,Math.round((idx*100+clamp(pct))/6)); };
+  const cards = new Map(Array.from(root.querySelectorAll("[data-i27-card]"), card => [card.dataset.i27Card, card]));
+  const state = {};
+  for (const row of root.querySelectorAll("[data-i27-row]")) {
+    const id = row.dataset.i27Row;
+    const card = cards.get(id);
+    const percent = row.querySelector("[data-i27-percent]");
+    const level = row.querySelector("[data-i27-level]");
+    const marker = card.querySelector("[data-i27-status]");
+    const courseId = marker.textContent.split(" · ")[0];
+    const bar = card.querySelector("progress");
+    const summary = card.querySelector("[data-i27-summary]");
+    const update = () => {
+      const { done, cefr } = state[id];
+      const status = done === 100 ? "Completado" : done > 0 ? "En progreso" : "Pendiente";
+      marker.textContent = courseId + " · " + status;
+      bar.value = done;
+      summary.textContent = done + (academyIds.has(id) ? " % de ruta estimada · Nivel " : " % completado · Nivel ") + (cefr || "sin evaluar");
+    };
+    const syncAcademy = () => {
+      const entry = readAcademy()[id];
+      const cefr = levels.includes(entry?.level) ? entry.level : levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
+      level.value = cefr;
+      percent.value = routeProgress(cefr, entry?.pct?.[cefr]);
+    };
+    if (academyIds.has(id)) syncAcademy();
+    else { percent.value = clamp(card.dataset.completado); level.value = levels.includes(saved[id]?.cefr) ? saved[id].cefr : ""; }
+    const readFields = () => { state[id] = { done: clamp(percent.value), cefr: level.value }; };
+    readFields();
+    update();
+
+    const save = () => {
+      if (academyIds.has(id) && levels.includes(level.value)) {
+        try {
+          const all = readAcademy();
+          all[id] = {...(all[id] || {}), level:level.value, pct:all[id]?.pct || {}, done:all[id]?.done || []};
+          localStorage.setItem(academyKey,JSON.stringify(all));
+        } catch { notice.textContent = "No se pudo guardar el nivel."; }
+        percent.value = routeProgress(level.value, readAcademy()[id]?.pct?.[level.value]);
+      } else if (academyIds.has(id) && !level.value) {
+        try { const all=readAcademy(); if(all[id]) { all[id].level=""; localStorage.setItem(academyKey,JSON.stringify(all)); } } catch {}
+        percent.value=0;
+      }
+      readFields();
+      saved[id] = { ...state[id] };
+      percent.value = state[id].done;
+      update();
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+        notice.textContent = "Progreso guardado. " + localNote;
+      } catch {
+        notice.textContent = "No se pudo guardar en este navegador. Los cambios se perderán al recargar.";
+      }
+    };
+    level.addEventListener("change", save);
+    if (academyIds.has(id)) {
+      // Las páginas comparten almacenamiento del mismo origen.
+      const refresh = () => { syncAcademy(); readFields(); update(); };
+      window.addEventListener("storage", event => { if(event.key===academyKey) refresh(); });
+      window.addEventListener("pageshow", refresh);
+      window.addEventListener("focus", refresh);
+    }
+  }
+  if (!storageAvailable) notice.textContent = "El almacenamiento local no está disponible en este navegador.";
+
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const activate = (active, focus = false) => {
+    tabs.forEach(tab => {
+      const selected = tab === active;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    });
+    if (focus) active.focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", event => {
+      const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      const target = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
+        : direction ? (index + direction + tabs.length) % tabs.length : null;
+      if (target === null) return;
+      event.preventDefault();
+      activate(tabs[target], true);
+    });
+  });
+  // Si se usa el buscador general, volver a la pestaña de cursos.
+  document.getElementById("search")?.addEventListener("input", () => activate(tabs[0]));
+})();
+</script>
+<!-- FIN IDIOMAS 2027 -->
 
 <!-- Cada curso usa data-completado="0": cambia solo el número (0–100). Los grupos calculan el promedio de sus partes. -->
 <!-- RUTA DBA AVANZADA 2027 — cursos planificados -->
@@ -1292,275 +1536,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 
-<!-- PROYECTO MAESTRO DE ESTUDIOS -->
 
-<h2 class="section-title"><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Plan Maestro de Especialización (2026–2029)</h2>
-
-<div class="card">
-    <span style="background:#0a8f08;padding:5px 10px;border-radius:20px;font-size:12px;">📚 Plan de Estudio</span>
-
-    <h3><span class="study-icon icon-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 5v14c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 0v14"/></svg></span>Database, Linux, Cloud, DevOps & IA Roadmap</h3>
-
-    <p>
-        Proyecto personal de especialización profesional para los próximos años.
-        Incluye rutas de aprendizaje, certificaciones, laboratorios, documentación,
-        proyectos prácticos y objetivos de carrera orientados a Database Administration,
-        Linux, Cloud Computing, DevOps, Kubernetes, Ciberseguridad, Inteligencia Artificial
-        y Arquitectura de Soluciones.
-    </p>
-
-    <a class="btn"
-       href="../Database-Linux-Master-Roadmap/index.html"
-       target="_blank">
-        Abrir Proyecto-
-    </a>
-</div>
-
-
-<!-- IDIOMAS 2027 -->
-<section id="idiomas-2027" aria-labelledby="idiomas-2027-title">
-  <h2 id="idiomas-2027-title" class="section-title">🌐 Idiomas · Plan 2027</h2>
-  <p class="i27-note">Academia personal de inglés, alemán e italiano · Ruta A1–C2, unidades, ejemplos, ejercicios y progreso editable. Los recursos externos y el curso de ruso se conservan.</p>
-  <div class="i27-tabs" role="tablist" aria-label="Idiomas 2027">
-    <button type="button" id="i27-tab-cursos" role="tab" aria-selected="true" aria-controls="i27-cursos">Cursos</button>
-    <button type="button" id="i27-tab-progreso" role="tab" aria-selected="false" aria-controls="i27-progreso" tabindex="-1">Mi progreso</button>
-  </div>
-  <div id="i27-cursos" role="tabpanel" aria-labelledby="i27-tab-cursos" tabindex="0">
-    <div class="cards">
-      <article class="card study-course" data-i27-card="ru" data-completado="0">
-        <span class="course-status" data-i27-status>IDI-01 · Pendiente</span>
-        <h3><span class="study-icon" aria-hidden="true">RU</span>Ruso</h3>
-        <p class="course-meta">Instituto Pushkin · A1 · Gratis</p>
-        <p>Alfabeto cirílico, pronunciación y frases cotidianas.<br>Meta: leer palabras sencillas y presentarte en ruso.</p>
-        <div class="i27-meter">
-          <progress max="100" value="0" aria-label="Avance de Ruso"></progress>
-          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
-        </div>
-        <div class="course-actions">
-          <a class="btn" href="https://www.pushkininstitute.ru/beginner" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
-          <a class="secondary-link" href="https://rusoconnina.com/courses/ruso-desde-cero/ruso-desde-cero/" target="_blank" rel="noopener noreferrer">Empezar en español ↗</a>
-        </div>
-      </article>
-      <article class="card study-course" data-i27-card="de" data-completado="0">
-        <span class="course-status" data-i27-status>IDI-02 · Pendiente</span>
-        <h3><span class="study-icon" aria-hidden="true">DE</span>Alemán</h3>
-        <p class="course-meta">Deutsche Welle · Nicos Weg · A1–B1 · Gratis</p>
-        <p>Videos, vocabulario y ejercicios. Empieza por A1.<br>Meta inicial: saludar, presentarte y pedir indicaciones.</p>
-        <div class="i27-meter">
-          <progress max="100" value="0" aria-label="Avance de Alemán"></progress>
-          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
-        </div>
-        <div class="course-actions">
-          <a class="btn" href="Idiomas/Aleman.html">Abrir academia A1–C2 →</a>
-          
-          <a class="secondary-link" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
-        </div>
-      </article>
-      <article class="card study-course" data-i27-card="it" data-completado="0">
-        <span class="course-status" data-i27-status>IDI-03 · Pendiente</span>
-        <h3><span class="study-icon" aria-hidden="true">IT</span>Italiano</h3>
-        <p class="course-meta">Rai Scuola · Italiano para extranjeros · Gratis</p>
-        <p>Videolecciones y vocabulario de situaciones cotidianas.<br>Meta: presentarte y pedir algo en un café.</p>
-        <div class="i27-meter">
-          <progress max="100" value="0" aria-label="Avance de Italiano"></progress>
-          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
-        </div>
-        <div class="course-actions">
-          <a class="btn" href="Idiomas/Italiano.html">Abrir academia A1–C2 →</a>
-          
-          <a class="secondary-link" href="https://www.raiscuola.rai.it/percorsi/corsoditalianoperstranieri" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
-        </div>
-      </article>
-      <article class="card study-course" data-i27-card="en" data-completado="0">
-        <span class="course-status" data-i27-status>IDI-04 · Pendiente</span>
-        <h3><span class="study-icon" aria-hidden="true">EN</span>Inglés</h3>
-        <p class="course-meta">British Council · Comprensión oral B1 · Gratis</p>
-        <p>Audios y ejercicios de llamadas, reuniones y entrevistas.<br>Meta: resumir una reunión y explicar una tarea de DBA.</p>
-        <div class="i27-meter">
-          <progress max="100" value="0" aria-label="Avance de Inglés"></progress>
-          <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
-        </div>
-        <div class="course-actions">
-          <a class="btn" href="Idiomas/Ingles.html">Abrir academia A1–C2 →</a>
-          
-          <a class="secondary-link" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
-        </div>
-      </article>
-    </div>
-  </div>
-  <div id="i27-progreso" role="tabpanel" aria-labelledby="i27-tab-progreso" tabindex="0" hidden>
-    <p class="i27-note">Para inglés, alemán e italiano, el nivel y el porcentaje dentro del nivel se editan en cada academia. Aquí se muestra el progreso estimado de la ruta A1–C2 y puedes cambiar el nivel actual. Ruso conserva el porcentaje definido en el HTML. El nivel es una autoevaluación, no una certificación.</p>
-    <div class="cards">
-      <fieldset class="i27-row" data-i27-row="ru">
-        <legend>Ruso</legend>
-        <label>Curso completado (%)
-          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
-        </label>
-        <label>Nivel estimado
-          <select data-i27-level>
-            <option value="">Sin evaluar</option>
-            <option>A1</option><option>A2</option><option>B1</option>
-            <option>B2</option><option>C1</option><option>C2</option>
-          </select>
-        </label>
-      </fieldset>
-      <fieldset class="i27-row" data-i27-row="de">
-        <legend>Alemán</legend>
-        <label>Avance de la ruta (%)
-          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
-        </label>
-        <label>Nivel estimado
-          <select data-i27-level>
-            <option value="">Sin evaluar</option>
-            <option>A1</option><option>A2</option><option>B1</option>
-            <option>B2</option><option>C1</option><option>C2</option>
-          </select>
-        </label>
-      </fieldset>
-      <fieldset class="i27-row" data-i27-row="it">
-        <legend>Italiano</legend>
-        <label>Avance de la ruta (%)
-          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
-        </label>
-        <label>Nivel estimado
-          <select data-i27-level>
-            <option value="">Sin evaluar</option>
-            <option>A1</option><option>A2</option><option>B1</option>
-            <option>B2</option><option>C1</option><option>C2</option>
-          </select>
-        </label>
-      </fieldset>
-      <fieldset class="i27-row" data-i27-row="en">
-        <legend>Inglés</legend>
-        <label>Avance de la ruta (%)
-          <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
-        </label>
-        <label>Nivel estimado
-          <select data-i27-level>
-            <option value="">Sin evaluar</option>
-            <option>A1</option><option>A2</option><option>B1</option>
-            <option>B2</option><option>C1</option><option>C2</option>
-          </select>
-        </label>
-      </fieldset>
-    </div>
-    <p class="i27-note" id="i27-save-status" role="status">El nivel se guarda solo en este navegador.</p>
-  </div>
-</section>
-
-
-<script>
-(() => {
-  "use strict";
-  const root = document.getElementById("idiomas-2027");
-  const key = "ruta-dba:idiomas:2027:v1";
-  const academyKey = "ruta-dba:academia:idiomas:v1";
-  const academyIds = new Set(["de","it","en"]);
-  const readAcademy = () => { try { const obj=JSON.parse(localStorage.getItem(academyKey)||"{}"); return obj && typeof obj==="object"&&!Array.isArray(obj)?obj:{}; } catch { return {}; } };
-  const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
-  const notice = root.querySelector("#i27-save-status");
-  const localNote = "El nivel se guarda solo en este navegador.";
-  let saved = {};
-  let storageAvailable = true;
-  try {
-    const parsed = JSON.parse(localStorage.getItem(key) || "{}");
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
-  } catch {
-    try { localStorage.getItem(key); } catch { storageAvailable = false; }
-  }
-
-  const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
-  const routeProgress = (level, pct) => { const idx=levels.indexOf(level); return idx<0 ? 0 : idx===5&&clamp(pct)===100 ? 100 : Math.min(99,Math.round((idx*100+clamp(pct))/6)); };
-  const cards = new Map(Array.from(root.querySelectorAll("[data-i27-card]"), card => [card.dataset.i27Card, card]));
-  const state = {};
-  for (const row of root.querySelectorAll("[data-i27-row]")) {
-    const id = row.dataset.i27Row;
-    const card = cards.get(id);
-    const percent = row.querySelector("[data-i27-percent]");
-    const level = row.querySelector("[data-i27-level]");
-    const marker = card.querySelector("[data-i27-status]");
-    const courseId = marker.textContent.split(" · ")[0];
-    const bar = card.querySelector("progress");
-    const summary = card.querySelector("[data-i27-summary]");
-    const update = () => {
-      const { done, cefr } = state[id];
-      const status = done === 100 ? "Completado" : done > 0 ? "En progreso" : "Pendiente";
-      marker.textContent = courseId + " · " + status;
-      bar.value = done;
-      summary.textContent = done + (academyIds.has(id) ? " % de ruta estimada · Nivel " : " % completado · Nivel ") + (cefr || "sin evaluar");
-    };
-    const syncAcademy = () => {
-      const entry = readAcademy()[id];
-      const cefr = levels.includes(entry?.level) ? entry.level : levels.includes(saved[id]?.cefr) ? saved[id].cefr : "";
-      level.value = cefr;
-      percent.value = routeProgress(cefr, entry?.pct?.[cefr]);
-    };
-    if (academyIds.has(id)) syncAcademy();
-    else { percent.value = clamp(card.dataset.completado); level.value = levels.includes(saved[id]?.cefr) ? saved[id].cefr : ""; }
-    const readFields = () => { state[id] = { done: clamp(percent.value), cefr: level.value }; };
-    readFields();
-    update();
-
-    const save = () => {
-      if (academyIds.has(id) && levels.includes(level.value)) {
-        try {
-          const all = readAcademy();
-          all[id] = {...(all[id] || {}), level:level.value, pct:all[id]?.pct || {}, done:all[id]?.done || []};
-          localStorage.setItem(academyKey,JSON.stringify(all));
-        } catch { notice.textContent = "No se pudo guardar el nivel."; }
-        percent.value = routeProgress(level.value, readAcademy()[id]?.pct?.[level.value]);
-      } else if (academyIds.has(id) && !level.value) {
-        try { const all=readAcademy(); if(all[id]) { all[id].level=""; localStorage.setItem(academyKey,JSON.stringify(all)); } } catch {}
-        percent.value=0;
-      }
-      readFields();
-      saved[id] = { ...state[id] };
-      percent.value = state[id].done;
-      update();
-      try {
-        localStorage.setItem(key, JSON.stringify(state));
-        notice.textContent = "Progreso guardado. " + localNote;
-      } catch {
-        notice.textContent = "No se pudo guardar en este navegador. Los cambios se perderán al recargar.";
-      }
-    };
-    level.addEventListener("change", save);
-    if (academyIds.has(id)) {
-      // Las páginas comparten almacenamiento del mismo origen.
-      const refresh = () => { syncAcademy(); readFields(); update(); };
-      window.addEventListener("storage", event => { if(event.key===academyKey) refresh(); });
-      window.addEventListener("pageshow", refresh);
-      window.addEventListener("focus", refresh);
-    }
-  }
-  if (!storageAvailable) notice.textContent = "El almacenamiento local no está disponible en este navegador.";
-
-  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-  const activate = (active, focus = false) => {
-    tabs.forEach(tab => {
-      const selected = tab === active;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
-    });
-    if (focus) active.focus();
-  };
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activate(tab));
-    tab.addEventListener("keydown", event => {
-      const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-      const target = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
-        : direction ? (index + direction + tabs.length) % tabs.length : null;
-      if (target === null) return;
-      event.preventDefault();
-      activate(tabs[target], true);
-    });
-  });
-  // Si se usa el buscador general, volver a la pestaña de cursos.
-  document.getElementById("search")?.addEventListener("input", () => activate(tabs[0]));
-})();
-</script>
-<!-- FIN IDIOMAS 2027 -->
 
 </div>
 
