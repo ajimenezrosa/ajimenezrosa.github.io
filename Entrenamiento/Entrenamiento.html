@@ -144,10 +144,26 @@ font-size:20px;
 #idiomas-2027 label{display:grid;gap:5px;font-size:13px;align-content:start}
 #idiomas-2027 :is(input,select){box-sizing:border-box;width:100%;min-width:0;font:inherit;color:inherit;background:#0e1625;border:1px solid #4d5977;border-radius:8px;padding:8px}
 
-/* Avance de cursos: editar data-completado="0" (de 0 a 100). */
+/* Avance de cursos: data-completado define el valor inicial; el usuario puede editarlo desde la interfaz. */
 .ruta-avance{display:block;width:100%;margin:8px 0 10px;color:var(--muted,#aab7d6);font-size:13px}
 .ruta-avance progress{display:block;width:100%;height:10px;margin:0 0 6px;accent-color:var(--brand2,#2dd4bf)}
 .ruta-avance small{font-size:inherit}
+
+/* Edición del progreso de formación técnica */
+.ruta-avance .avance-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:9px 0 3px}
+.ruta-avance .avance-btn{appearance:none;font:inherit;font-weight:650;color:#c5f9ef;background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.40);border-radius:10px;padding:8px 12px;cursor:pointer;line-height:1.3}
+.ruta-avance .avance-btn:hover{background:rgba(45,212,191,.20)}
+.ruta-avance .avance-btn:focus-visible,.ruta-avance input:focus-visible{outline:2px solid var(--brand2,#2dd4bf);outline-offset:3px}
+.ruta-avance .avance-editor[hidden]{display:none!important}
+.ruta-avance .avance-editor{display:grid;gap:9px;padding:12px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:rgba(5,10,22,.45)}
+.ruta-avance .avance-editor label{color:var(--text);font-weight:650}
+.ruta-avance .avance-input-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ruta-avance .avance-input{width:92px;max-width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid #53617a;background:#0b1220;color:var(--text);font:inherit;font-weight:650;text-align:center;color-scheme:dark}
+.ruta-avance .avance-save{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#071024;border-color:transparent;font-weight:750}
+.ruta-avance .avance-notice{color:var(--muted);font-size:12px;min-height:0}
+.ruta-avance .avance-notice:empty{display:none}
+.ruta-avance .avance-btn:disabled{opacity:.5;cursor:not-allowed}
+
 </style>
 </head>
 
@@ -423,7 +439,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 </script>
 <!-- FIN IDIOMAS 2027 -->
 
-<!-- Cada curso usa data-completado="0": cambia solo el número (0–100). Los grupos calculan el promedio de sus partes. -->
+<!-- Cada curso mantiene el porcentaje inicial en data-completado y el avance personal en el almacenamiento local. Los grupos calculan el promedio de sus partes. -->
 <!-- RUTA DBA AVANZADA 2027 — cursos planificados -->
 <section class="study-roadmap" id="ruta-dba-2027" aria-labelledby="ruta-dba-title">
   <header class="roadmap-header">
@@ -431,11 +447,12 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
     <h2 id="ruta-dba-title">Especialización DBA Multiplataforma &amp; Cloud</h2>
     <p>Ruta avanzada para fortalecer la administración de bases de datos de producción, alta disponibilidad (HA), recuperación ante desastres (DR), seguridad, rendimiento, migraciones, capacidad y automatización.</p>
     <div class="badges"><span class="badge">15 cursos Udemy</span><span class="badge">4 motores de bases de datos</span><span class="badge">Certificación DP-300</span><span class="badge">Laboratorios prácticos</span></div>
+    <p class="i27-note" style="font-size:13px">Usa <strong>Actualizar avance</strong> en cualquier curso para modificar su porcentaje (0–100). Tu avance se guarda en este navegador; los cursos agrupados calculan el promedio de sus partes.</p>
     <a class="btn" href="https://bancopopulardo.udemy.com/home/my-courses/learning/" target="_blank" rel="noopener noreferrer">Abrir Udemy Business · Banco Popular ↗</a>
   </header>
   <h2 class="section-title"><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>01 · MySQL — Administración de producción</h2>
   <div class="cards">
-    <article class="card study-course" data-completado="11">
+    <article class="card study-course" data-completado="11" data-course-progress-id="mysql-production">
       <span class="course-status">Curso 01 · Pendiente</span>
       <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span>Becoming a Production MySQL DBA</h3>
       <p class="course-meta">Abid Malik · 20 h 5 min</p>
@@ -455,7 +472,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
     </article>
-    <article class="card study-course" data-completado="0">
+    <article class="card study-course" data-completado="0" data-course-progress-id="mysql-admin">
       <span class="course-status">Curso 02 · Pendiente</span>
       <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>MySQL for Database Administrator</h3>
       <p class="course-meta">Rajeev Raj · 21 h 8 min</p>
@@ -467,7 +484,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         
       </div>
     </article>
-    <article class="card study-course" data-completado="0">
+    <article class="card study-course" data-completado="0" data-course-progress-id="mysql-tuning">
       <span class="course-status">Curso 03 · Pendiente</span>
       <h3><span class="study-icon icon-mysql" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>[DBA MySQL] MySQL High Performance Tuning Guide</h3>
       <p class="course-meta">Lucian Oprea</p>
@@ -491,7 +508,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 <!-- CURSO 04.1 - REPMGR Y STREAMING REPLICATION -->
 
-<article class="card study-course" data-completado="0">
+<article class="card study-course" data-completado="0" data-course-progress-id="postgres-ha-repmgr">
 
     <span class="course-status">
         Curso 04.1 · Pendiente
@@ -637,7 +654,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 <!-- CURSO 04.3 - PGPOOL-II Y REPMGR -->
 
-<article class="card study-course" data-completado="0">
+<article class="card study-course" data-completado="0" data-course-progress-id="postgres-oracle-dba">
 
     <span class="course-status">
         Curso 04.3 · Pendiente
@@ -718,7 +735,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <!-- POSTGRESQL DBA - ESPECIALIZACIÓN COMPLETA -->
 
-<article class="card study-course" data-avance-por-partes>
+<article class="card study-course" data-avance-por-partes data-course-progress-id="postgres-complete">
 
     <span class="course-status">
         Curso 05 · Pendiente
@@ -767,7 +784,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <div style="width:100%;
                 padding:16px 0;
-                border-bottom:1px solid var(--line);" data-curso-parte data-completado="0">
+                border-bottom:1px solid var(--line);" data-curso-parte data-completado="0" data-course-progress-id="postgres-complete-admin">
 
         <h4 style="color:#93c5fd;margin:0 0 8px;">
             🗄️ Parte 1 — Database Administration
@@ -797,7 +814,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <div style="width:100%;
                 padding:16px 0;
-                border-bottom:1px solid var(--line);" data-curso-parte data-completado="0">
+                border-bottom:1px solid var(--line);" data-curso-parte data-completado="0" data-course-progress-id="postgres-complete-ha">
 
         <h4 style="color:#2dd4bf;margin:0 0 8px;">
             🔄 Parte 2 — Replication &amp; High Availability
@@ -826,7 +843,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
     <!-- PARTE 3 -->
 
-    <div style="width:100%;padding:16px 0;" data-curso-parte data-completado="0">
+    <div style="width:100%;padding:16px 0;" data-curso-parte data-completado="0" data-course-progress-id="postgres-complete-tuning">
 
         <h4 style="color:#fbbf24;margin:0 0 8px;">
             ⚡ Parte 3 — Performance Tuning
@@ -877,7 +894,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <h2 class="section-title"><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>03 · SQL Server — Especialización avanzada HA/DR</h2>
   <div class="cards">
-    <article class="card study-course" data-completado="0">
+    <article class="card study-course" data-completado="0" data-course-progress-id="sqlserver-ha-dr">
       <span class="course-status">Curso 07 · Pendiente</span>
       <h3><span class="study-icon icon-sqlserver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span>SQL Server High Availability and Disaster Recovery (HA/DR)</h3>
       <p class="course-meta">Edwin M. Sarmiento · 90 h 51 min</p>
@@ -923,7 +940,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 
-<article class="card study-course" data-completado="0">
+<article class="card study-course" data-completado="0" data-course-progress-id="sqlserver-tsql-plans">
   <span class="course-status">Curso 09 · Pendiente</span>
 
   <h3>
@@ -986,7 +1003,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
     </article> -->
 
 
-<article class="card study-course" data-completado="0">
+<article class="card study-course" data-completado="0" data-course-progress-id="sqlserver-powershell">
   <span class="course-status">Curso 10 · Pendiente</span>
 
   <h3>
@@ -1054,7 +1071,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 <!-- CURSO 11 -->
-<article class="card study-course" data-completado="0">
+<article class="card study-course" data-completado="0" data-course-progress-id="mongodb-admin-guide">
   <span class="course-status">Curso 11 · Pendiente</span>
 
   <h3>
@@ -1090,7 +1107,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 <!-- CURSO 12 -->
-<article class="card study-course" data-completado="0">
+<article class="card study-course" data-completado="0" data-course-progress-id="mongodb-admin-es">
   <span class="course-status">Curso 12 · Pendiente</span>
 
   <h3>
@@ -1127,7 +1144,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
 
 <!-- CURSO 13 -->
-<article class="card study-course" data-completado="0">
+<article class="card study-course" data-completado="0" data-course-progress-id="mongodb-university">
   <span class="course-status">Curso 13 · Pendiente</span>
 
   <h3>
@@ -1183,7 +1200,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <h2 class="section-title"><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>05 · Observabilidad y automatización — Database Reliability Engineering</h2>
   <div class="cards">
-    <article class="card study-course" data-completado="0">
+    <article class="card study-course" data-completado="0" data-course-progress-id="observability-prometheus">
       <span class="course-status">Curso 12 · Pendiente</span>
       <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>Prometheus | The Complete Hands-On for Monitoring &amp; Alerting</h3>
       <p class="course-meta">A to Z Mentors</p>
@@ -1195,7 +1212,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         
       </div>
     </article>
-    <article class="card study-course" data-completado="0">
+    <article class="card study-course" data-completado="0" data-course-progress-id="devops-ansible">
       <span class="course-status">Curso 13 · Pendiente</span>
       <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>Ansible for the Absolute Beginner - Hands-On - DevOps</h3>
       <p class="course-meta">Mumshad Mannambeth · KodeKloud</p>
@@ -1207,7 +1224,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         
       </div>
     </article>
-    <article class="card study-course" data-completado="0">
+    <article class="card study-course" data-completado="0" data-course-progress-id="devops-powershell">
       <span class="course-status">Curso 14 · Pendiente</span>
       <h3><span class="study-icon icon-devops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span>PowerShell for SQL Server DBA</h3>
       <p class="course-meta">PowerShell Academy · 9 h 45 min</p>
@@ -1255,7 +1272,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 14 - AZ-900 -->
 
-  <article class="card study-course" data-completado="0">
+  <article class="card study-course" data-completado="0" data-course-progress-id="azure-az900">
     <span class="course-status">Curso 14 · Pendiente</span>
 
     <h3>
@@ -1308,7 +1325,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 15 - DP-900 -->
 
-  <article class="card study-course" data-completado="0">
+  <article class="card study-course" data-completado="0" data-course-progress-id="azure-dp900">
     <span class="course-status">Curso 15 · Pendiente</span>
 
     <h3>
@@ -1361,7 +1378,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 16 - DP-300 -->
 
-  <article class="card study-course" data-completado="0">
+  <article class="card study-course" data-completado="0" data-course-progress-id="azure-dp300">
     <span class="course-status">
       Curso 16 · Pendiente · Prioridad alta
     </span>
@@ -1424,7 +1441,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 17 - AZ-104 -->
 
-  <article class="card study-course" data-completado="0">
+  <article class="card study-course" data-completado="0" data-course-progress-id="azure-az104">
     <span class="course-status">Curso 17 · Pendiente</span>
 
     <h3>
@@ -1478,7 +1495,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 
   <!-- CURSO 18 - AZ-305 -->
 
-  <article class="card study-course" data-completado="0">
+  <article class="card study-course" data-completado="0" data-course-progress-id="azure-az305">
     <span class="course-status">Curso 18 · Pendiente</span>
 
     <h3>
@@ -1555,44 +1572,156 @@ c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
 <script>
 (() => {
   "use strict";
+  const KEY = "ruta-dba:cursos:progreso:v1";
+  const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value)||0)));
+  function readSaved() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch { return {}; }
+  }
+  let saved = readSaved();
+  const initial = node => clamp(node.dataset.completado);
   const read = node => {
-    const amount = Number(node.dataset.completado);
-    return Number.isFinite(amount) ? Math.max(0, Math.min(100, Math.round(amount))) : 0;
+    const id = node.dataset.courseProgressId;
+    return Object.prototype.hasOwnProperty.call(saved,id) && typeof saved[id] === "number" && Number.isFinite(saved[id]) ? clamp(saved[id]) : initial(node);
   };
   const status = value => value === 100 ? "Completado" : value === 0 ? "Pendiente" : "En progreso";
-  const show = (node, title, mark, value, combined = false) => {
-    if (mark) mark.textContent = mark.textContent.replace(/Pendiente|En progreso|Completado/i, status(value)).trim();
-    const meter = document.createElement("div");
-    meter.className = "ruta-avance";
-    const progress = document.createElement("progress");
-    progress.max = 100;
-    progress.value = value;
-    progress.setAttribute("aria-label", "Avance de " + title.textContent.trim().replace(/\s+/g, " "));
-    const text = document.createElement("small");
-    text.textContent = value + " % completado" + (combined ? " · Promedio de las partes" : mark ? "" : " · " + status(value));
-    meter.append(progress, text);
-    return meter;
-  };
-  for (const card of document.querySelectorAll("article.study-course:not([data-i27-card])")) {
-    const badge = card.querySelector(".course-status");
-    const title = card.querySelector("h3");
-    const parts = [...card.querySelectorAll("[data-curso-parte]")];
-    if (card.hasAttribute("data-avance-por-partes") && parts.length) {
-      const values = parts.map(read);
-      const avg = values.reduce((a, b) => a + b, 0) / values.length;
-      // No mostrar 100 % hasta que todas las partes estén completas.
-      const total = avg < 100 ? Math.min(99, Math.round(avg)) : 100;
-      parts[0].before(show(card, title, badge, total, true));
-      parts.forEach((part, index) => {
-        part.querySelector("a.btn").before(show(part, part.querySelector("h4"), null, values[index]));
-      });
-    } else if (card.hasAttribute("data-completado")) {
-      const meter = show(card, title, badge, read(card));
-      const actions = card.querySelector(".course-actions, a.btn");
-      if (actions) actions.before(meter);
-      else card.append(meter);
+  const items = [];
+  const groups = [];
+  function element(tag,cls,text) {
+    const node = document.createElement(tag);
+    if(cls) node.className=cls;
+    if(text !== undefined) node.textContent=text;
+    return node;
+  }
+  function button(label, cls="") {
+    const b=element("button","avance-btn"+(cls?" "+cls:""),label);
+    b.type="button";
+    return b;
+  }
+  function meter(title,mark,combined=false) {
+    const wrap=element("div","ruta-avance");
+    const bar=element("progress");
+    const name=title.textContent.trim().replace(/\s+/g," ");
+    bar.max=100;
+    bar.setAttribute("aria-label","Avance de "+name);
+    const summary=element("small");
+    wrap.append(bar,summary);
+    const update = value => {
+      bar.value=value;
+      summary.textContent=value+" % completado"+(combined?" · Promedio de las partes":mark?"":" · "+status(value));
+      if(mark) mark.textContent=mark.textContent.replace(/Pendiente|En progreso|Completado/i,status(value)).trim();
+    };
+    return {wrap,update,name};
+  }
+  function refresh() {
+    for(const item of items) {
+      const n=read(item.node);
+      item.meter.update(n);
+      if(item.editor.hidden) item.input.value=n;
+    }
+    for(const group of groups) {
+      const values=group.parts.map(read);
+      const avg=values.reduce((a,b)=>a+b,0)/values.length;
+      group.meter.update(values.every(v=>v===100)?100:Math.min(99,Math.round(avg)));
     }
   }
+  function saveValue(id,value) {
+    saved={...readSaved(),...saved,[id]:value};
+    try {
+      // Read again to keep advances stored by other tabs.
+      saved={...saved,...readSaved(),[id]:value};
+      localStorage.setItem(KEY,JSON.stringify(saved));
+      return true;
+    } catch { return false; }
+  }
+  function editable(node,title,mark) {
+    const id=node.dataset.courseProgressId;
+    const m=meter(title,mark);
+    const actions=element("div","avance-actions");
+    const toggle=button("✎ Actualizar avance");
+    toggle.setAttribute("aria-expanded","false");
+    toggle.setAttribute("aria-controls","avance-editor-"+id);
+    actions.append(toggle);
+    const editor=element("div","avance-editor");
+    editor.id="avance-editor-"+id;
+    editor.hidden=true;
+    const label=element("label",null,"Porcentaje completado (0–100)");
+    label.htmlFor="avance-input-"+id;
+    const row=element("div","avance-input-row");
+    const minus=button("−5 %");
+    minus.setAttribute("aria-label","Disminuir cinco puntos porcentuales");
+    const input=element("input","avance-input");
+    input.id="avance-input-"+id;
+    input.type="number";input.min="0";input.max="100";input.step="1";input.inputMode="numeric";
+    input.value=read(node);
+    const plus=button("+5 %");
+    plus.setAttribute("aria-label","Aumentar cinco puntos porcentuales");
+    row.append(minus,input,plus);
+    const buttons=element("div","avance-input-row");
+    const save=button("Guardar avance","avance-save");
+    const cancel=button("Cancelar");
+    buttons.append(save,cancel);
+    editor.append(label,row,buttons);
+    const notice=element("div","avance-notice");
+    notice.setAttribute("role","status");
+    m.wrap.append(actions,editor,notice);
+    const defineDraft = value => {input.value=clamp(value);minus.disabled=Number(input.value)<=0;plus.disabled=Number(input.value)>=100;};
+    function setOpen(open,focus=false) {
+      editor.hidden=!open;
+      toggle.setAttribute("aria-expanded",String(open));
+      if(open) {defineDraft(read(node));notice.textContent="";if(focus)input.focus();}
+    }
+    toggle.addEventListener("click",()=>setOpen(editor.hidden,true));
+    minus.addEventListener("click",()=>defineDraft(Number(input.value)-5));
+    plus.addEventListener("click",()=>defineDraft(Number(input.value)+5));
+    input.addEventListener("input",()=>{minus.disabled=Number(input.value)<=0;plus.disabled=Number(input.value)>=100;});
+    cancel.addEventListener("click",()=>{setOpen(false);toggle.focus();});
+    const commit=()=>{
+      if(input.value.trim()===""||!Number.isFinite(Number(input.value))) {notice.textContent="Introduce un número entre 0 y 100.";input.focus();return;}
+      const amount=clamp(input.value);
+      const persisted=saveValue(id,amount);
+      setOpen(false);
+      refresh();
+      notice.textContent=persisted?"Avance guardado: "+amount+" %.":"Avance actualizado temporalmente; el navegador no permitió guardarlo.";
+      toggle.focus();
+    };
+    save.addEventListener("click",commit);
+    input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commit();}else if(e.key==="Escape"){setOpen(false);toggle.focus();}});
+    const item={node,meter:m,editor,input,setOpen,toggle};
+    items.push(item);
+    return item;
+  }
+  for (const card of document.querySelectorAll("article.study-course[data-course-progress-id]")) {
+    const badge=card.querySelector(".course-status");
+    const title=card.querySelector("h3");
+    const parts=[...card.querySelectorAll("[data-curso-parte][data-course-progress-id]")];
+    if(card.hasAttribute("data-avance-por-partes")&&parts.length) {
+      const m=meter(title,badge,true);
+      const row=element("div","avance-actions");
+      const open=button("✎ Actualizar avance de las partes");
+      row.append(open);m.wrap.append(row);
+      parts[0].before(m.wrap);
+      const partItems=parts.map(part=>{
+        const item=editable(part,part.querySelector("h4"),null);
+        const action=part.querySelector("a.btn");
+        if(action) action.before(item.meter.wrap);else part.append(item.meter.wrap);
+        return item;
+      });
+      open.addEventListener("click",()=>{
+        for(const item of partItems)if(item.editor.hidden)item.setOpen(true);
+        partItems[0].input.focus();
+      });
+      groups.push({meter:m,parts});
+    } else {
+      const item=editable(card,title,badge);
+      const action=card.querySelector(".course-actions, a.btn");
+      if(action)action.before(item.meter.wrap);else card.append(item.meter.wrap);
+    }
+  }
+  window.addEventListener("storage",event=>{if(event.key===KEY){saved=readSaved();refresh();}});
+  refresh();
 })();
 </script>
 
