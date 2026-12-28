@@ -526,7 +526,7 @@
     </div>
 
     <p>
-      Manual operativo de administración MySQL y Percona: instalación, seguridad,
+      Manual operativo de administración MySQL, MariaDB y Percona: instalación, seguridad,
       mantenimiento, recuperación, replicación, rendimiento y alta disponibilidad.
     </p>
 
@@ -586,249 +586,344 @@
   // README.enc.txt es el índice maestro; no cuenta como una lección.
   const files = [
   {
-    "title": "01. MySQL DBA | Preguntas de entrevistas técnicas",
-    "file": "01_MySQL_DBA_Preguntas_Entrevista.enc.txt",
-    "module": "Módulo 01 · Fundamentos y laboratorio"
+    "title": "C01 · Fundamentos, arquitectura y laboratorio",
+    "file": "confluence-01.enc.txt",
+    "module": "Módulo 01 · Fundamentos y arquitectura"
   },
   {
-    "title": "02. Utilidades de Linux para DBA",
+    "title": "P02 · Utilidades de Linux para DBA",
     "file": "linux-utilities-1.enc.txt",
-    "module": "Módulo 01 · Fundamentos y laboratorio"
+    "module": "Módulo 01 · Fundamentos y arquitectura"
   },
   {
-    "title": "03. Base de datos World: laboratorio de práctica",
-    "file": "world-db.enc.txt",
-    "module": "Módulo 01 · Fundamentos y laboratorio"
-  },
-  {
-    "title": "04. MySQL en contenedores: laboratorio reproducible",
-    "file": "install-docker.enc.txt",
-    "module": "Módulo 01 · Fundamentos y laboratorio"
-  },
-  {
-    "title": "05. MySQL Shell (mysqlsh): administración avanzada",
-    "file": "mysql-shell.enc.txt",
-    "module": "Módulo 01 · Fundamentos y laboratorio"
-  },
-  {
-    "title": "06. Motor MEMORY: comportamiento y límites",
-    "file": "memory-engine.enc.txt",
-    "module": "Módulo 01 · Fundamentos y laboratorio"
-  },
-  {
-    "title": "07. Instalación de Oracle MySQL Community en Linux",
-    "file": "install-mysql-community-ed.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "08. Instalación de MySQL en Ubuntu",
-    "file": "install-mysql-on-ubuntu.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "09. Instalación de MySQL en Red Hat Enterprise Linux 9",
-    "file": "install-mysql-redhat-9.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "10. MySQL en Amazon Linux / EC2",
-    "file": "install-mysql-amazon-linux.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "11. Instalación de Percona Server for MySQL",
-    "file": "install-percona-mysql.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "12. Compatibilidad MySQL, Percona y MariaDB",
+    "title": "P12 · Compatibilidad MySQL, Percona y MariaDB",
     "file": "mysql-percona-mariadb.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
+    "module": "Módulo 01 · Fundamentos y arquitectura"
   },
   {
-    "title": "13. MySQL 5.7: legado y transición",
-    "file": "install-mysql57.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
+    "title": "C02 · Oracle MySQL Community 8.4 · instalación desde cero",
+    "file": "confluence-02.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
   },
   {
-    "title": "14. Instalación offline con paquetes RPM",
+    "title": "C03 · MariaDB Server 11.4 · instalación y seguridad inicial",
+    "file": "confluence-03.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "C04 · Percona Server for MySQL 8.4 · instalación",
+    "file": "confluence-04.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "C05 · Configuración inicial, systemd, almacenamiento y parámetros",
+    "file": "confluence-05.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "P04 · MySQL en contenedores: laboratorio reproducible",
+    "file": "install-docker.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "P07 · Instalación de Oracle MySQL Community en Linux",
+    "file": "install-mysql-community-ed.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "P08 · Instalación de MySQL en Ubuntu",
+    "file": "install-mysql-on-ubuntu.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "P09 · Instalación de MySQL en Red Hat Enterprise Linux 9",
+    "file": "install-mysql-redhat-9.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "P11 · Instalación de Percona Server for MySQL",
+    "file": "install-percona-mysql.enc.txt",
+    "module": "Módulo 02 · Instalación y configuración"
+  },
+  {
+    "title": "P14 · Instalación offline con paquetes RPM",
     "file": "local-install-rpm.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
+    "module": "Módulo 02 · Instalación y configuración"
   },
   {
-    "title": "15. Instalar y fijar una versión específica",
+    "title": "P15 · Instalar y fijar una versión específica",
     "file": "specific-version.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
+    "module": "Módulo 02 · Instalación y configuración"
   },
   {
-    "title": "16. Parches y upgrade menor de MySQL / Percona",
-    "file": "mysql-minor-upgrade.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "17. Upgrade mayor y migración MySQL (5.7 → 8.0 → 8.4 LTS)",
-    "file": "mysql-major-upgrade.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "18. Retiro controlado de una instancia MySQL",
-    "file": "remove-mysql.enc.txt",
-    "module": "Módulo 02 · Instalación y ciclo de vida"
-  },
-  {
-    "title": "19. Configuración, persistencia y administración de archivos MySQL",
+    "title": "P19 · Configuración, persistencia y administración de archivos MySQL",
     "file": "mysql-configuration.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+    "module": "Módulo 02 · Instalación y configuración"
   },
   {
-    "title": "20. Zonas horarias en MySQL",
+    "title": "P20 · Zonas horarias en MySQL",
     "file": "timezone.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+    "module": "Módulo 02 · Instalación y configuración"
   },
   {
-    "title": "21. InnoDB redo log: durabilidad y capacidad",
+    "title": "C07 · Administración de bases, tablas, índices y transacciones",
+    "file": "confluence-07.enc.txt",
+    "module": "Módulo 03 · Administración y almacenamiento"
+  },
+  {
+    "title": "P05 · MySQL Shell (mysqlsh): administración avanzada",
+    "file": "mysql-shell.enc.txt",
+    "module": "Módulo 03 · Administración y almacenamiento"
+  },
+  {
+    "title": "P06 · Motor MEMORY: comportamiento y límites",
+    "file": "memory-engine.enc.txt",
+    "module": "Módulo 03 · Administración y almacenamiento"
+  },
+  {
+    "title": "P21 · InnoDB redo log: durabilidad y capacidad",
     "file": "innodb-redo-logs.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "22. InnoDB system tablespace: ibdata y crecimiento",
+    "title": "P22 · InnoDB system tablespace: ibdata y crecimiento",
     "file": "system-tablespace.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "23. InnoDB undo tablespaces y transacciones largas",
+    "title": "P23 · InnoDB undo tablespaces y transacciones largas",
     "file": "undo-tablespace.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "24. mysqladmin: operación y diagnóstico desde la terminal",
+    "title": "P24 · mysqladmin: operación y diagnóstico desde la terminal",
     "file": "mysqladmin.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "25. mysqlshow: inventario rápido de objetos",
+    "title": "P25 · mysqlshow: inventario rápido de objetos",
     "file": "mysqlshow.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "26. Comprobación y mantenimiento de tablas",
-    "file": "mysqlcheck.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
-  },
-  {
-    "title": "27. Percona Toolkit: diagnóstico y mantenimiento",
-    "file": "install-percona-toolkit.enc.txt",
-    "module": "Módulo 03 · Configuración, almacenamiento y herramientas"
-  },
-  {
-    "title": "28. Endurecimiento inicial de MySQL",
-    "file": "mysql_secure_installation.enc.txt",
-    "module": "Módulo 04 · Seguridad y gestión de acceso"
-  },
-  {
-    "title": "29. Gestión de usuarios y cuentas DBA",
-    "file": "create-dba-user.enc.txt",
-    "module": "Módulo 04 · Seguridad y gestión de acceso"
-  },
-  {
-    "title": "30. Roles y permisos por función (MySQL 8.x)",
-    "file": "mysql-roles.enc.txt",
-    "module": "Módulo 04 · Seguridad y gestión de acceso"
-  },
-  {
-    "title": "31. mysql_config_editor: conexiones sin contraseña en argumentos",
-    "file": "mysql_config_editor.enc.txt",
-    "module": "Módulo 04 · Seguridad y gestión de acceso"
-  },
-  {
-    "title": "32. Seguridad, auditoría y revisión de acceso MySQL DBA",
-    "file": "security-audit.enc.txt",
-    "module": "Módulo 04 · Seguridad y gestión de acceso"
-  },
-  {
-    "title": "33. Administración de esquemas, tablas, migración y mantenimiento",
+    "title": "P33 · Administración de esquemas, tablas, migración y mantenimiento",
     "file": "schema-maintenance.enc.txt",
-    "module": "Módulo 05 · Mantenimiento y movimientos de datos"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "34. Ejecutar scripts SQL de forma controlada",
+    "title": "P34 · Ejecutar scripts SQL de forma controlada",
     "file": "execute-sql-files.enc.txt",
-    "module": "Módulo 05 · Mantenimiento y movimientos de datos"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "35. Importación de archivos delimitados",
+    "title": "P35 · Importación de archivos delimitados",
     "file": "mysqlimport.enc.txt",
-    "module": "Módulo 05 · Mantenimiento y movimientos de datos"
+    "module": "Módulo 03 · Administración y almacenamiento"
   },
   {
-    "title": "36. Backup lógico y restauración con mysqldump",
+    "title": "C06 · Seguridad, usuarios, roles y TLS",
+    "file": "confluence-06.enc.txt",
+    "module": "Módulo 04 · Seguridad y auditoría"
+  },
+  {
+    "title": "P28 · Endurecimiento inicial de MySQL",
+    "file": "mysql_secure_installation.enc.txt",
+    "module": "Módulo 04 · Seguridad y auditoría"
+  },
+  {
+    "title": "P29 · Gestión de usuarios y cuentas DBA",
+    "file": "create-dba-user.enc.txt",
+    "module": "Módulo 04 · Seguridad y auditoría"
+  },
+  {
+    "title": "P30 · Roles y permisos por función (MySQL 8.x)",
+    "file": "mysql-roles.enc.txt",
+    "module": "Módulo 04 · Seguridad y auditoría"
+  },
+  {
+    "title": "P31 · mysql_config_editor: conexiones sin contraseña en argumentos",
+    "file": "mysql_config_editor.enc.txt",
+    "module": "Módulo 04 · Seguridad y auditoría"
+  },
+  {
+    "title": "P32 · Seguridad, auditoría y revisión de acceso MySQL DBA",
+    "file": "security-audit.enc.txt",
+    "module": "Módulo 04 · Seguridad y auditoría"
+  },
+  {
+    "title": "C09 · Backups lógicos · mysqldump y mariadb-dump",
+    "file": "confluence-09.enc.txt",
+    "module": "Módulo 05 · Backup y recuperación"
+  },
+  {
+    "title": "C10 · Backups físicos · XtraBackup, MariaDB Backup y Enterprise Backup",
+    "file": "confluence-10.enc.txt",
+    "module": "Módulo 05 · Backup y recuperación"
+  },
+  {
+    "title": "C11 · PITR · Binary Logs y recuperación a un punto en el tiempo",
+    "file": "confluence-11.enc.txt",
+    "module": "Módulo 05 · Backup y recuperación"
+  },
+  {
+    "title": "P36 · Backup lógico y restauración con mysqldump",
     "file": "mysqldump.enc.txt",
-    "module": "Módulo 06 · Backup y recuperación ante desastres"
+    "module": "Módulo 05 · Backup y recuperación"
   },
   {
-    "title": "37. Backup físico en frío (cold backup)",
+    "title": "P37 · Backup físico en frío (cold backup)",
     "file": "physical-backup.enc.txt",
-    "module": "Módulo 06 · Backup y recuperación ante desastres"
+    "module": "Módulo 05 · Backup y recuperación"
   },
   {
-    "title": "38. Automatización de backups y retención",
+    "title": "P38 · Automatización de backups y retención",
     "file": "backup-automation.enc.txt",
-    "module": "Módulo 06 · Backup y recuperación ante desastres"
+    "module": "Módulo 05 · Backup y recuperación"
   },
   {
-    "title": "39. Percona XtraBackup: respaldo físico online",
+    "title": "P39 · Percona XtraBackup: respaldo físico online",
     "file": "xtrabackup.enc.txt",
-    "module": "Módulo 06 · Backup y recuperación ante desastres"
+    "module": "Módulo 05 · Backup y recuperación"
   },
   {
-    "title": "40. Recuperación a un punto en el tiempo (PITR)",
+    "title": "P40 · Recuperación a un punto en el tiempo (PITR)",
     "file": "pitr.enc.txt",
-    "module": "Módulo 06 · Backup y recuperación ante desastres"
+    "module": "Módulo 05 · Backup y recuperación"
   },
   {
-    "title": "41. Replicación asíncrona MySQL 8.4 con GTID",
+    "title": "C12 · Replicación asíncrona con GTID · Oracle MySQL y Percona",
+    "file": "confluence-12.enc.txt",
+    "module": "Módulo 06 · Replicación"
+  },
+  {
+    "title": "C13 · Replicación asíncrona GTID · MariaDB 11.4",
+    "file": "confluence-13.enc.txt",
+    "module": "Módulo 06 · Replicación"
+  },
+  {
+    "title": "P41 · Replicación asíncrona MySQL 8.4 con GTID",
     "file": "replication-gtid.enc.txt",
-    "module": "Módulo 07 · Replicación y alta disponibilidad"
+    "module": "Módulo 06 · Replicación"
   },
   {
-    "title": "42. Switchover planificado y failover de réplica GTID",
+    "title": "P42 · Switchover planificado y failover de réplica GTID",
     "file": "failover.enc.txt",
-    "module": "Módulo 07 · Replicación y alta disponibilidad"
+    "module": "Módulo 06 · Replicación"
   },
   {
-    "title": "43. Alta disponibilidad: InnoDB Cluster, Group Replication y Router",
+    "title": "C14 · Alta disponibilidad · Oracle MySQL InnoDB Cluster 8.4",
+    "file": "confluence-14.enc.txt",
+    "module": "Módulo 07 · Alta disponibilidad"
+  },
+  {
+    "title": "C15 · Alta disponibilidad · MariaDB Galera Cluster 11.4",
+    "file": "confluence-15.enc.txt",
+    "module": "Módulo 07 · Alta disponibilidad"
+  },
+  {
+    "title": "C16 · Alta disponibilidad · Percona XtraDB Cluster (PXC) 8.4",
+    "file": "confluence-16.enc.txt",
+    "module": "Módulo 07 · Alta disponibilidad"
+  },
+  {
+    "title": "C17 · ProxySQL, balanceo y failover de aplicación",
+    "file": "confluence-17.enc.txt",
+    "module": "Módulo 07 · Alta disponibilidad"
+  },
+  {
+    "title": "P43 · Alta disponibilidad: InnoDB Cluster, Group Replication y Router",
     "file": "innodb-cluster.enc.txt",
-    "module": "Módulo 07 · Replicación y alta disponibilidad"
+    "module": "Módulo 07 · Alta disponibilidad"
   },
   {
-    "title": "44. Monitoreo y checklist operativo MySQL DBA",
+    "title": "C08 · Performance tuning, planes, bloqueos y observabilidad",
+    "file": "confluence-08.enc.txt",
+    "module": "Módulo 08 · Performance tuning y monitoreo"
+  },
+  {
+    "title": "P27 · Percona Toolkit: diagnóstico y mantenimiento",
+    "file": "install-percona-toolkit.enc.txt",
+    "module": "Módulo 08 · Performance tuning y monitoreo"
+  },
+  {
+    "title": "P44 · Monitoreo y checklist operativo MySQL DBA",
     "file": "monitoring.enc.txt",
-    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+    "module": "Módulo 08 · Performance tuning y monitoreo"
   },
   {
-    "title": "45. Performance tuning: consultas, índices y bloqueos MySQL 8.x",
+    "title": "P45 · Performance tuning: consultas, índices y bloqueos MySQL 8.x",
     "file": "performance-tuning.enc.txt",
-    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+    "module": "Módulo 08 · Performance tuning y monitoreo"
   },
   {
-    "title": "46. Slow query log: captura temporal y análisis",
+    "title": "P46 · Slow query log: captura temporal y análisis",
     "file": "slow-query-log.enc.txt",
-    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+    "module": "Módulo 08 · Performance tuning y monitoreo"
   },
   {
-    "title": "47. RUNBOOK 00 · Respuesta inicial a incidentes MySQL",
-    "file": "runbook-incidentes.enc.txt",
-    "module": "Módulo 08 · Rendimiento, operación e incidentes"
+    "title": "C19 · Mantenimiento DBA, parches, migración y checklist de servicio",
+    "file": "confluence-19.enc.txt",
+    "module": "Módulo 09 · Mantenimiento, upgrades y migraciones"
   },
   {
-    "title": "48. Administración MySQL autogestionada en la nube",
+    "title": "P13 · MySQL 5.7: legado y transición",
+    "file": "install-mysql57.enc.txt",
+    "module": "Módulo 09 · Mantenimiento, upgrades y migraciones"
+  },
+  {
+    "title": "P16 · Parches y upgrade menor de MySQL / Percona",
+    "file": "mysql-minor-upgrade.enc.txt",
+    "module": "Módulo 09 · Mantenimiento, upgrades y migraciones"
+  },
+  {
+    "title": "P17 · Upgrade mayor y migración MySQL (5.7 → 8.0 → 8.4 LTS)",
+    "file": "mysql-major-upgrade.enc.txt",
+    "module": "Módulo 09 · Mantenimiento, upgrades y migraciones"
+  },
+  {
+    "title": "P18 · Retiro controlado de una instancia MySQL",
+    "file": "remove-mysql.enc.txt",
+    "module": "Módulo 09 · Mantenimiento, upgrades y migraciones"
+  },
+  {
+    "title": "P26 · Comprobación y mantenimiento de tablas",
+    "file": "mysqlcheck.enc.txt",
+    "module": "Módulo 09 · Mantenimiento, upgrades y migraciones"
+  },
+  {
+    "title": "P10 · MySQL en Amazon Linux / EC2",
+    "file": "install-mysql-amazon-linux.enc.txt",
+    "module": "Módulo 10 · Administración Cloud"
+  },
+  {
+    "title": "P48 · Administración MySQL autogestionada en la nube",
     "file": "cloud-database-admin.enc.txt",
-    "module": "Módulo 09 · Infraestructura cloud"
+    "module": "Módulo 10 · Administración Cloud"
   },
   {
-    "title": "49. AWS RDS for MySQL: administración del servicio administrado",
+    "title": "P49 · AWS RDS for MySQL: administración del servicio administrado",
     "file": "rds-mysql-install-mysql.enc.txt",
-    "module": "Módulo 09 · Infraestructura cloud"
+    "module": "Módulo 10 · Administración Cloud"
+  },
+  {
+    "title": "C18 · Runbook de incidentes · catálogo de errores y diagnóstico",
+    "file": "confluence-18.enc.txt",
+    "module": "Módulo 11 · Troubleshooting y runbooks"
+  },
+  {
+    "title": "P47 · RUNBOOK 00 · Respuesta inicial a incidentes MySQL",
+    "file": "runbook-incidentes.enc.txt",
+    "module": "Módulo 11 · Troubleshooting y runbooks"
+  },
+  {
+    "title": "P01 · MySQL DBA | Preguntas de entrevistas técnicas",
+    "file": "01_MySQL_DBA_Preguntas_Entrevista.enc.txt",
+    "module": "Módulo 12 · Laboratorios y entrevistas técnicas"
+  },
+  {
+    "title": "P03 · Base de datos World: laboratorio de práctica",
+    "file": "world-db.enc.txt",
+    "module": "Módulo 12 · Laboratorios y entrevistas técnicas"
   }
 ];
   const indexFile = "README.enc.txt";
@@ -893,7 +988,10 @@
       buildMenu();
       login.style.display = "none";
       app.style.display = "flex";
-      await showIndex();
+      let requested = "";
+      try { requested = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+      if (fileMap.has(requested)) await openDocument(requested);
+      else await showIndex();
     } catch (error) {
       errorMessage.textContent = error.message;
     } finally { submitButton.disabled = false; }
@@ -1015,7 +1113,7 @@
       ["Monitoreo diario", "monitoring.enc.txt"],
       ["Upgrade mayor", "mysql-major-upgrade.enc.txt"]
     ];
-    let md = "# Manual operativo MySQL DBA · 2027\n\n**9 módulos · 49 procedimientos**\n\n## Acceso directo por necesidad\n\n";
+    let md = "# Manual operativo MySQL DBA · 2027\n\n**12 módulos · 68 documentos**\n\n## Acceso directo por necesidad\n\n";
     quick.forEach(([title, file]) => { md += "- [" + title + "](" + file.replace(/\.enc\.txt$/, ".md") + ")\n"; });
     md += "\n## Índice por módulos\n\n";
     groupFiles().forEach((lessons, module) => {
