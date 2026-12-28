@@ -3,7 +3,7 @@
 window.DBA_PUBLIC_PROGRESS = {
   "languages": {
     "en": {
-      "level": "B2",
+      "level": "C1",
       "percent": 0
     },
     "it": {
