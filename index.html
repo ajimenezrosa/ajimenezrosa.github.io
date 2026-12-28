@@ -511,7 +511,7 @@ html[data-theme="dark"] .nav-links .doc-link{color:#fff}
 <body class="w3-light-grey">
 <header class="portfolio-nav" aria-label="Main navigation">
 <nav class="nav-inner"><a class="nav-brand" href="#home"><span class="nav-monogram">AJ</span><span>Alejandro Jiménez</span></a>
-<div class="nav-links"><a href="#home">Home</a><a href="#skills">Expertise</a><a href="#experience">Experience</a><a href="#education">Certifications</a><a href="Entrenamiento/Entrenamiento.html">Learning</a><a href="#contact">Contact</a><button class="doc-link" type="button" onclick="desencriptarYMostrar()">Documentation</button><button type="button" id="theme-toggle" aria-label="Switch theme" title="Switch light/dark theme"><i class="fa fa-moon-o" aria-hidden="true"></i></button></div></nav></header>
+<div class="nav-links"><a href="#home">Home</a><a href="#skills">Expertise</a><a href="#experience">Experience</a><a href="#education">Certifications</a><a href="Entrenamiento/Entrenamiento.html" target="_blank" rel="noopener noreferrer">Learning</a><a href="#contact">Contact</a><button class="doc-link" type="button" onclick="desencriptarYMostrar()">Documentation</button><button type="button" id="theme-toggle" aria-label="Switch theme" title="Switch light/dark theme"><i class="fa fa-moon-o" aria-hidden="true"></i></button></div></nav></header>
 <section id="home" class="portfolio-hero" aria-labelledby="portfolio-name">
 <div><h1 id="portfolio-name">Alejandro Jiménez Rosa</h1><p class="hero-role">SQL/SAN Database Administration Assistant Manager</p><p>Enterprise database administration, performance tuning, high availability and disaster recovery. University professor and software development professional.</p><p><i class="fa fa-map-marker" aria-hidden="true"></i> Santo Domingo, Dominican Republic</p>
 <div class="hero-actions"><a class="primary" href="#experience">View experience</a><a href="https://github.com/ajimenezrosa" target="_blank" rel="noopener"><i class="fa fa-github" aria-hidden="true"></i> GitHub</a><a href="https://www.linkedin.com/in/alejandro-jimenez-rosa-25586527?trk=hp-identity-name" target="_blank" rel="noopener"><i class="fa fa-linkedin" aria-hidden="true"></i> LinkedIn</a><a href="mailto:ja.jimenezrosa@gmail.com"><i class="fa fa-envelope-o" aria-hidden="true"></i> Contact</a><button type="button" id="print-profile"><i class="fa fa-print" aria-hidden="true"></i> Print / Save CV</button></div></div>
@@ -1830,20 +1830,32 @@ async function desencriptarYMostrar() {
     // Frase de desencriptación fija
     const clave = "";
 
+    // Open synchronously from the click to avoid popup blocking after fetch.
+    const nuevaVentana = window.open("", "_blank");
+    if (!nuevaVentana) {
+        alert("Permite las ventanas emergentes para abrir la documentación en otra pestaña.");
+        return;
+    }
+    nuevaVentana.opener = null;
+    nuevaVentana.document.write("<!doctype html><html lang='es'><head><title>Documentación</title></head><body><p>Abriendo documentación...</p></body></html>");
+    nuevaVentana.document.close();
+
     try {
         const response = await fetch("Menu/index.html.enc.txt");
+        if (!response.ok) throw new Error("No se pudo cargar la documentación.");
         const encrypted = await response.text();
 
         const decrypted = CryptoJS.AES.decrypt(encrypted, clave)
             .toString(CryptoJS.enc.Utf8);
 
         if (!decrypted) {
+            nuevaVentana.close();
             alert("No fue posible desencriptar el contenido.");
             return;
         }
 
         // Abrir en una nueva pestaña
-        const nuevaVentana = window.open("", "_blank");
+        if (nuevaVentana.closed) return;
         nuevaVentana.document.open();
         nuevaVentana.document.write(decrypted);
         nuevaVentana.document.close();
@@ -1854,6 +1866,7 @@ async function desencriptarYMostrar() {
         // document.close();
 
     } catch (e) {
+        if (!nuevaVentana.closed) nuevaVentana.close();
         console.error(e);
         alert("Error al abrir el archivo.");
     }
