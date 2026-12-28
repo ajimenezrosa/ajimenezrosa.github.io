@@ -199,7 +199,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
 <!-- IDIOMAS 2027 -->
 <section id="idiomas-2027" aria-labelledby="idiomas-2027-title">
   <h2 id="idiomas-2027-title" class="section-title">🌐 Idiomas · Plan 2027</h2>
-  <p class="i27-note">Academia personal de inglés, alemán e italiano · Ruta A1–C2, unidades, ejemplos, ejercicios y progreso editable. Italiano incluye además el itinerario del libro Curso de italiano.</p>
+  <p class="i27-note">Academia personal de ruso, alemán, italiano e inglés · Ruta A1–C2, unidades, ejemplos, ejercicios y progreso editable. Italiano incluye además el itinerario del libro Curso de italiano.</p>
   <div class="i27-tabs" role="tablist" aria-label="Idiomas 2027">
     <button type="button" id="i27-tab-cursos" role="tab" aria-selected="true" aria-controls="i27-cursos">Cursos</button>
     <button type="button" id="i27-tab-progreso" role="tab" aria-selected="false" aria-controls="i27-progreso" tabindex="-1">Mi progreso</button>
@@ -209,14 +209,15 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       <article class="card study-course" data-i27-card="ru" data-completado="0">
         <span class="course-status" data-i27-status>IDI-01 · Pendiente</span>
         <h3><span class="study-icon" aria-hidden="true">RU</span>Ruso</h3>
-        <p class="course-meta">Instituto Pushkin · A1</p>
+        <p class="course-meta">Instituto Pushkin · Ruta complementaria A1–C2</p>
         <p>Alfabeto cirílico, pronunciación y frases cotidianas.<br>Meta: leer palabras sencillas y presentarte en ruso.</p>
         <div class="i27-meter">
           <progress max="100" value="0" aria-label="Avance de Ruso"></progress>
           <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
         </div>
         <div class="course-actions">
-          <a class="btn" href="https://www.pushkininstitute.ru/beginner" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="btn" href="Idiomas/Ruso.html">Abrir academia A1–C2 →</a>
+          <a class="secondary-link" href="https://www.pushkininstitute.ru/beginner" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
           <a class="secondary-link" href="https://rusoconnina.com/courses/ruso-desde-cero/ruso-desde-cero/" target="_blank" rel="noopener noreferrer">Empezar en español ↗</a>
         </div>
       </article>
@@ -269,11 +270,11 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
     </div>
   </div>
   <div id="i27-progreso" role="tabpanel" aria-labelledby="i27-tab-progreso" tabindex="0" hidden>
-    <p class="i27-note">Para inglés, alemán e italiano, el nivel y el porcentaje dentro del nivel se editan en cada academia. Aquí se muestra el progreso estimado de la ruta A1–C2 y puedes cambiar el nivel actual. El avance del libro Curso de italiano se calcula por separado al marcar sus temas en la academia. Ruso conserva el porcentaje definido en el HTML. El nivel es una autoevaluación, no una certificación.</p>
+    <p class="i27-note">Para ruso, alemán, italiano e inglés, el nivel y el porcentaje dentro del nivel se editan en cada academia. Aquí se muestra el progreso estimado de la ruta A1–C2 y puedes cambiar el nivel actual. El avance del libro Curso de italiano se calcula por separado al marcar sus temas en la academia. El nivel es una autoevaluación, no una certificación.</p>
     <div class="cards">
       <fieldset class="i27-row" data-i27-row="ru">
         <legend>Ruso</legend>
-        <label>Curso completado (%)
+        <label>Avance de la ruta (%)
           <input data-i27-percent type="number" min="0" max="100" step="1" value="0" readonly>
         </label>
         <label>Nivel estimado
@@ -335,7 +336,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
   const root = document.getElementById("idiomas-2027");
   const key = "ruta-dba:idiomas:2027:v1";
   const academyKey = "ruta-dba:academia:idiomas:v1";
-  const academyIds = new Set(["de","it","en"]);
+  const academyIds = new Set(["ru","de","it","en"]);
   const readAcademy = () => { try { const obj=JSON.parse(localStorage.getItem(academyKey)||"{}"); return obj && typeof obj==="object"&&!Array.isArray(obj)?obj:{}; } catch { return {}; } };
   const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
   const notice = root.querySelector("#i27-save-status");
