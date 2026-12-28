@@ -36,7 +36,7 @@
   }
   function buildPublic(courses){
     const result={languages:{...(DATA.languages||{})},courses:{...(DATA.courses||{})}};
-    for(const id of ["en","de","it"]){
+    for(const id of ["en","de","it","ru"]){
       const entry=getLanguage(id);
       if(LEVELS.includes(entry.level))result.languages[id]={level:entry.level,percent:clamp(entry.pct?.[entry.level])};
       else delete result.languages[id];
