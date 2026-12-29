@@ -1,9 +1,0 @@
-﻿AlumnoID,CursoID,NombreAlumno,NombreCurso,DocenteID,NombreDocente,Nota
-101,201,Ana Pérez,Bases de Datos I,301,Laura Méndez,92
-101,202,Ana Pérez,Programación I,302,Carlos Díaz,88
-102,201,Luis Gómez,Bases de Datos I,301,Laura Méndez,85
-102,203,Luis Gómez,Diseño de Sistemas,301,Laura Méndez,90
-103,202,María Santos,Programación I,302,Carlos Díaz,95
-103,203,María Santos,Diseño de Sistemas,301,Laura Méndez,89
-104,201,Pedro Ruiz,Bases de Datos I,301,Laura Méndez,78
-104,204,Pedro Ruiz,Redes I,303,Elena Vargas,91
