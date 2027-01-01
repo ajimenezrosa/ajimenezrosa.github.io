@@ -224,16 +224,18 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       <article class="card study-course" data-i27-card="de" data-completado="0">
         <span class="course-status" data-i27-status>IDI-02 · Pendiente</span>
         <h3><span class="study-icon" aria-hidden="true">DE</span>Alemán</h3>
-        <p class="course-meta">Deutsche Welle · Nicos Weg · A1–B1</p>
-        <p>Videos, vocabulario y ejercicios. Empieza por A1.<br>Meta inicial: saludar, presentarte y pedir indicaciones.</p>
+        <p class="course-meta">Deutschkurs · A1–B2 · 2027</p>
+        <p>Mein persönlicher Deutschkurs: Lektionen, Aussprache, Videos und Übungen. Start bei A1, Ziel B2.</p>
         <div class="i27-meter">
           <progress max="100" value="0" aria-label="Avance de Alemán"></progress>
           <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
         </div>
+        <div class="i27-meter" id="de-kurs-meter"><progress max="8" value="0" aria-label="Fortschritt Deutschkurs"></progress><small id="de-kurs-summary">Kurs: 0/8 Lektionen</small></div>
         <div class="course-actions">
-          <a class="btn" href="Idiomas/Aleman.html">Abrir academia A1–C2 →</a>
+          <a class="btn" href="Idiomas/Aleman/index.html">🇩🇪 Deutschkurs beginnen →</a>
+          <a class="secondary-link" href="Idiomas/Aleman.html">Sprachakademie A1–C2 ↗</a>
           
-          <a class="secondary-link" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="secondary-link" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Nicos Weg ↗</a>
         </div>
       </article>
       <article class="card study-course" data-i27-card="it" data-completado="0">
@@ -416,6 +418,9 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       window.addEventListener("focus", refresh);
     }
   }
+  const deKursKey="ruta-dba:aleman:kurs-2027:v1";
+  const refreshDeKurs=()=>{let n=0;try{let x=JSON.parse(localStorage.getItem(deKursKey)||"{}");n=Object.entries(x).filter(([k,v])=>/^[1-8]$/.test(k)&&v?.done).length}catch{}const meter=document.getElementById("de-kurs-meter");if(meter){meter.querySelector("progress").value=n;document.getElementById("de-kurs-summary").textContent="Kurs: "+n+"/8 Lektionen · "+Math.round(n/8*100)+"%";}};
+  refreshDeKurs();window.addEventListener("storage",e=>{if(e.key===deKursKey)refreshDeKurs()});window.addEventListener("pageshow",refreshDeKurs);window.addEventListener("focus",refreshDeKurs);
   const bookKey="ruta-dba:italiano:curso-libro:v1";
   const refreshItalianBook=()=>{
     let done=[];
