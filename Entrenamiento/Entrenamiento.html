@@ -216,7 +216,7 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
           <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
         </div>
         <div class="course-actions">
-          <a class="btn" href="Idiomas/Ruso.html">Abrir academia A1–C2 →</a>
+          <a class="btn" href="Idiomas/Ruso.html" target="_blank" rel="noopener noreferrer">Abrir academia A1–C2 →</a>
           <a class="secondary-link" href="https://www.pushkininstitute.ru/beginner" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
           <a class="secondary-link" href="https://rusoconnina.com/courses/ruso-desde-cero/ruso-desde-cero/" target="_blank" rel="noopener noreferrer">Empezar en español ↗</a>
         </div>
@@ -232,8 +232,8 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         </div>
         <div class="i27-meter" id="de-kurs-meter"><progress max="8" value="0" aria-label="Fortschritt Deutschkurs"></progress><small id="de-kurs-summary">Kurs: 0/8 Lektionen</small></div>
         <div class="course-actions">
-          <a class="btn" href="Idiomas/Aleman/index.html">🇩🇪 Deutschkurs beginnen →</a>
-          <a class="secondary-link" href="Idiomas/Aleman.html">Sprachakademie A1–C2 ↗</a>
+          <a class="btn" href="Idiomas/Aleman/index.html" target="_blank" rel="noopener noreferrer">🇩🇪 Deutschkurs beginnen →</a>
+          <a class="secondary-link" href="Idiomas/Aleman.html" target="_blank" rel="noopener noreferrer">Sprachakademie A1–C2 ↗</a>
           
           <a class="secondary-link" href="https://www.dw.com/nico/spanish" target="_blank" rel="noopener noreferrer">Nicos Weg ↗</a>
         </div>
@@ -249,8 +249,8 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
         </div>
         <div class="i27-meter" id="italiano-libro-meter"><progress max="50" value="0" aria-label="Avance del libro Curso de italiano"></progress><small id="italiano-libro-summary">Libro: 0/50 temas · 0%</small></div>
         <div class="course-actions">
-          <a class="btn" href="Idiomas/Italiano/index.html">🇮🇹 Inizia il corso di italiano →</a>
-          <a class="secondary-link" href="Idiomas/Italiano.html#itinerario">Libro di riferimento · 50 temi ↗</a>
+          <a class="btn" href="Idiomas/Italiano/index.html" target="_blank" rel="noopener noreferrer">🇮🇹 Inizia il corso di italiano →</a>
+          <a class="secondary-link" href="Idiomas/Italiano.html#itinerario" target="_blank" rel="noopener noreferrer">Libro di riferimento · 50 temi ↗</a>
           
           <a class="secondary-link" href="https://www.raiscuola.rai.it/percorsi/corsoditalianoperstranieri" target="_blank" rel="noopener noreferrer">Rai Scuola · Complemento ↗</a>
         </div>
@@ -258,16 +258,19 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
       <article class="card study-course" data-i27-card="en" data-completado="0">
         <span class="course-status" data-i27-status>IDI-04 · Pendiente</span>
         <h3><span class="study-icon" aria-hidden="true">EN</span>Inglés</h3>
-        <p class="course-meta">British Council · Comprensión oral B1</p>
-        <p>Audios y ejercicios de llamadas, reuniones y entrevistas.<br>Meta: resumir una reunión y explicar una tarea de DBA.</p>
+        <p class="course-meta">English fluency academy · B1+ → B2 → C1 → C2</p>
+        <p>Practice American pronunciation, conversation, professional English, and interviews. Start at B1–B2 and build toward advanced fluency.</p>
         <div class="i27-meter">
           <progress max="100" value="0" aria-label="Avance de Inglés"></progress>
           <small data-i27-summary>0 % completado · Nivel sin evaluar</small>
         </div>
+        <div class="i27-meter" id="en-kurs-meter"><progress max="8" value="0" aria-label="English course progress"></progress><small id="en-kurs-summary">Course: 0/8 lessons · 0%</small><br><small id="en-practice-summary">Speaking practice: 0 sessions</small></div>
         <div class="course-actions">
-          <a class="btn" href="Idiomas/Ingles.html">Abrir academia A1–C2 →</a>
+          <a class="btn" href="Idiomas/Ingles/index.html" target="_blank" rel="noopener noreferrer">🇺🇸 Start English course →</a>
+          <a class="btn" href="Idiomas/Ingles/practice.html" target="_blank" rel="noopener noreferrer">🎙 Practice English →</a>
+          <a class="secondary-link" href="Idiomas/Ingles.html" target="_blank" rel="noopener noreferrer">Reference academy A1–C2 ↗</a>
           
-          <a class="secondary-link" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">Abrir curso ↗</a>
+          <a class="secondary-link" href="https://learnenglish.britishcouncil.org/free-resources/listening/b1" target="_blank" rel="noopener noreferrer">British Council B1 listening ↗</a>
         </div>
       </article>
     </div>
@@ -421,6 +424,9 @@ En crecimiento hacia PostgreSQL, Cloud y Linux.
   const deKursKey="ruta-dba:aleman:kurs-2027:v1";
   const refreshDeKurs=()=>{let n=0;try{let x=JSON.parse(localStorage.getItem(deKursKey)||"{}");n=Object.entries(x).filter(([k,v])=>/^[1-8]$/.test(k)&&v?.done).length}catch{}const meter=document.getElementById("de-kurs-meter");if(meter){meter.querySelector("progress").value=n;document.getElementById("de-kurs-summary").textContent="Kurs: "+n+"/8 Lektionen · "+Math.round(n/8*100)+"%";}};
   refreshDeKurs();window.addEventListener("storage",e=>{if(e.key===deKursKey)refreshDeKurs()});window.addEventListener("pageshow",refreshDeKurs);window.addEventListener("focus",refreshDeKurs);
+  const enCourseKey="ruta-dba:ingles:fluency-2027:v1",enPracticeKey="ruta-dba:ingles:practice-2027:v1";
+  const refreshEnCourse=()=>{let n=0,s=0;try{const x=JSON.parse(localStorage.getItem(enCourseKey)||"{}");n=Object.entries(x).filter(([k,v])=>/^[1-8]$/.test(k)&&v?.done).length;const y=JSON.parse(localStorage.getItem(enPracticeKey)||"[]");s=Array.isArray(y)?y.length:0}catch{}const m=document.getElementById("en-kurs-meter");if(m){m.querySelector("progress").value=n;document.getElementById("en-kurs-summary").textContent="Course: "+n+"/8 lessons · "+Math.round(n/8*100)+"%";document.getElementById("en-practice-summary").textContent="Speaking practice: "+s+" sessions";}};
+  refreshEnCourse();window.addEventListener("storage",e=>{if(e.key===enCourseKey||e.key===enPracticeKey)refreshEnCourse()});window.addEventListener("pageshow",refreshEnCourse);window.addEventListener("focus",refreshEnCourse);
   const bookKey="ruta-dba:italiano:curso-libro:v1";
   const refreshItalianBook=()=>{
     let done=[];
